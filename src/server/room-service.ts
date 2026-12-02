@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { QUESTIONS } from "../game/questions.js";
 import { closeTurn, closeTurnIfExpired, startNextTurn } from "../game/transitions.js";
 import { validateQuestions } from "../game/questions.js";
@@ -9,10 +9,14 @@ import { ApiError } from "./errors.js";
 import { turnDurationMs } from "./auth.js";
 import {
   addPlayer,
+  deleteRoomKeys,
   ensureRoom,
   getPlayers,
+  getPlayerIdForTokenHash,
   getRoom,
   getTurnSubmissions,
+  recordRejectedFreeResponse,
+  removePlayer,
   saveRoomIfVersion,
   submitAnswer,
 } from "./room-repository.js";
@@ -36,17 +40,25 @@ async function readCurrentRoom(code: string): Promise<GameRoom> {
   return room;
 }
 
-export async function joinRoom(code: string, requestedName: string): Promise<{ player: Player; room: GameRoom }> {
+export async function resetGame(code: string): Promise<number> {
+  return await deleteRoomKeys(code);
+}
+
+export async function joinRoom(code: string, requestedName: string): Promise<{ player: Omit<Player, "authTokenHash">; playerToken: string; room: GameRoom }> {
   const name = requestedName.trim().replace(/\s+/g, " ");
   if (name.length < 1 || name.length > 24) throw new ApiError(400, "Name must be 1–24 characters.");
   const room = await ensureRoom(code);
   if (room.phase !== "lobby") throw new ApiError(409, "This game has already started.");
 
-  const player: Player = { id: randomUUID(), name, totalScore: 0, joinedAtMs: Date.now() };
+  const playerToken = randomBytes(32).toString("base64url");
+  const authTokenHash = createHash("sha256").update(playerToken).digest("hex");
+  const player: Player = { id: name, name, totalScore: 0, joinedAtMs: Date.now(), authTokenHash };
   const result = await addPlayer(code, player);
   if (result === "closed") throw new ApiError(409, "This game has already started.");
   if (result === "full") throw new ApiError(409, "This room is full.");
-  return { player, room };
+  if (result === "name_taken") throw new ApiError(409, "That name is already taken in this room. Choose another.");
+  const { authTokenHash: _authTokenHash, ...publicPlayer } = player;
+  return { player: publicPlayer, playerToken, room };
 }
 
 export async function startGame(code: string): Promise<GameRoom> {
@@ -77,7 +89,7 @@ export async function advanceGame(code: string): Promise<GameRoom> {
   return next;
 }
 
-export async function submitPlayerAnswer(code: string, playerId: string, questionIndex: number, input: string): Promise<{
+export async function submitPlayerAnswer(code: string, playerToken: string, questionIndex: number, input: string): Promise<{
   status: string;
   submission?: Submission;
   candidates?: string[];
@@ -88,9 +100,27 @@ export async function submitPlayerAnswer(code: string, playerId: string, questio
   }
   const question = QUESTIONS[questionIndex];
   if (!question) throw new ApiError(409, "Question not found.");
+  const tokenHash = createHash("sha256").update(playerToken).digest("hex");
+  const playerId = await getPlayerIdForTokenHash(code, tokenHash);
+  if (!playerId) throw new ApiError(401, "Join this room before answering.");
   const receivedAtMs = Date.now();
   const scored = scoreSubmission(question, playerId, input, receivedAtMs);
-  if ("status" in scored) return scored;
+  if ("status" in scored) {
+    if (question.kind !== "free_response") return scored;
+    const attemptResult = await recordRejectedFreeResponse(
+      code,
+      questionIndex,
+      playerId,
+      receivedAtMs,
+      input,
+      scored.status,
+      scored.candidates,
+    );
+    if (attemptResult === "recorded") return scored;
+    if (attemptResult === "unknown_player") throw new ApiError(401, "Join this room before answering.");
+    if (attemptResult === "late") throw new ApiError(409, "Time is up for this question.");
+    throw new ApiError(409, "This question is no longer accepting answers.");
+  }
 
   const status = await submitAnswer(code, questionIndex, scored);
   if (status === "accepted") return { status, submission: scored };
@@ -100,7 +130,14 @@ export async function submitPlayerAnswer(code: string, playerId: string, questio
   throw new ApiError(409, "This question is no longer accepting answers.");
 }
 
-export async function getRoomSnapshot(code: string, playerId?: string): Promise<Record<string, unknown>> {
+export async function leaveRoom(code: string, playerToken: string): Promise<void> {
+  const tokenHash = createHash("sha256").update(playerToken).digest("hex");
+  const playerId = await getPlayerIdForTokenHash(code, tokenHash);
+  if (!playerId) return;
+  await removePlayer(code, playerId, tokenHash);
+}
+
+export async function getRoomSnapshot(code: string, playerToken?: string): Promise<Record<string, unknown>> {
   let room = await readCurrentRoom(code);
   const expired = closeTurnIfExpired(room, Date.now());
   if (expired !== room) {
@@ -112,14 +149,20 @@ export async function getRoomSnapshot(code: string, playerId?: string): Promise<
     getPlayers(code),
     room.questionIndex >= 0 ? getTurnSubmissions(code, room.questionIndex) : Promise.resolve([] as Submission[]),
   ]);
+  let viewerPlayerId: string | null = null;
+  if (playerToken) {
+    const tokenHash = createHash("sha256").update(playerToken).digest("hex");
+    viewerPlayerId = await getPlayerIdForTokenHash(code, tokenHash);
+  }
   const question = room.questionIndex >= 0 ? QUESTIONS[room.questionIndex] : undefined;
   const publicSubmissions = room.phase === "results" || room.phase === "finished" ? submissions : undefined;
   return {
     room,
     serverNowMs: Date.now(),
+    questionCount: QUESTIONS.length,
     players,
     question: question ? serializePublicQuestion(question) : null,
-    mySubmission: playerId ? submissions.find((submission) => submission.playerId === playerId) ?? null : null,
+    mySubmission: viewerPlayerId ? submissions.find((submission) => submission.playerId === viewerPlayerId) ?? null : null,
     results: publicSubmissions ?? null,
   };
 }

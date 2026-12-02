@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   matchAnswer, normalizeAnswer, isCorrectChoice, createTimedTurn, remainingMs, isWithinTurn,
   createRoom, startNextTurn, closeTurn, closeTurnIfExpired, scoreSubmission,
+  QUESTIONS, validateQuestions,
 } from "../dist/index.js";
 
 const answers = [
@@ -32,6 +33,14 @@ test("corrects a clear typo", () => {
 
 test("returns no match for unrelated input", () => {
   assert.deepEqual(matchAnswer("spaceship", answers), { status: "no_match" });
+});
+
+test("ships a valid demo set with a correctable free-response answer", () => {
+  validateQuestions(QUESTIONS);
+  assert.equal(QUESTIONS.length, 2);
+  assert.deepEqual(matchAnswer("Januarry", QUESTIONS[0].answers), {
+    status: "matched", canonical: "January", rarity: 50, via: "correction",
+  });
 });
 
 test("grades only a listed correct multiple choice option", () => {

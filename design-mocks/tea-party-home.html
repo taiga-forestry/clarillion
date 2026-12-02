@@ -1,0 +1,380 @@
+<style>
+#tea-party-home-mocks {
+  min-height: 680px;
+  padding: 28px 22px 64px;
+  border-radius: 28px;
+}
+#tea-party-home-mocks .tea-screen {
+  min-height: 590px;
+  width: 100%;
+  padding: 34px clamp(20px, 5vw, 58px);
+  border-radius: 28px;
+  color-scheme: light dark;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+#tea-party-home-mocks .tea-screen * { box-sizing: border-box; }
+#tea-party-home-mocks .tea-screen button,
+#tea-party-home-mocks .tea-screen input { font: inherit; }
+#tea-party-home-mocks .garden {
+  --garden-accent: #577b63;
+  --garden-radius: 22px;
+  background: light-dark(#f5f1e7, #252c28);
+  color: light-dark(#293b32, #edf3eb);
+}
+#tea-party-home-mocks .blush {
+  --blush-accent: #b96975;
+  --blush-radius: 28px;
+  background: light-dark(#f8eef0, #30272d);
+  color: light-dark(#4a3037, #f4e9ec);
+}
+#tea-party-home-mocks .vintage {
+  --vintage-accent: #59788a;
+  --vintage-radius: 16px;
+  background: light-dark(#edf3f4, #242d31);
+  color: light-dark(#293e48, #eaf0f1);
+}
+#tea-party-home-mocks .tea-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: 930px;
+  margin: 0 auto;
+}
+#tea-party-home-mocks .tea-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+#tea-party-home-mocks .tea-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tea-accent) 15%, transparent);
+  color: var(--tea-accent);
+  font-size: 18px;
+}
+#tea-party-home-mocks .tea-link {
+  color: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  opacity: .8;
+}
+#tea-party-home-mocks .tea-link:hover { opacity: 1; text-decoration: underline; }
+#tea-party-home-mocks .garden { --tea-accent: var(--garden-accent); }
+#tea-party-home-mocks .blush { --tea-accent: var(--blush-accent); }
+#tea-party-home-mocks .vintage { --tea-accent: var(--vintage-accent); }
+#tea-party-home-mocks .tea-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+  align-items: center;
+  gap: clamp(26px, 6vw, 76px);
+  width: min(100%, 930px);
+  margin: 56px auto 0;
+}
+#tea-party-home-mocks .tea-copy { max-width: 490px; }
+#tea-party-home-mocks .tea-kicker {
+  margin: 0 0 16px;
+  color: var(--tea-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+#tea-party-home-mocks h1,
+#tea-party-home-mocks h2,
+#tea-party-home-mocks p { margin-top: 0; }
+#tea-party-home-mocks h1 {
+  max-width: 550px;
+  margin-bottom: 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(39px, 6vw, 68px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: .99;
+}
+#tea-party-home-mocks .tea-intro {
+  max-width: 410px;
+  margin-bottom: 25px;
+  color: light-dark(#64746a, #bcc9bf);
+  font-size: 15px;
+  line-height: 1.65;
+}
+#tea-party-home-mocks .tea-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 17px;
+  color: light-dark(#66756d, #bbc7bf);
+  font-size: 12px;
+}
+#tea-party-home-mocks .tea-points span::before { content: "✿"; padding-right: 7px; color: var(--tea-accent); }
+#tea-party-home-mocks .join-box {
+  width: 100%;
+  max-width: 390px;
+  justify-self: end;
+  padding: 27px;
+  border: 1px solid light-dark(#e5ded0, #46514a);
+  border-radius: var(--join-radius, 22px);
+  background: light-dark(#fffdf8, #303933);
+  box-shadow: 0 18px 45px light-dark(#30473612, #090f0d40);
+}
+#tea-party-home-mocks .join-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+#tea-party-home-mocks .join-heading h2 {
+  margin-bottom: 5px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+#tea-party-home-mocks .join-heading p {
+  margin-bottom: 0;
+  color: light-dark(#748078, #bbc7bf);
+  font-size: 12px;
+}
+#tea-party-home-mocks .tea-stamp {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tea-accent) 14%, transparent);
+  color: var(--tea-accent);
+  font-size: 19px;
+}
+#tea-party-home-mocks .tea-field { display: grid; gap: 7px; margin-bottom: 14px; }
+#tea-party-home-mocks .tea-field label {
+  color: light-dark(#53625a, #c7d2c9);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .03em;
+}
+#tea-party-home-mocks .tea-field input {
+  min-height: 47px;
+  width: 100%;
+  border: 1px solid light-dark(#dddcd2, #536057);
+  border-radius: 11px;
+  padding: 0 13px;
+  outline: none;
+  background: light-dark(#fffefa, #26302a);
+  color: inherit;
+  font-size: 14px;
+}
+#tea-party-home-mocks .tea-field input:focus { border-color: var(--tea-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tea-accent) 18%, transparent); }
+#tea-party-home-mocks .tea-field input::placeholder { color: light-dark(#99a29b, #9aa89e); }
+#tea-party-home-mocks .join-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 49px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--tea-accent);
+  color: #fffdf7;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: filter .15s, transform .15s;
+}
+#tea-party-home-mocks .join-button:hover { filter: brightness(.94); transform: translateY(-1px); }
+#tea-party-home-mocks .join-help { margin: 13px 0 0; color: light-dark(#7d8980, #afbbb1); font-size: 10px; line-height: 1.5; text-align: center; }
+#tea-party-home-mocks .flower {
+  position: absolute;
+  z-index: 0;
+  color: var(--tea-accent);
+  opacity: .24;
+  user-select: none;
+  pointer-events: none;
+}
+#tea-party-home-mocks .garden .flower-a { right: 6%; top: 92px; font-size: 36px; transform: rotate(12deg); }
+#tea-party-home-mocks .garden .flower-b { left: 3%; bottom: 57px; font-size: 25px; }
+#tea-party-home-mocks .blush .flower-a { right: 8%; top: 84px; font-size: 42px; transform: rotate(-15deg); }
+#tea-party-home-mocks .blush .flower-b { left: 5%; bottom: 50px; font-size: 30px; }
+#tea-party-home-mocks .vintage .flower-a { right: 6%; top: 90px; font-size: 40px; }
+#tea-party-home-mocks .vintage .flower-b { left: 4%; bottom: 47px; font-size: 27px; }
+#tea-party-home-mocks .blush .tea-content { margin-top: 48px; }
+#tea-party-home-mocks .blush .tea-copy { text-align: center; justify-self: center; }
+#tea-party-home-mocks .blush h1 { font-size: clamp(42px, 6.2vw, 70px); }
+#tea-party-home-mocks .blush .tea-intro { margin-left: auto; margin-right: auto; }
+#tea-party-home-mocks .blush .tea-points { justify-content: center; }
+#tea-party-home-mocks .blush .join-box { justify-self: center; border: 1px solid #ecd8de; box-shadow: 0 18px 42px #9a5b681a; }
+#tea-party-home-mocks .blush .tea-brand-mark { border-radius: 11px 11px 15px 15px; }
+#tea-party-home-mocks .vintage .tea-content { grid-template-columns: minmax(0, .9fr) minmax(310px, 1.1fr); }
+#tea-party-home-mocks .vintage .tea-copy { position: relative; padding: 33px 22px 33px 0; }
+#tea-party-home-mocks .vintage .tea-copy::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--vintage-accent) 34%, transparent);
+}
+#tea-party-home-mocks .vintage .tea-stamp { border-radius: 11px 11px 50% 50%; }
+#tea-party-home-mocks .vintage .join-box { max-width: 410px; border-top: 4px solid var(--vintage-accent); }
+#tea-party-home-mocks .tea-toast { min-height: 18px; margin: 8px 0 0; color: var(--tea-accent); font-size: 11px; text-align: center; }
+@media (max-width: 690px) {
+  #tea-party-home-mocks { padding: 14px 10px 64px; }
+  #tea-party-home-mocks .tea-screen { min-height: 740px; padding: 24px 18px; border-radius: 20px; }
+  #tea-party-home-mocks .tea-content,
+  #tea-party-home-mocks .vintage .tea-content { grid-template-columns: 1fr; gap: 25px; margin-top: 44px; }
+  #tea-party-home-mocks .tea-copy { text-align: center; justify-self: center; }
+  #tea-party-home-mocks .tea-intro { margin-left: auto; margin-right: auto; }
+  #tea-party-home-mocks .tea-points { justify-content: center; }
+  #tea-party-home-mocks .join-box { justify-self: center; max-width: 440px; }
+  #tea-party-home-mocks .vintage .tea-copy { padding: 0; }
+  #tea-party-home-mocks .vintage .tea-copy::before { display: none; }
+}
+</style>
+
+<div id="tea-party-home-mocks" class="viz-carousel viz-dotted-background" aria-label="Tea party game home screen concepts">
+  <section data-variant="Garden Tea" aria-label="Garden Tea home screen">
+    <main id="garden-mock" class="tea-screen garden" aria-label="Garden Tea design">
+      <span class="flower flower-a" aria-hidden="true">✿</span>
+      <span class="flower flower-b" aria-hidden="true">✿</span>
+      <nav class="tea-nav" aria-label="Main navigation">
+        <div class="tea-brand"><span class="tea-brand-mark" aria-hidden="true">♨</span><span>Krillion Tea Table</span></div>
+        <a class="tea-link" href="#host">Host a game</a>
+      </nav>
+      <div class="tea-content">
+        <section class="tea-copy">
+          <p class="tea-kicker">A little game, a lovely cuppa</p>
+          <h1>Come take a seat at the tea table.</h1>
+          <p class="tea-intro">A cozy round of questions where the unexpected answer is the sweetest one. Bring your best guess and stay for a sip.</p>
+          <div class="tea-points"><span>One question at a time</span><span>Rarer answers score more</span></div>
+        </section>
+        <form class="join-box" onsubmit="event.preventDefault(); this.querySelector('.tea-toast').textContent='Lovely! Your place is ready.'">
+          <div class="join-heading"><div><h2>Save your place</h2><p>Join the room and pull up a chair.</p></div><span class="tea-stamp" aria-hidden="true">☕</span></div>
+          <div class="tea-field"><label for="garden-room">Room code</label><input id="garden-room" autocomplete="off" /></div>
+          <div class="tea-field"><label for="garden-name">Name for your place card</label><input id="garden-name" placeholder="What should we call you?" maxlength="24" /></div>
+          <button class="join-button" type="submit">Join the party <span aria-hidden="true">↗</span></button>
+          <p class="join-help">The host will begin the first round when everyone has arrived.</p>
+          <p class="tea-toast" aria-live="polite"></p>
+        </form>
+      </div>
+    </main>
+  </section>
+
+  <section data-variant="Blush Invitation" aria-label="Blush Invitation home screen" hidden>
+    <main id="blush-mock" class="tea-screen blush" aria-label="Blush Invitation design">
+      <span class="flower flower-a" aria-hidden="true">❀</span>
+      <span class="flower flower-b" aria-hidden="true">✿</span>
+      <nav class="tea-nav" aria-label="Main navigation">
+        <div class="tea-brand"><span class="tea-brand-mark" aria-hidden="true">♥</span><span>Krillion Tea Table</span></div>
+        <a class="tea-link" href="#host">Host a game</a>
+      </nav>
+      <div class="tea-content">
+        <section class="tea-copy">
+          <p class="tea-kicker">You are warmly invited</p>
+          <h1>Good tea.<br />Curious answers.</h1>
+          <p class="tea-intro">A pastel little party game for friends who know that the most obvious answer is rarely the most delightful.</p>
+          <div class="tea-points"><span>Quick rounds</span><span>Unexpected answers</span></div>
+        </section>
+        <form class="join-box" onsubmit="event.preventDefault(); this.querySelector('.tea-toast').textContent='You’re on the guest list.'">
+          <div class="join-heading"><div><h2>Your invitation</h2><p>Enter the room details below.</p></div><span class="tea-stamp" aria-hidden="true">❀</span></div>
+          <div class="tea-field"><label for="blush-room">Room code</label><input id="blush-room" autocomplete="off" /></div>
+          <div class="tea-field"><label for="blush-name">Name on your place card</label><input id="blush-name" placeholder="Your name" maxlength="24" /></div>
+          <button class="join-button" type="submit">Accept invitation <span aria-hidden="true">♡</span></button>
+          <p class="join-help">Take a breath, choose a name, and join your friends.</p>
+          <p class="tea-toast" aria-live="polite"></p>
+        </form>
+      </div>
+    </main>
+  </section>
+
+  <section data-variant="Vintage Tea Room" aria-label="Vintage Tea Room home screen" hidden>
+    <main id="vintage-mock" class="tea-screen vintage" aria-label="Vintage Tea Room design">
+      <span class="flower flower-a" aria-hidden="true">✾</span>
+      <span class="flower flower-b" aria-hidden="true">✿</span>
+      <nav class="tea-nav" aria-label="Main navigation">
+        <div class="tea-brand"><span class="tea-brand-mark" aria-hidden="true">❧</span><span>Krillion Tea Table</span></div>
+        <a class="tea-link" href="#host">Host a game</a>
+      </nav>
+      <div class="tea-content">
+        <section class="tea-copy">
+          <p class="tea-kicker">The kettle is on</p>
+          <h1>Pull up a chair. Let’s play.</h1>
+          <p class="tea-intro">A thoughtful little quiz with a twist: the rarer your answer, the more points you earn. Your cup is waiting.</p>
+          <div class="tea-points"><span>Made for friends</span><span>Timed turns</span></div>
+        </section>
+        <form class="join-box" onsubmit="event.preventDefault(); this.querySelector('.tea-toast').textContent='Seat saved. See you at the table.'">
+          <div class="join-heading"><div><h2>Find your place</h2><p>There’s always room for one more.</p></div><span class="tea-stamp" aria-hidden="true">♨</span></div>
+          <div class="tea-field"><label for="vintage-room">Room code</label><input id="vintage-room" autocomplete="off" /></div>
+          <div class="tea-field"><label for="vintage-name">Your name</label><input id="vintage-name" placeholder="Add it to the guestbook" maxlength="24" /></div>
+          <button class="join-button" type="submit">Find my seat <span aria-hidden="true">→</span></button>
+          <p class="join-help">Your host will pour the first question when ready.</p>
+          <p class="tea-toast" aria-live="polite"></p>
+        </form>
+      </div>
+    </main>
+  </section>
+</div>
+
+<script>
+const gardenState = { accent: "#577b63", radius: 22, florals: true };
+const garden = document.getElementById("garden-mock");
+function renderGarden() {
+  garden.style.setProperty("--garden-accent", gardenState.accent);
+  garden.style.setProperty("--join-radius", `${gardenState.radius}px`);
+  garden.querySelectorAll(".flower").forEach((flower) => { flower.hidden = !gardenState.florals; });
+}
+renderGarden();
+if (globalThis.Tweak) {
+  const tweak = new Tweak({ container: garden, onChange: renderGarden });
+  tweak.addColorPicker(gardenState, "accent", { label: "Garden accent", reference: "--garden-accent" });
+  tweak.addSlider(gardenState, "radius", { label: "Join panel radius", min: 8, max: 34, unit: "px", reference: "join.radius" });
+  tweak.addToggle(gardenState, "florals", { label: "Flower details", reference: "garden.florals" });
+}
+
+const blushState = { accent: "#b96975", radius: 28, florals: true };
+const blush = document.getElementById("blush-mock");
+function renderBlush() {
+  blush.style.setProperty("--blush-accent", blushState.accent);
+  blush.style.setProperty("--join-radius", `${blushState.radius}px`);
+  blush.querySelectorAll(".flower").forEach((flower) => { flower.hidden = !blushState.florals; });
+}
+renderBlush();
+if (globalThis.Tweak) {
+  const tweak = new Tweak({ container: blush, onChange: renderBlush });
+  tweak.addColorPicker(blushState, "accent", { label: "Invitation accent", reference: "--blush-accent" });
+  tweak.addSlider(blushState, "radius", { label: "Join panel radius", min: 8, max: 34, unit: "px", reference: "join.radius" });
+  tweak.addToggle(blushState, "florals", { label: "Flower details", reference: "blush.florals" });
+}
+
+const vintageState = { accent: "#59788a", radius: 16, florals: true };
+const vintage = document.getElementById("vintage-mock");
+function renderVintage() {
+  vintage.style.setProperty("--vintage-accent", vintageState.accent);
+  vintage.style.setProperty("--join-radius", `${vintageState.radius}px`);
+  vintage.querySelectorAll(".flower").forEach((flower) => { flower.hidden = !vintageState.florals; });
+}
+renderVintage();
+if (globalThis.Tweak) {
+  const tweak = new Tweak({ container: vintage, onChange: renderVintage });
+  tweak.addColorPicker(vintageState, "accent", { label: "Tea room accent", reference: "--vintage-accent" });
+  tweak.addSlider(vintageState, "radius", { label: "Join panel radius", min: 8, max: 34, unit: "px", reference: "join.radius" });
+  tweak.addToggle(vintageState, "florals", { label: "Flower details", reference: "vintage.florals" });
+}
+</script>

@@ -6,8 +6,8 @@ export async function GET(request: Request, context: { params: Promise<{ roomCod
   try {
     const { roomCode } = await context.params;
     const code = authorizeRoom(roomCode);
-    const playerId = request.headers.get("x-player-id") ?? undefined;
-    return jsonResponse(await getRoomSnapshot(code, playerId));
+    const playerToken = request.headers.get("x-player-token") ?? undefined;
+    return jsonResponse(await getRoomSnapshot(code, playerToken));
   } catch (error) {
     return errorResponse(error);
   }

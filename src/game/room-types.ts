@@ -16,7 +16,11 @@ export interface Player {
   name: string;
   totalScore: number;
   joinedAtMs: number;
+  /** SHA-256 digest of the one-time player credential; never sent to clients. */
+  authTokenHash: string;
 }
+
+export type PublicPlayer = Omit<Player, "authTokenHash">;
 
 export interface FreeResponseSubmission {
   kind: "free_response";

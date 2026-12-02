@@ -1,8 +1,40 @@
 import type { GameQuestion } from "./types.js";
 import { normalizeAnswer } from "./answer-matching.js";
 
-/** Add the hand-authored rounds here. Prompts are not sent with their answer key. */
-export const QUESTIONS: GameQuestion[] = [];
+/** Replace these demo rounds with the hand-authored game set. Answer keys are never sent to clients. */
+export const QUESTIONS: GameQuestion[] = [
+  {
+    kind: "free_response",
+    id: "demo-month",
+    prompt: "Name a month of the year.",
+    answers: [
+      { canonical: "January", aliases: ["Jan"], rarity: 50 },
+      { canonical: "February", aliases: ["Feb"], rarity: 60 },
+      { canonical: "March", aliases: ["Mar"], rarity: 40 },
+      { canonical: "April", aliases: ["Apr"], rarity: 35 },
+      { canonical: "May", rarity: 30 },
+      { canonical: "June", aliases: ["Jun"], rarity: 40 },
+      { canonical: "July", aliases: ["Jul"], rarity: 45 },
+      { canonical: "August", aliases: ["Aug"], rarity: 55 },
+      { canonical: "September", aliases: ["Sep", "Sept"], rarity: 75 },
+      { canonical: "October", aliases: ["Oct"], rarity: 80 },
+      { canonical: "November", aliases: ["Nov"], rarity: 70 },
+      { canonical: "December", aliases: ["Dec"], rarity: 85 },
+    ],
+  },
+  {
+    kind: "multiple_choice",
+    id: "demo-largest-planet",
+    prompt: "Which planet is largest by diameter?",
+    choices: [
+      { id: "earth", text: "Earth" },
+      { id: "jupiter", text: "Jupiter" },
+      { id: "mars", text: "Mars" },
+      { id: "saturn", text: "Saturn" },
+    ],
+    correctChoiceId: "jupiter",
+  },
+];
 
 export function validateQuestions(questions: readonly GameQuestion[]): void {
   if (questions.length < 1) throw new Error("Configure at least one game question before starting.");
