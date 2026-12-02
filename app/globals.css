@@ -30,7 +30,7 @@ h1 { margin: 0; font-size: clamp(36px, 7vw, 58px); line-height: .98; letter-spac
 .join-panel .stack-form { margin-top: 0; }
 .stack-form, .answer-form { display: grid; gap: 16px; margin-top: 20px; }
 label { display: grid; gap: 7px; color: #385158; font-size: 12px; font-weight: 700; }
-input { width: 100%; min-height: 48px; border: 1px solid #cddbd9; border-radius: 10px; padding: 0 13px; outline: none; color: var(--ink); background: #fbfdfc; }
+input { width: 100%; min-height: 48px; border: 1px solid #cddbd9; border-radius: 10px; padding: 0 13px; outline: none; color: var(--ink); background: #fbfdfc; font-size: 16px; }
 input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px #0d766e1c; }
 .answer-rejected input { border-color: #cf4f58; animation: answer-rejected 240ms ease-out; }
 .answer-rejected input:focus { border-color: #cf4f58; box-shadow: 0 0 0 3px #cf4f5830; }
