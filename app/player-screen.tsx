@@ -22,6 +22,7 @@ export function PlayerScreen() {
   const [name, setName] = useState("");
   const [answer, setAnswer] = useState("");
   const [answerRejected, setAnswerRejected] = useState(false);
+  const [answerCorrection, setAnswerCorrection] = useState<{ from: string; to: string } | null>(null);
   const [answerRejectCount, setAnswerRejectCount] = useState(0);
   const [optimisticSubmission, setOptimisticSubmission] = useState<{ questionIndex: number; submission: Submission } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -85,6 +86,17 @@ export function PlayerScreen() {
   const remainingMs = useCountdown(deadline, serverOffsetMs);
   const remaining = formatCountdown(remainingMs);
 
+  useEffect(() => {
+    if (!snapshot || !storedPlayer) return;
+    if (snapshot.players.some((player) => player.id === storedPlayer.playerId)) return;
+
+    localStorage.removeItem(PLAYER_STORAGE_KEY);
+    setStoredPlayer(null);
+    setAnswer("");
+    setMessage("");
+    setToastMessage("The game was reset. Please join again.");
+  }, [snapshot, storedPlayer]);
+
   async function join(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
@@ -120,15 +132,19 @@ export function PlayerScreen() {
     setBusy(true);
     setMessage("");
     setAnswerRejected(false);
+    setAnswerCorrection(null);
     try {
       const response = await fetch(`/api/room/${encodeURIComponent(storedPlayer.roomCode)}/answer`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-player-token": storedPlayer.playerToken },
         body: JSON.stringify({ questionIndex: snapshot.room.questionIndex, answer }),
       });
-      const result = await response.json() as { status?: string; candidates?: string[]; submission?: Submission; error?: string };
+      const result = await response.json() as { status?: string; candidates?: string[]; submission?: Submission; suggestion?: Submission; error?: string };
       if (!response.ok) throw new Error(result.error ?? `Request failed (${response.status})`);
-      if (result.status === "no_match") {
+      if (result.status === "correction_suggested" && result.suggestion?.kind === "free_response") {
+        setAnswer(result.suggestion.canonicalAnswer);
+        setAnswerCorrection({ from: result.suggestion.rawAnswer, to: result.suggestion.canonicalAnswer });
+      } else if (result.status === "no_match") {
         setAnswerRejected(snapshot.question?.kind === "free_response");
         if (snapshot.question?.kind === "free_response") setAnswerRejectCount((count) => count + 1);
         setMessage("That answer wasn’t recognized. Try another spelling or answer.");
@@ -141,8 +157,13 @@ export function PlayerScreen() {
         setMessage("");
         if (result.status === "accepted" && result.submission) {
           setOptimisticSubmission({ questionIndex: snapshot.room.questionIndex, submission: result.submission });
+          if (result.submission.kind === "free_response" && result.submission.matchedVia === "correction") {
+            setAnswer(result.submission.canonicalAnswer);
+            setAnswerCorrection({ from: result.submission.rawAnswer, to: result.submission.canonicalAnswer });
+          } else {
+            setAnswer("");
+          }
         }
-        setAnswer("");
       }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not submit your answer.");
@@ -217,7 +238,7 @@ export function PlayerScreen() {
             <div className="panel score-card"><p className="eyebrow">YOUR SCORE</p><strong>{snapshot ? <ScoreNumber value={snapshot.players.find((player) => player.id === storedPlayer.playerId)?.totalScore ?? 0} enabled={snapshot.room.phase !== "question"} /> : 0}</strong><span>points</span></div>
           </section>
 
-          <section className="panel game-panel">
+          <section className={`panel game-panel${snapshot?.room.phase === "question" && currentSubmission ? " has-locked-answer" : ""}`}>
             {connectionError && <p className="error-banner">{connectionError}</p>}
             {!snapshot ? optimisticLobby ? (
               <div className="waiting-state"><span className="big-icon">◷</span><p className="eyebrow">WAITING FOR HOST</p><h2>You’re in.</h2><p>The next question will appear here when the host starts the game.</p></div>
@@ -230,8 +251,8 @@ export function PlayerScreen() {
                 <div className="question-header"><div><p className="eyebrow">QUESTION {snapshot.room.questionIndex + 1} OF {snapshot.questionCount}</p><h2>{snapshot.question.prompt}</h2></div><div className={`timer ${remainingMs !== null && remainingMs <= 5000 ? "urgent" : ""}`} aria-live="polite">{remaining}</div></div>
                 {snapshot.room.phase === "results" ? (
                   <div className="result-state">
-                    {currentSubmission ? <p className="success-banner">Your answer: <strong>{formatAnswer(currentSubmission, snapshot.question?.choices)}</strong> · +{currentSubmission.pointsAwarded} points</p> : <p className="notice">No answer was recorded for this question.</p>}
                     <p className="muted">Waiting for the host to continue…</p>
+                    {currentSubmission ? <p className="success-banner">Your answer: <strong>{formatAnswer(currentSubmission, snapshot.question?.choices)}</strong> · +{currentSubmission.pointsAwarded} points</p> : <p className="notice">No answer was recorded for this question.</p>}
                   </div>
                 ) : currentSubmission ? (
                   <p className="success-banner">Answer locked in: <strong>{formatAnswer(currentSubmission, snapshot.question?.choices)}</strong></p>
@@ -239,8 +260,8 @@ export function PlayerScreen() {
                   <form onSubmit={submitAnswer} className="answer-form">
                     {snapshot.question.kind === "free_response" ? (
                       <>
-                        <p className="rejection-notice" role="alert" aria-hidden={!answerRejected}>{answerRejected ? "Try again, answer not accepted." : ""}</p>
-                        <label className={answerRejected ? "answer-rejected" : ""}><input key={answerRejectCount} autoFocus value={answer} onChange={(event) => { setAnswer(event.target.value); setAnswerRejected(false); setMessage(""); }} maxLength={200} autoComplete="off" placeholder="Type your answer…" aria-invalid={answerRejected} /></label>
+                        {answerCorrection ? <p className="correction-notice" role="status">Possible correction: {answerCorrection.from} → {answerCorrection.to}. Submit again to confirm.</p> : <p className="rejection-notice" role="alert" aria-hidden={!answerRejected}>{answerRejected ? "Try again, answer not accepted." : ""}</p>}
+                        <label className={answerRejected ? "answer-rejected" : ""}><input key={answerRejectCount} autoFocus value={answer} onChange={(event) => { setAnswer(event.target.value); setAnswerRejected(false); setAnswerCorrection(null); setMessage(""); }} maxLength={200} autoComplete="off" placeholder="Type your answer…" aria-invalid={answerRejected} /></label>
                       </>
                     ) : (
                       <div className="choice-list" role="group" aria-label="Answer choices">

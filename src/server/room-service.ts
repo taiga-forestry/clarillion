@@ -92,6 +92,7 @@ export async function advanceGame(code: string): Promise<GameRoom> {
 export async function submitPlayerAnswer(code: string, playerToken: string, questionIndex: number, input: string): Promise<{
   status: string;
   submission?: Submission;
+  suggestion?: Submission;
   candidates?: string[];
 }> {
   const room = await readCurrentRoom(code);
@@ -120,6 +121,10 @@ export async function submitPlayerAnswer(code: string, playerToken: string, ques
     if (attemptResult === "unknown_player") throw new ApiError(401, "Join this room before answering.");
     if (attemptResult === "late") throw new ApiError(409, "Time is up for this question.");
     throw new ApiError(409, "This question is no longer accepting answers.");
+  }
+
+  if (scored.kind === "free_response" && scored.matchedVia === "correction") {
+    return { status: "correction_suggested", suggestion: scored };
   }
 
   const status = await submitAnswer(code, questionIndex, scored);
