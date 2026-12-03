@@ -245,6 +245,9 @@ export function PlayerScreen() {
   const active = snapshot?.room.phase === "question" && (remainingMs ?? 0) > 0;
   const showLeaderboard = snapshot?.room.phase === "results"
     || snapshot?.room.phase === "finished";
+  const finishedPlayerIndex = snapshot?.players.findIndex((player) => player.id === storedPlayer?.playerId) ?? -1;
+  const playerImmediatelyBehind = finishedPlayerIndex >= 0 ? snapshot?.players[finishedPlayerIndex + 1] : undefined;
+  const playerImmediatelyAhead = finishedPlayerIndex > 0 ? snapshot?.players[finishedPlayerIndex - 1] : undefined;
 
   return (
     <main className={`page-shell${!storedPlayer ? " home-entrance" : ""}`}>
@@ -289,7 +292,7 @@ export function PlayerScreen() {
             ) : <p className="muted">Connecting to the room…</p> : snapshot.room.phase === "lobby" ? (
               <div className="waiting-state"><span className="big-icon">◷</span><p className="eyebrow">WAITING FOR HOST</p><h2>You’re in.</h2><p>The next question will appear here when the host starts the game.</p></div>
             ) : snapshot.room.phase === "finished" ? (
-              <div className="waiting-state finished-state"><p className="eyebrow">GAME COMPLETE</p><h2>Nice work, {storedPlayer.name}.</h2><p>Final Score: <strong>{snapshot.players.find((player) => player.id === storedPlayer.playerId)?.totalScore ?? 0}</strong></p><p>Placed <strong>{snapshot.players.findIndex((player) => player.id === storedPlayer.playerId) + 1}</strong> out of <strong>{snapshot.players.length}</strong> players</p><FinalCategoryChart submissions={snapshot.myGameSubmissions ?? []} questionCount={snapshot.questionCount} /></div>
+              <div className="waiting-state finished-state"><p className="eyebrow">GAME COMPLETE</p><h2>Nice work, {storedPlayer.name}.</h2><p>Final Score: <strong>{snapshot.players.find((player) => player.id === storedPlayer.playerId)?.totalScore ?? 0}</strong></p><p>Placed <strong>{finishedPlayerIndex + 1}</strong> out of <strong>{snapshot.players.length}</strong> players</p><div className="placement-neighbors">{playerImmediatelyBehind && <p>Just in front of <strong>{playerImmediatelyBehind.name}</strong></p>}{playerImmediatelyAhead && <p>Just behind <strong>{playerImmediatelyAhead.name}</strong></p>}</div><FinalCategoryChart submissions={snapshot.myGameSubmissions ?? []} questionCount={snapshot.questionCount} /></div>
             ) : snapshot.question ? (
               <>
                 <div className="question-header"><div><p className="eyebrow">QUESTION {snapshot.room.questionIndex + 1} OF {snapshot.questionCount}</p><h2>{snapshot.question.prompt}</h2></div><div key={remainingMs !== null && remainingMs <= 5000 ? Math.ceil(remainingMs / 1000) : "idle"} className={`timer ${remainingMs !== null && remainingMs <= 5000 ? "urgent" : ""}`} aria-live="polite">{remaining}</div></div>
