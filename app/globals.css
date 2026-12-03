@@ -87,12 +87,12 @@ input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px #0d766e1c; }
 .score-card strong .score-number { font-size: inherit; color: var(--ink); }
 .score-card strong .score-number > span:first-child { font-size: inherit; color: var(--ink); }
 .player-card { position: relative; }
+.player-card strong { overflow-wrap: anywhere; }
 .text-button { display: block; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 11px; text-decoration: underline; }
 .room-code { font: 21px "DM Mono", monospace; letter-spacing: .08em !important; }
 .score-card strong { font-size: 25px; }
 .game-panel { min-height: 240px; padding: clamp(20px, 5vw, 34px); }
-.game-panel.has-locked-answer { display: flex; flex-direction: column; }
-.game-panel.has-locked-answer > .success-banner { margin-top: auto; }
+.game-panel.has-question { min-height: 205px; display: flex; flex-direction: column; justify-content: space-between; }
 .waiting-state { padding: 18px 0; text-align: center; }
 .waiting-state .big-icon { display: block; margin-bottom: 14px; color: var(--teal); font-size: 30px; }
 .waiting-state h2 { font-size: 28px; }
@@ -145,7 +145,7 @@ input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px #0d766e1c; }
   .page-shell { width: min(100% - 24px, 900px); padding-top: 16px; }
   .topbar { padding-bottom: 28px; }
   .hero { align-items: start; flex-direction: column; margin-bottom: 22px; }
-  .status-grid { grid-template-columns: 1fr; }
+  .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .status-grid .player-card { grid-column: auto; }
   .question-header { align-items: start; }
   .timer { min-width: 72px; height: 52px; font-size: 19px; }

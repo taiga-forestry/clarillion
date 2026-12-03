@@ -260,7 +260,7 @@ export function PlayerScreen() {
             <div className="panel score-card"><p className="eyebrow">YOUR SCORE</p><strong>{snapshot ? <ScoreNumber value={snapshot.players.find((player) => player.id === storedPlayer.playerId)?.totalScore ?? 0} enabled={snapshot.room.phase !== "question"} /> : 0}</strong><span>points</span></div>
           </section>
 
-          <section className={`panel game-panel${snapshot?.room.phase === "question" && currentSubmission ? " has-locked-answer" : ""}`}>
+          <section className={`panel game-panel${snapshot?.question ? " has-question" : ""}${snapshot?.room.phase === "question" && currentSubmission ? " has-locked-answer" : ""}`}>
             {connectionError && <p className="error-banner">{connectionError}</p>}
             {!snapshot ? optimisticLobby ? (
               <div className="waiting-state"><span className="big-icon">◷</span><p className="eyebrow">WAITING FOR HOST</p><h2>You’re in.</h2><p>The next question will appear here when the host starts the game.</p></div>
