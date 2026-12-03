@@ -103,7 +103,7 @@ export function HostScreen() {
       {!snapshot ? <section className="panel"><p className="muted">Connecting to room…</p></section> : (
         <>
           {room?.phase !== "finished" && <section className="panel host-control-panel">
-            <div className="control-copy"><p className="eyebrow">{room?.phase === "question" || room?.phase === "results" ? `QUESTION ${room.questionIndex + 1} OF ${snapshot.questionCount}` : room?.phase?.toUpperCase()}</p><h2>{room?.phase === "finished" ? "Game complete" : snapshot.question?.prompt ?? (room?.phase === "lobby" ? "Waiting for players…" : "All questions complete")}</h2></div>
+            <div className="control-copy"><p className="eyebrow">{room?.phase === "question" || room?.phase === "results" ? `QUESTION ${room.questionIndex + 1} OF ${snapshot.questionCount}` : room?.phase?.toUpperCase()}</p><h2>{snapshot.question?.prompt ?? (room?.phase === "lobby" ? "Waiting for players…" : "All questions complete")}</h2></div>
             {room?.phase === "lobby" && <span className="count-badge lobby-player-count">{snapshot.players.length} {snapshot.players.length === 1 ? "player" : "players"}</span>}
             {room?.phase === "question" && <div key={remainingMs !== null && remainingMs <= 5000 ? Math.ceil(remainingMs / 1000) : "idle"} className={`timer host-timer ${(remainingMs ?? 0) <= 5000 ? "urgent" : ""}`} aria-live="polite">{remaining}</div>}
             {!token && <p className="field-hint">Enter your host token to control the game.</p>}
