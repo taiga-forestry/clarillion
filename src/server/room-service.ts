@@ -11,6 +11,7 @@ import {
   deleteRoomKeys,
   ensureRoom,
   getPlayers,
+  getPlayerGameSubmissions,
   getPlayerIdForTokenHash,
   getRoom,
   getTurnSubmissions,
@@ -162,6 +163,9 @@ export async function getRoomSnapshot(code: string, playerToken?: string): Promi
     const tokenHash = createHash("sha256").update(playerToken).digest("hex");
     viewerPlayerId = await getPlayerIdForTokenHash(code, tokenHash);
   }
+  const myGameSubmissions = viewerPlayerId && room.phase === "finished"
+    ? await getPlayerGameSubmissions(code, viewerPlayerId, room.questionIndex)
+    : null;
   const question = room.questionIndex >= 0 ? QUESTIONS[room.questionIndex] : undefined;
   const publicSubmissions = room.phase === "results" || room.phase === "finished" ? submissions : undefined;
   return {
@@ -172,5 +176,6 @@ export async function getRoomSnapshot(code: string, playerToken?: string): Promi
     question: question ? serializePublicQuestion(question) : null,
     mySubmission: viewerPlayerId ? submissions.find((submission) => submission.playerId === viewerPlayerId) ?? null : null,
     results: publicSubmissions ?? null,
+    myGameSubmissions,
   };
 }

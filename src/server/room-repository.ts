@@ -151,6 +151,18 @@ export async function getTurnSubmissions(code: string, questionIndex: number): P
   return rows.map(({ payload }) => payload);
 }
 
+export async function getPlayerGameSubmissions(code: string, playerId: string, lastQuestionIndex: number): Promise<Submission[]> {
+  const query = new URLSearchParams({
+    select: "payload",
+    room_code: `eq.${code}`,
+    player_id: `eq.${playerId}`,
+    question_index: `lte.${lastQuestionIndex}`,
+    order: "question_index.asc",
+  });
+  const rows = await supabaseRequest<Array<{ payload: Submission }>>(`game_submissions?${query.toString()}`);
+  return rows.map(({ payload }) => payload);
+}
+
 export async function deleteRoomKeys(code: string): Promise<number> {
   return await supabaseRequest("rpc/reset_game_room", {
     method: "POST",

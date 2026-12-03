@@ -8,6 +8,7 @@ export interface RoomSnapshot {
   question: PublicQuestion | null;
   mySubmission: Submission | null;
   results: Submission[] | null;
+  myGameSubmissions: Submission[] | null;
 }
 
 export interface StoredPlayer {

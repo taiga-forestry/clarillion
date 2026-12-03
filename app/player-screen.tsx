@@ -7,6 +7,7 @@ import { formatCountdown, useCountdown } from "./use-countdown.js";
 import { useRoomPoll } from "./room-poll.js";
 import { ScoreNumber } from "./score-number.js";
 import { Leaderboard } from "./leaderboard.js";
+import { FinalCategoryChart } from "./final-category-chart.js";
 import { formatAnswer, readApiError, type StoredPlayer } from "./ui-types.js";
 
 const PLAYER_STORAGE_KEY = "krillion-lite.player";
@@ -288,7 +289,7 @@ export function PlayerScreen() {
             ) : <p className="muted">Connecting to the room…</p> : snapshot.room.phase === "lobby" ? (
               <div className="waiting-state"><span className="big-icon">◷</span><p className="eyebrow">WAITING FOR HOST</p><h2>You’re in.</h2><p>The next question will appear here when the host starts the game.</p></div>
             ) : snapshot.room.phase === "finished" ? (
-              <div className="waiting-state"><span className="big-icon">✦</span><p className="eyebrow">GAME COMPLETE</p><h2>Nice work, {storedPlayer.name}.</h2><p>Final score: <strong>{snapshot.players.find((player) => player.id === storedPlayer.playerId)?.totalScore ?? 0}</strong></p></div>
+              <div className="waiting-state finished-state"><p className="eyebrow">GAME COMPLETE</p><h2>Nice work, {storedPlayer.name}.</h2><p>Final Score: <strong>{snapshot.players.find((player) => player.id === storedPlayer.playerId)?.totalScore ?? 0}</strong></p><p>Placed <strong>{snapshot.players.findIndex((player) => player.id === storedPlayer.playerId) + 1}</strong> out of <strong>{snapshot.players.length}</strong> players</p><FinalCategoryChart submissions={snapshot.myGameSubmissions ?? []} questionCount={snapshot.questionCount} /></div>
             ) : snapshot.question ? (
               <>
                 <div className="question-header"><div><p className="eyebrow">QUESTION {snapshot.room.questionIndex + 1} OF {snapshot.questionCount}</p><h2>{snapshot.question.prompt}</h2></div><div key={remainingMs !== null && remainingMs <= 5000 ? Math.ceil(remainingMs / 1000) : "idle"} className={`timer ${remainingMs !== null && remainingMs <= 5000 ? "urgent" : ""}`} aria-live="polite">{remaining}</div></div>
