@@ -59,9 +59,9 @@ the turn.
 
 ## Current scoring rule
 
-For free-response questions, the configured rarity value is currently awarded
-as points. Multiple-choice correctness is recorded, with zero points until its
-scoring rule is chosen. Change `src/game/scoring.ts` when that rule is decided.
+For free-response questions, the configured rarity value is awarded as points.
+Correct multiple-choice answers earn up to 50 points, scaled linearly by the
+fraction of the question time remaining; incorrect answers earn zero points.
 
 ## Checks
 

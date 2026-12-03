@@ -109,7 +109,10 @@ export async function submitPlayerAnswer(code: string, playerToken: string, ques
   const playerId = await getPlayerIdForTokenHash(code, tokenHash);
   if (!playerId) throw new ApiError(401, "Join this room before answering.");
   const receivedAtMs = Date.now();
-  const scored = scoreSubmission(question, playerId, input, receivedAtMs);
+  const timing = room.turnStartedAtMs !== null && room.deadlineAtMs !== null
+    ? { startedAtMs: room.turnStartedAtMs, deadlineAtMs: room.deadlineAtMs }
+    : undefined;
+  const scored = scoreSubmission(question, playerId, input, receivedAtMs, timing);
   if ("status" in scored) {
     if (question.kind !== "free_response") return scored;
     const attemptResult = await recordRejectedFreeResponse(
