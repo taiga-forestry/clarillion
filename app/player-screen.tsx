@@ -291,7 +291,7 @@ export function PlayerScreen() {
               <div className="waiting-state"><span className="big-icon">✦</span><p className="eyebrow">GAME COMPLETE</p><h2>Nice work, {storedPlayer.name}.</h2><p>Final score: <strong>{snapshot.players.find((player) => player.id === storedPlayer.playerId)?.totalScore ?? 0}</strong></p></div>
             ) : snapshot.question ? (
               <>
-                <div className="question-header"><div><p className="eyebrow">QUESTION {snapshot.room.questionIndex + 1} OF {snapshot.questionCount}</p><h2>{snapshot.question.prompt}</h2></div><div className={`timer ${remainingMs !== null && remainingMs <= 5000 ? "urgent" : ""}`} aria-live="polite">{remaining}</div></div>
+                <div className="question-header"><div><p className="eyebrow">QUESTION {snapshot.room.questionIndex + 1} OF {snapshot.questionCount}</p><h2>{snapshot.question.prompt}</h2></div><div key={remainingMs !== null && remainingMs <= 5000 ? Math.ceil(remainingMs / 1000) : "idle"} className={`timer ${remainingMs !== null && remainingMs <= 5000 ? "urgent" : ""}`} aria-live="polite">{remaining}</div></div>
                 {snapshot.room.phase === "results" ? (
                   <div className="result-state">
                     <p className="muted">Waiting for the host to continue…</p>
