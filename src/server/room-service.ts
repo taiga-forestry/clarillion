@@ -28,10 +28,16 @@ function checkQuestionConfig(): void {
   catch (error) { throw new ApiError(503, error instanceof Error ? error.message : "Game questions are not configured."); }
 }
 
-function serializePublicQuestion(question: GameQuestion): PublicQuestion {
+function serializePublicQuestion(question: GameQuestion, revealCorrectChoice = false): PublicQuestion {
   return question.kind === "free_response"
     ? { id: question.id, kind: question.kind, prompt: question.prompt }
-    : { id: question.id, kind: question.kind, prompt: question.prompt, choices: question.choices };
+    : {
+      id: question.id,
+      kind: question.kind,
+      prompt: question.prompt,
+      choices: question.choices,
+      ...(revealCorrectChoice ? { correctChoiceId: question.correctChoiceId } : {}),
+    };
 }
 
 function durationForNextQuestion(room: GameRoom): number {
@@ -176,7 +182,7 @@ export async function getRoomSnapshot(code: string, playerToken?: string): Promi
     serverNowMs: Date.now(),
     questionCount: QUESTIONS.length,
     players,
-    question: question ? serializePublicQuestion(question) : null,
+    question: question ? serializePublicQuestion(question, room.phase === "results" || room.phase === "finished") : null,
     mySubmission: viewerPlayerId ? submissions.find((submission) => submission.playerId === viewerPlayerId) ?? null : null,
     results: publicSubmissions ?? null,
     myGameSubmissions,

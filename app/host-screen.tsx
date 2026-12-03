@@ -7,6 +7,7 @@ import { useRoomPoll } from "./room-poll.js";
 import { readApiError } from "./ui-types.js";
 import { Leaderboard } from "./leaderboard.js";
 import { RoundCategoryChart } from "./round-category-chart.js";
+import { Podium } from "./podium.js";
 
 const HOST_TOKEN_KEY = "krillion-lite.host-token";
 
@@ -101,8 +102,8 @@ export function HostScreen() {
       {connectionError && <p className="error-banner">{connectionError}</p>}
       {!snapshot ? <section className="panel"><p className="muted">Connecting to room…</p></section> : (
         <>
-          <section className="panel host-control-panel">
-            <div className="control-copy"><p className="eyebrow">{room?.phase === "question" || room?.phase === "results" ? `QUESTION ${room.questionIndex + 1} OF ${snapshot.questionCount}` : room?.phase?.toUpperCase()}</p><h2>{snapshot.question?.prompt ?? (room?.phase === "lobby" ? "Waiting for players…" : "All questions complete")}</h2></div>
+          {room?.phase !== "finished" && <section className="panel host-control-panel">
+            <div className="control-copy"><p className="eyebrow">{room?.phase === "question" || room?.phase === "results" ? `QUESTION ${room.questionIndex + 1} OF ${snapshot.questionCount}` : room?.phase?.toUpperCase()}</p><h2>{room?.phase === "finished" ? "Game complete" : snapshot.question?.prompt ?? (room?.phase === "lobby" ? "Waiting for players…" : "All questions complete")}</h2></div>
             {room?.phase === "lobby" && <span className="count-badge lobby-player-count">{snapshot.players.length} {snapshot.players.length === 1 ? "player" : "players"}</span>}
             {room?.phase === "question" && <div key={remainingMs !== null && remainingMs <= 5000 ? Math.ceil(remainingMs / 1000) : "idle"} className={`timer host-timer ${(remainingMs ?? 0) <= 5000 ? "urgent" : ""}`} aria-live="polite">{remaining}</div>}
             {!token && <p className="field-hint">Enter your host token to control the game.</p>}
@@ -110,10 +111,11 @@ export function HostScreen() {
               {snapshot.players.length === 0 ? <p className="muted lobby-empty">Players will appear here when they join.</p> : <ul className="player-name-wall">{snapshot.players.map((player) => <li key={player.id}>{player.name}</li>)}</ul>}
             </>}
             {canAct && room?.phase === "lobby" && <button className="primary-button host-action" onClick={() => void hostAction(action)} disabled={busy || snapshot.players.length === 0}>{busy ? "Updating…" : "Start first question"}</button>}
-            {(room?.phase === "results" || room?.phase === "finished") && <RoundCategoryChart question={snapshot.question} results={snapshot.results ?? []} playerCount={snapshot.players.length} turnStartedAtMs={room.turnStartedAtMs} onStartNext={room?.phase === "results" && !isLastResults ? () => void hostAction("advance") : undefined} busy={busy} />}
-          </section>
+            {room?.phase === "results" && <RoundCategoryChart question={snapshot.question} results={snapshot.results ?? []} playerCount={snapshot.players.length} turnStartedAtMs={room.turnStartedAtMs} onStartNext={!isLastResults ? () => void hostAction("advance") : undefined} busy={busy} />}
+          </section>}
 
           {room?.phase !== "lobby" && <div className="host-columns">
+              {room?.phase === "finished" && snapshot.players.length > 0 && <Podium players={snapshot.players} />}
               <section className="panel leaderboard-panel"><div className="section-heading"><div><p className="eyebrow">ROOM</p><h2>Leaderboard</h2></div><span className="count-badge">{snapshot.players.length} {snapshot.players.length === 1 ? "player" : "players"}</span></div>
                 {snapshot.players.length === 0 ? <p className="muted">Players will appear here when they join.</p> : <Leaderboard players={snapshot.players} results={snapshot.results} scoreEnabled={room?.phase !== "question"} />}
               </section>

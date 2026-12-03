@@ -49,4 +49,6 @@ export interface PublicQuestion {
   kind: GameQuestion["kind"];
   prompt: string;
   choices?: Array<{ id: string; text: string }>;
+  /** Revealed with results, never during an active question. */
+  correctChoiceId?: string;
 }

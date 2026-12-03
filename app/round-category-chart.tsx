@@ -1,7 +1,7 @@
 import type { PublicQuestion, Submission } from "../src/game/room-types.js";
 
 type RoundCategory = "common" | "rare" | "deep-cut" | "clarillion" | "correct" | "incorrect" | "no-answer" | "choice";
-type Bar = { id: string; label: string; count: number; styleCategory?: RoundCategory };
+type Bar = { id: string; label: string; count: number; styleCategory?: RoundCategory; correct?: boolean };
 
 export function RoundCategoryChart({ question, results, playerCount, onStartNext, busy = false, turnStartedAtMs }: {
   question: PublicQuestion | null;
@@ -21,6 +21,7 @@ export function RoundCategoryChart({ question, results, playerCount, onStartNext
       label: choice.text,
       count: choiceResults.filter((result) => result.kind === "multiple_choice" && result.choiceId === choice.id).length,
       styleCategory: "choice",
+      correct: question.correctChoiceId === choice.id,
     })) ?? [];
   } else {
     const counts: Record<"common" | "rare" | "deep-cut" | "clarillion", number> = {
@@ -74,9 +75,9 @@ export function RoundCategoryChart({ question, results, playerCount, onStartNext
     <section className="final-category-chart host-round-chart" aria-label="Round response categories">
       <h3>ROUND BREAKDOWN</h3>
       <ul>
-        {bars.map(({ id, label, count, styleCategory }) => (
+        {bars.map(({ id, label, count, styleCategory, correct }) => (
           <li className={`category-row category-${styleCategory ?? id}`} key={id}>
-            <span className="category-label">{label}</span>
+            <span className="category-label">{label}{correct && <small className="correct-choice-tag">✓ Correct</small>}</span>
             <span className="category-track" aria-hidden="true"><span style={{ width: `${(count / maxCount) * 100}%` }} /></span>
             <strong aria-label={`${label}: ${count}`}>{count}</strong>
           </li>
