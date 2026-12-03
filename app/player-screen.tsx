@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Submission } from "../src/game/room-types.js";
 import { formatCountdown, useCountdown } from "./use-countdown.js";
 import { useRoomPoll } from "./room-poll.js";
@@ -47,6 +47,8 @@ export function PlayerScreen() {
   const [toastMessage, setToastMessage] = useState("");
   const [toastExiting, setToastExiting] = useState(false);
   const [entrancePhotoIndex, setEntrancePhotoIndex] = useState(0);
+  const [questionStartFlash, setQuestionStartFlash] = useState(false);
+  const previousQuestion = useRef<{ phase: string; index: number } | null>(null);
 
   useEffect(() => {
     if (!toastMessage) return;
@@ -95,6 +97,17 @@ export function PlayerScreen() {
     storedPlayer?.roomCode ?? "",
     storedPlayer?.playerToken,
   );
+
+  useEffect(() => {
+    if (!snapshot) return;
+    const previous = previousQuestion.current;
+    previousQuestion.current = { phase: snapshot.room.phase, index: snapshot.room.questionIndex };
+    if (!previous || snapshot.room.phase !== "question" || (previous.phase === "question" && previous.index === snapshot.room.questionIndex)) return;
+
+    setQuestionStartFlash(true);
+    const timeout = window.setTimeout(() => setQuestionStartFlash(false), 1000);
+    return () => window.clearTimeout(timeout);
+  }, [snapshot?.room.phase, snapshot?.room.questionIndex]);
 
   useEffect(() => {
     if (snapshot) setOptimisticLobby(false);
@@ -260,7 +273,7 @@ export function PlayerScreen() {
             <div className="panel score-card"><p className="eyebrow">YOUR SCORE</p><strong>{snapshot ? <ScoreNumber value={snapshot.players.find((player) => player.id === storedPlayer.playerId)?.totalScore ?? 0} enabled={snapshot.room.phase !== "question"} /> : 0}</strong><span>points</span></div>
           </section>
 
-          <section className={`panel game-panel${snapshot?.question ? " has-question" : ""}${snapshot?.room.phase === "question" && currentSubmission ? " has-locked-answer" : ""}`}>
+          <section className={`panel game-panel${snapshot?.question ? " has-question" : ""}${snapshot?.room.phase === "question" && currentSubmission ? " has-locked-answer" : ""}${questionStartFlash ? " question-start-flash" : ""}`}>
             {connectionError && <p className="error-banner">{connectionError}</p>}
             {!snapshot ? optimisticLobby ? (
               <div className="waiting-state"><span className="big-icon">◷</span><p className="eyebrow">WAITING FOR HOST</p><h2>You’re in.</h2><p>The next question will appear here when the host starts the game.</p></div>

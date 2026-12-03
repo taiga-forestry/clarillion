@@ -41,7 +41,7 @@ input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px #0d766e1c; }
 }
 @media (prefers-reduced-motion: reduce) {
   .answer-rejected input { animation: none; }
-  .answer-result-banner, .rarity-chip, .score-delta { animation: none; }
+  .answer-result-banner, .rarity-chip, .score-delta, .question-start-flash, .question-start-flash .question-header { animation: none; }
 }
 .primary-button { min-height: 48px; border: 0; border-radius: 10px; padding: 0 18px; background: var(--teal); color: #fff; font-weight: 700; transition: background .15s, transform .15s; }
 .primary-button:hover:not(:disabled) { background: var(--teal-dark); transform: translateY(-1px); }
@@ -93,6 +93,16 @@ input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px #0d766e1c; }
 .score-card strong { font-size: 25px; }
 .game-panel { min-height: 240px; padding: clamp(20px, 5vw, 34px); }
 .game-panel.has-question { min-height: 205px; display: flex; flex-direction: column; justify-content: space-between; }
+.game-panel.question-start-flash { animation: question-panel-flash 1000ms ease-out; }
+.question-start-flash .question-header { animation: question-header-arrive 520ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes question-panel-flash {
+  0%, 100% { border-color: var(--line); box-shadow: 0 10px 28px #103c3510; }
+  28% { border-color: #0d766e; box-shadow: 0 0 0 4px #0d766e35, 0 10px 28px #103c3510; }
+}
+@keyframes question-header-arrive {
+  from { opacity: .35; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .waiting-state { padding: 18px 0; text-align: center; }
 .waiting-state .big-icon { display: block; margin-bottom: 14px; color: var(--teal); font-size: 30px; }
 .waiting-state h2 { font-size: 28px; }
