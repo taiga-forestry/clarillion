@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { formatCountdown, useCountdown } from "./use-countdown.js";
 import { useRoomPoll } from "./room-poll.js";
 import { formatAnswer, readApiError } from "./ui-types.js";
-import { ScoreNumber } from "./score-number.js";
+import { Leaderboard } from "./leaderboard.js";
 
 const HOST_TOKEN_KEY = "krillion-lite.host-token";
 
@@ -13,7 +13,9 @@ export function HostScreen() {
   const [token, setToken] = useState("");
   const [roomCode, setRoomCode] = useState("");
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
+  const [toastMessage, setToastMessage] = useState("");
+  const [toastExiting, setToastExiting] = useState(false);
+  const [toastError, setToastError] = useState(false);
   const { snapshot, serverOffsetMs, connectionError } = useRoomPoll(roomCode);
   const deadline = snapshot?.room.phase === "question" ? snapshot.room.deadlineAtMs : null;
   const remainingMs = useCountdown(deadline, serverOffsetMs);
@@ -27,9 +29,25 @@ export function HostScreen() {
     if (token) sessionStorage.setItem(HOST_TOKEN_KEY, token);
   }, [token]);
 
+  useEffect(() => {
+    if (!toastMessage) return;
+    setToastExiting(false);
+    const exitTimeout = window.setTimeout(() => setToastExiting(true), 2700);
+    const removeTimeout = window.setTimeout(() => setToastMessage(""), 3100);
+    return () => {
+      window.clearTimeout(exitTimeout);
+      window.clearTimeout(removeTimeout);
+    };
+  }, [toastMessage]);
+
+  function showToast(message: string, isError = false) {
+    setToastError(isError);
+    setToastMessage(message);
+  }
+
   async function hostAction(action: "start" | "advance") {
     setBusy(true);
-    setMessage("");
+    setToastMessage("");
     try {
       const response = await fetch(`/api/room/${encodeURIComponent(roomCode)}/${action}`, {
         method: "POST",
@@ -37,9 +55,9 @@ export function HostScreen() {
       });
       if (!response.ok) throw new Error(await readApiError(response));
       const result = await response.json() as { room: { phase: string } };
-      setMessage(result.room.phase === "finished" ? "Game finished." : result.room.phase === "results" ? "Answers are closed. Results are showing." : "Turn started.");
+      showToast(result.room.phase === "finished" ? "Game finished." : result.room.phase === "results" ? "Answers are closed. Results are showing." : "Turn started.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Host action failed.");
+      showToast(error instanceof Error ? error.message : "Host action failed.", true);
     } finally {
       setBusy(false);
     }
@@ -48,16 +66,16 @@ export function HostScreen() {
   async function resetGame() {
     if (!window.confirm(`Reset game ${roomCode}? This permanently deletes the room, players, scores, and answers.`)) return;
     setBusy(true);
-    setMessage("");
+    setToastMessage("");
     try {
       const response = await fetch(`/api/room/${encodeURIComponent(roomCode)}/reset`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!response.ok) throw new Error(await readApiError(response));
-      setMessage("Game reset. Players can join again.");
+      showToast("Game reset. Players can join again.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Could not reset the game.");
+      showToast(error instanceof Error ? error.message : "Could not reset the game.", true);
     } finally {
       setBusy(false);
     }
@@ -78,6 +96,7 @@ export function HostScreen() {
 
   return (
     <main className="page-shell host-shell">
+      {toastMessage && <div className={`side-toast${toastExiting ? " exiting" : ""}${toastError ? " error" : ""}`} role={toastError ? "alert" : "status"}>{toastMessage}</div>}
       <header className="topbar"><Link href="/" className="brand">Clarillion</Link><span className="host-tag">HOST PANEL</span></header>
       <section className="hero"><div><p className="eyebrow">GAME CONTROL</p><h1>Run the room.</h1><p className="lede">Start each turn, watch the timer, and reveal answers when you’re ready.</p></div><Link href="/" className="subtle-link">Player view ↗</Link></section>
 
@@ -96,15 +115,11 @@ export function HostScreen() {
             {canAct && <button className="primary-button host-action" onClick={() => void hostAction(action)} disabled={busy || (room?.phase === "lobby" && snapshot.players.length === 0)}>{busy ? "Updating…" : buttonLabel}</button>}
             {token && <button className="reset-action" onClick={() => void resetGame()} disabled={busy}>{busy ? "Updating…" : "Reset game"}</button>}
             {!token && <p className="field-hint">Enter your host token to control the game.</p>}
-            {message && <p className="notice">{message}</p>}
           </section>
 
           <div className="host-columns">
             <section className="panel leaderboard-panel"><div className="section-heading"><div><p className="eyebrow">ROOM</p><h2>Leaderboard</h2></div><span className="count-badge">{snapshot.players.length} {snapshot.players.length === 1 ? "player" : "players"}</span></div>
-              {snapshot.players.length === 0 ? <p className="muted">Players will appear here when they join.</p> : <ol className="leaderboard">{snapshot.players.map((player, index) => {
-                const roundPoints = snapshot.results?.find((result) => result.playerId === player.id)?.pointsAwarded ?? 0;
-                return <li key={player.id}><span className="rank">{index + 1}</span><span className="player-name">{player.name}</span><strong><ScoreNumber value={player.totalScore} initialValue={player.totalScore - roundPoints} enabled={room?.phase !== "question"} /></strong></li>;
-              })}</ol>}
+              {snapshot.players.length === 0 ? <p className="muted">Players will appear here when they join.</p> : <Leaderboard players={snapshot.players} results={snapshot.results} scoreEnabled={room?.phase !== "question"} />}
             </section>
 
             <section className="panel leaderboard-panel"><div className="section-heading"><div><p className="eyebrow">{room?.phase === "question" ? "RESPONSES" : "ROUND RESULTS"}</p><h2>Answers</h2></div><span className="count-badge">{snapshot.results?.length ?? 0}</span></div>

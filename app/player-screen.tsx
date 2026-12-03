@@ -6,6 +6,7 @@ import type { Submission } from "../src/game/room-types.js";
 import { formatCountdown, useCountdown } from "./use-countdown.js";
 import { useRoomPoll } from "./room-poll.js";
 import { ScoreNumber } from "./score-number.js";
+import { Leaderboard } from "./leaderboard.js";
 import { formatAnswer, readApiError, type StoredPlayer } from "./ui-types.js";
 
 const PLAYER_STORAGE_KEY = "krillion-lite.player";
@@ -49,6 +50,7 @@ export function PlayerScreen() {
   const [entrancePhotoIndex, setEntrancePhotoIndex] = useState(0);
   const [questionStartFlash, setQuestionStartFlash] = useState(false);
   const previousQuestion = useRef<{ phase: string; index: number } | null>(null);
+  const previousLeaderboardOrder = useRef<string[]>([]);
 
   useEffect(() => {
     if (!toastMessage) return;
@@ -97,6 +99,12 @@ export function PlayerScreen() {
     storedPlayer?.roomCode ?? "",
     storedPlayer?.playerToken,
   );
+
+  useEffect(() => {
+    if (snapshot?.room.phase === "results") {
+      previousLeaderboardOrder.current = snapshot.players.slice(0, 5).map((player) => player.id);
+    }
+  }, [snapshot?.room.phase, snapshot?.room.questionIndex, snapshot?.players]);
 
   useEffect(() => {
     if (!snapshot) return;
@@ -316,10 +324,7 @@ export function PlayerScreen() {
           </section>
 
           {showLeaderboard && snapshot && <section className="panel leaderboard-panel"><div className="section-heading"><div><p className="eyebrow">LIVE SCORES</p><h2>Leaderboard</h2></div><span className="count-badge">{snapshot.players.length} {snapshot.players.length === 1 ? "player" : "players"}</span></div>
-            {snapshot.players.length === 0 ? <p className="muted">No players yet.</p> : <ol className="leaderboard">{snapshot.players.map((player, index) => {
-              const roundPoints = snapshot.results?.find((result) => result.playerId === player.id)?.pointsAwarded ?? 0;
-              return <li key={player.id} className={player.id === storedPlayer.playerId ? "self" : ""}><span className="rank">{index + 1}</span><span className="player-name">{player.name}{player.id === storedPlayer.playerId && <small>YOU</small>}</span><strong><ScoreNumber value={player.totalScore} initialValue={player.totalScore - roundPoints} enabled /></strong></li>;
-            })}</ol>}
+            {snapshot.players.length === 0 ? <p className="muted">No players yet.</p> : <Leaderboard players={snapshot.players} results={snapshot.results} selfPlayerId={storedPlayer.playerId} scoreEnabled previousOrder={previousLeaderboardOrder.current} />}
           </section>}
           {message && snapshot?.room.phase !== "question" && <p className="notice">{message}</p>}
         </>
