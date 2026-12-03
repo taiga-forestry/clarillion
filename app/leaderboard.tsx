@@ -37,7 +37,7 @@ export function Leaderboard({ players, results, selfPlayerId, scoreEnabled, prev
           { transform: `translateY(${startY}px)`, opacity: startOpacity },
           { transform: "translateY(0)", opacity: 1 },
         ],
-        { duration: 1_200, delay: index * 75, easing: "cubic-bezier(.2,.8,.2,1)" },
+        { duration: 2_000, delay: index * 75, easing: "cubic-bezier(.2,.8,.2,1)" },
       );
     }
 

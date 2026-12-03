@@ -20,10 +20,3 @@ export function requireHost(request: Request): void {
   if (!supplied || supplied !== expected) throw new ApiError(401, "Host authorization required.");
 }
 
-export function turnDurationMs(): number {
-  const configured = Number(process.env.TURN_DURATION_MS ?? 25_000);
-  // if (!Number.isInteger(configured) || configured < 1_000 || configured > 10 * 60_000) {
-  //   throw new ApiError(500, "TURN_DURATION_MS must be between 1000 and 600000.");
-  // }
-  return configured;
-}

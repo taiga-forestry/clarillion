@@ -25,8 +25,9 @@ server-side data and are not returned in player snapshots.
    with your game set.
 5. Run `npm run dev`.
 
-`TURN_DURATION_MS` defaults to 25 seconds. The room code is the only player
-join gate; the host uses the bearer token in `HOST_TOKEN` for host actions.
+Free-response questions run for 25 seconds; multiple-choice questions run for
+15 seconds. The room code is the only player join gate; the host uses the
+bearer token in `HOST_TOKEN` for host actions.
 The host reset button deletes the room and its associated players and answers.
 
 ## API

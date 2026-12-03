@@ -6,7 +6,6 @@ import { scoreSubmission } from "../game/scoring.js";
 import type { GameQuestion } from "../game/types.js";
 import type { GameRoom, Player, PublicQuestion, Submission } from "../game/room-types.js";
 import { ApiError } from "./errors.js";
-import { turnDurationMs } from "./auth.js";
 import {
   addPlayer,
   deleteRoomKeys,
@@ -32,6 +31,10 @@ function serializePublicQuestion(question: GameQuestion): PublicQuestion {
   return question.kind === "free_response"
     ? { id: question.id, kind: question.kind, prompt: question.prompt }
     : { id: question.id, kind: question.kind, prompt: question.prompt, choices: question.choices };
+}
+
+function durationForNextQuestion(room: GameRoom): number {
+  return QUESTIONS[room.questionIndex + 1]?.kind === "multiple_choice" ? 15_000 : 25_000;
 }
 
 async function readCurrentRoom(code: string): Promise<GameRoom> {
@@ -65,7 +68,7 @@ export async function startGame(code: string): Promise<GameRoom> {
   checkQuestionConfig();
   const room = await readCurrentRoom(code);
   let next: GameRoom;
-  try { next = startNextTurn(room, QUESTIONS.length, Date.now(), turnDurationMs()); }
+  try { next = startNextTurn(room, QUESTIONS.length, Date.now(), durationForNextQuestion(room)); }
   catch (error) { throw new ApiError(409, error instanceof Error ? error.message : "Cannot start the game."); }
   if (!await saveRoomIfVersion(next, room.version)) throw new ApiError(409, "Room changed; refresh and try again.");
   return next;
@@ -80,7 +83,7 @@ export async function advanceGame(code: string): Promise<GameRoom> {
       const expired = closeTurnIfExpired(room, Date.now());
       next = expired.phase === "results" ? expired : closeTurn(expired);
     } else {
-      next = startNextTurn(room, QUESTIONS.length, Date.now(), turnDurationMs());
+      next = startNextTurn(room, QUESTIONS.length, Date.now(), durationForNextQuestion(room));
     }
   } catch (error) {
     throw new ApiError(409, error instanceof Error ? error.message : "Cannot advance the game.");
