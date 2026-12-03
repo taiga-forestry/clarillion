@@ -26,8 +26,8 @@ export async function readApiError(response: Response): Promise<string> {
   }
 }
 
-export function formatAnswer(submission: Submission, choices?: Array<{ id: string; text: string }>): string {
+export function formatAnswer(submission: Submission, choices?: Array<{ id: string; text: string }>, showCorrectness = true): string {
   return submission.kind === "free_response"
     ? submission.canonicalAnswer
-    : `${choices?.find((choice) => choice.id === submission.choiceId)?.text ?? submission.choiceId}${submission.correct ? " ✓" : " ✗"}`;
+    : `${choices?.find((choice) => choice.id === submission.choiceId)?.text ?? submission.choiceId}${showCorrectness ? (submission.correct ? " ✓" : " ✗") : ""}`;
 }

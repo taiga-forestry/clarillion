@@ -3,9 +3,10 @@ import { matchAnswer } from "./answer-matching.js";
 import type { GameQuestion } from "./types.js";
 import type { FreeResponseSubmission, MultipleChoiceSubmission, Submission } from "./room-types.js";
 
+const MULTIPLE_CHOICE_CORRECT_POINTS = 50;
+
 /**
- * Current policy: a free-response rarity value is the points awarded. Correct
- * multiple-choice answers are recorded as correct but score 0 until that rule is set.
+ * Free-response rarity and the configured multiple-choice award determine points.
  */
 export function scoreSubmission(
   question: GameQuestion,
@@ -36,7 +37,7 @@ export function scoreSubmission(
     playerId,
     choiceId: choice.id,
     correct: isCorrectChoice(question, choice.id),
-    pointsAwarded: 0,
+    pointsAwarded: isCorrectChoice(question, choice.id) ? MULTIPLE_CHOICE_CORRECT_POINTS : 0,
     receivedAtMs,
   };
   return submission;

@@ -93,7 +93,7 @@ export function HostScreen() {
           <section className="panel host-control-panel">
             <div className="control-copy"><p className="eyebrow">{room?.phase === "question" ? `QUESTION ${(room.questionIndex ?? 0) + 1} OF ${snapshot.questionCount}` : room?.phase?.toUpperCase()}</p><h2>{snapshot.question?.prompt ?? (room?.phase === "lobby" ? "Waiting for players" : "All questions complete")}</h2><p className="muted">{snapshot.players.length} players · room <strong>{roomCode}</strong></p></div>
             {room?.phase === "question" && <div className={`timer host-timer ${(remainingMs ?? 0) <= 5000 ? "urgent" : ""}`} aria-live="polite">{remaining}</div>}
-            {canAct && <button className="primary-button host-action" onClick={() => void hostAction(action)} disabled={busy}>{busy ? "Updating…" : buttonLabel}</button>}
+            {canAct && <button className="primary-button host-action" onClick={() => void hostAction(action)} disabled={busy || (room?.phase === "lobby" && snapshot.players.length === 0)}>{busy ? "Updating…" : buttonLabel}</button>}
             {token && <button className="reset-action" onClick={() => void resetGame()} disabled={busy}>{busy ? "Updating…" : "Reset game"}</button>}
             {!token && <p className="field-hint">Enter your host token to control the game.</p>}
             {message && <p className="notice">{message}</p>}

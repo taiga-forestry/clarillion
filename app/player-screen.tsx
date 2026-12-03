@@ -15,6 +15,23 @@ const ENTRANCE_PHOTOS = [
   { src: "/photos/photo-3.svg", alt: "Placeholder photo 3" },
 ];
 
+function answerBannerTone(submission: Submission, revealed: boolean): string {
+  if (!revealed) return "answer-banner-neutral";
+  if (submission.kind === "multiple_choice") return submission.correct ? "answer-banner-correct" : "answer-banner-neutral";
+  if (submission.rarity < 40) return "answer-banner-common";
+  if (submission.rarity < 60) return "answer-banner-rare";
+  if (submission.rarity < 75) return "answer-banner-deep-cut";
+  return "answer-banner-clarillion";
+}
+
+function answerRarityLabel(submission: Submission): string | null {
+  if (submission.kind === "multiple_choice") return submission.correct ? "Correct" : null;
+  if (submission.rarity < 40) return "Common";
+  if (submission.rarity < 60) return "Rare";
+  if (submission.rarity < 75) return "Deep Cut";
+  return "Clarillion";
+}
+
 export function PlayerScreen() {
   const [storedPlayer, setStoredPlayer] = useState<StoredPlayer | null>(null);
   const [optimisticLobby, setOptimisticLobby] = useState(false);
@@ -92,7 +109,10 @@ export function PlayerScreen() {
 
     localStorage.removeItem(PLAYER_STORAGE_KEY);
     setStoredPlayer(null);
+    setOptimisticSubmission(null);
     setAnswer("");
+    setAnswerRejected(false);
+    setAnswerCorrection(null);
     setMessage("");
     setToastMessage("The game was reset. Please join again.");
   }, [snapshot, storedPlayer]);
@@ -116,6 +136,7 @@ export function PlayerScreen() {
         name: result.player.name,
       };
       localStorage.setItem(PLAYER_STORAGE_KEY, JSON.stringify(player));
+      setOptimisticSubmission(null);
       setOptimisticLobby(true);
       setStoredPlayer(player);
       setToastMessage("You joined the room.");
@@ -185,6 +206,7 @@ export function PlayerScreen() {
       localStorage.removeItem(PLAYER_STORAGE_KEY);
       setStoredPlayer(null);
       setOptimisticLobby(false);
+      setOptimisticSubmission(null);
       setRoomCode(storedPlayer.roomCode);
       setName(storedPlayer.name);
       setAnswer("");
@@ -252,10 +274,14 @@ export function PlayerScreen() {
                 {snapshot.room.phase === "results" ? (
                   <div className="result-state">
                     <p className="muted">Waiting for the host to continue…</p>
-                    {currentSubmission ? <p className="success-banner">Your answer: <strong>{formatAnswer(currentSubmission, snapshot.question?.choices)}</strong> · +{currentSubmission.pointsAwarded} points</p> : <p className="notice">No answer was recorded for this question.</p>}
+                    {currentSubmission ? <p className={`answer-result-banner ${answerBannerTone(currentSubmission, true)}`}>
+                      Your answer: <strong>{formatAnswer(currentSubmission, snapshot.question?.choices)}</strong>
+                      {answerRarityLabel(currentSubmission) && <span className="rarity-chip">{answerRarityLabel(currentSubmission)}</span>}
+                      · +{currentSubmission.pointsAwarded} points
+                    </p> : <p className="notice">No answer was recorded for this question.</p>}
                   </div>
                 ) : currentSubmission ? (
-                  <p className="success-banner">Answer locked in: <strong>{formatAnswer(currentSubmission, snapshot.question?.choices)}</strong></p>
+                  <p className="locked-answer-banner">Locked in: <strong>{formatAnswer(currentSubmission, snapshot.question?.choices, false)}</strong></p>
                 ) : active ? (
                   <form onSubmit={submitAnswer} className="answer-form">
                     {snapshot.question.kind === "free_response" ? (
