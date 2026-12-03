@@ -4,6 +4,7 @@ import type { GameQuestion } from "./types.js";
 import type { FreeResponseSubmission, MultipleChoiceSubmission, Submission } from "./room-types.js";
 
 const MULTIPLE_CHOICE_CORRECT_POINTS = 50;
+const MULTIPLE_CHOICE_MIN_CORRECT_POINTS = 10;
 
 type TurnTiming = { startedAtMs: number; deadlineAtMs: number };
 
@@ -12,12 +13,13 @@ function speedAdjustedPoints(receivedAtMs: number, timing?: TurnTiming): number 
   const durationMs = timing.deadlineAtMs - timing.startedAtMs;
   if (durationMs <= 0) return 0;
   const remainingFraction = Math.max(0, Math.min(1, (timing.deadlineAtMs - receivedAtMs) / durationMs));
-  return Math.round(MULTIPLE_CHOICE_CORRECT_POINTS * remainingFraction);
+  const variablePoints = MULTIPLE_CHOICE_CORRECT_POINTS - MULTIPLE_CHOICE_MIN_CORRECT_POINTS;
+  return MULTIPLE_CHOICE_MIN_CORRECT_POINTS + Math.round(variablePoints * remainingFraction);
 }
 
 /**
  * Free-response rarity determines points. Correct multiple-choice answers earn
- * up to 50 points, scaled linearly by the fraction of the turn remaining.
+ * between 10 and 50 points, scaled linearly by the fraction of the turn remaining.
  */
 export function scoreSubmission(
   question: GameQuestion,

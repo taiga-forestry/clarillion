@@ -60,7 +60,7 @@ the turn.
 ## Current scoring rule
 
 For free-response questions, the configured rarity value is awarded as points.
-Correct multiple-choice answers earn up to 50 points, scaled linearly by the
+Correct multiple-choice answers earn 10–50 points, scaled linearly by the
 fraction of the question time remaining; incorrect answers earn zero points.
 
 ## Checks
