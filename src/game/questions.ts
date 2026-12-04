@@ -191,7 +191,7 @@ export const QUESTIONS: GameQuestion[] = [
       { canonical: "Sushi", aliases: [], tag: "deep-cut" },
 
       // clarillion!
-      { canonical: "Winnie the Pooh", aliases: ["Winnie", "Pooh"], tag: "deep-cut" },
+      { canonical: "Winnie the Pooh", aliases: ["Winnie", "Pooh"], tag: "clarillion" },
     ]
   },
 ];

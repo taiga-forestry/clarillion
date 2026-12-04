@@ -35,6 +35,7 @@ export function PlayerScreen() {
   const [name, setName] = useState("");
   const [answer, setAnswer] = useState("");
   const [answerRejected, setAnswerRejected] = useState(false);
+  const [answerCorrection, setAnswerCorrection] = useState<{ from: string; to: string } | null>(null);
   const [answerRejectCount, setAnswerRejectCount] = useState(0);
   const [optimisticSubmission, setOptimisticSubmission] = useState<{ questionIndex: number; submission: Submission } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -134,6 +135,7 @@ export function PlayerScreen() {
     setOptimisticSubmission(null);
     setAnswer("");
     setAnswerRejected(false);
+    setAnswerCorrection(null);
     showToast("The game was reset. Please join again.");
   }, [snapshot, storedPlayer]);
 
@@ -173,6 +175,7 @@ export function PlayerScreen() {
     setBusy(true);
     setToastMessage("");
     setAnswerRejected(false);
+    setAnswerCorrection(null);
     try {
       const response = await fetch(`/api/room/${encodeURIComponent(storedPlayer.roomCode)}/answer`, {
         method: "POST",
@@ -183,7 +186,7 @@ export function PlayerScreen() {
       if (!response.ok) throw new Error(result.error ?? `Request failed (${response.status})`);
       if (result.status === "correction_suggested" && result.suggestion?.kind === "free_response") {
         setAnswer(result.suggestion.canonicalAnswer);
-        showToast(`Possible correction: ${result.suggestion.rawAnswer} → ${result.suggestion.canonicalAnswer}. Submit again to confirm.`);
+        setAnswerCorrection({ from: result.suggestion.rawAnswer, to: result.suggestion.canonicalAnswer });
       } else if (result.status === "no_match") {
         setAnswerRejected(snapshot.question?.kind === "free_response");
         if (snapshot.question?.kind === "free_response") setAnswerRejectCount((count) => count + 1);
@@ -306,7 +309,8 @@ export function PlayerScreen() {
                   <form onSubmit={submitAnswer} className="answer-form">
                     {snapshot.question.kind === "free_response" ? (
                       <>
-                        <label className={answerRejected ? "answer-rejected" : ""}><input key={answerRejectCount} autoFocus value={answer} onChange={(event) => { setAnswer(event.target.value); setAnswerRejected(false); }} maxLength={200} autoComplete="off" placeholder="Type your answer…" aria-invalid={answerRejected} /></label>
+                        {answerCorrection ? <p className="correction-notice" role="status">Possible correction: {answerCorrection.from} → {answerCorrection.to}. Submit again to confirm.</p> : <p className="rejection-notice" role="alert" aria-hidden={!answerRejected}>{answerRejected ? "Try again, answer not accepted." : ""}</p>}
+                        <label className={answerRejected ? "answer-rejected" : ""}><input key={answerRejectCount} autoFocus value={answer} onChange={(event) => { setAnswer(event.target.value); setAnswerRejected(false); setAnswerCorrection(null); }} maxLength={200} autoComplete="off" placeholder="Type your answer…" aria-invalid={answerRejected} /></label>
                       </>
                     ) : (
                       <div className="choice-list" role="group" aria-label="Answer choices">
