@@ -158,7 +158,6 @@ export const QUESTIONS: GameQuestion[] = [
       { canonical: "Speedcats", aliases: ["Puma", "Pumas", "Silver Pumas"], tag: "deep-cut" },
       { canonical: "Tall Brown Boots", aliases: ["Brown Boots"], tag: "deep-cut" },
       { canonical: "Speedcats", aliases: ["Puma", "Pumas", "Silver Pumas"], tag: "deep-cut" },
-      { canonical: "Speedcats", aliases: ["Puma", "Pumas", "Silver Pumas"], tag: "deep-cut" },
 
       // clarillion!
       { canonical: "Onitsuka Tigers", aliases: ["Tigers", "Onitsuka"], tag: "clarillion" },

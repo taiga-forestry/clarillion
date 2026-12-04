@@ -270,7 +270,7 @@ export function PlayerScreen() {
             <form onSubmit={join} className="stack-form">
               <label>PIN<input value={roomCode} onChange={(event) => setRoomCode(event.target.value.toLocaleUpperCase("en-US"))} autoCapitalize="characters" autoComplete="off" required /></label>
               <label>Name<input value={name} onChange={(event) => setName(event.target.value)} maxLength={24} autoComplete="nickname" required /></label>
-              <button className="primary-button" disabled={busy}>{busy ? "Joining…" : "Join the Clarillion :)"}</button>
+              <button className="primary-button" disabled={busy}>{busy ? "Joining…" : "Join the Clarillion 🌟"}</button>
             </form>
           </section>
         </>
