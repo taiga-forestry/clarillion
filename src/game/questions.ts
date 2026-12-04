@@ -27,6 +27,7 @@ const ANSWER_TAGS = new Set<AnswerTag>(["common", "rare", "deep-cut", "clarillio
 
 /** Replace these demo rounds with the hand-authored game set. Answer keys are never sent to clients. */
 export const QUESTIONS: GameQuestion[] = [
+  // ========= MULTIPLE CHOICE =========
   {
     kind: "multiple_choice",
     id: "fav-meal",
@@ -135,6 +136,67 @@ export const QUESTIONS: GameQuestion[] = [
   //   ],
   //   correctChoiceId: "jupiter",
   // },
+  // ========= FREE RESPONSE =========
+  {
+    kind: "free_response",
+    id: "shoes-frq",
+    prompt: "Name a pair of shoes that Claire owns.",
+    answers: [
+      // common
+      { canonical: "Sneakers", aliases: [], tag: "common" },
+      { canonical: "Heels", aliases: [], tag: "common" },
+
+      // rare
+      { canonical: "Nike Sneakers", aliases: ["Nike", "Nikes", "Nike Airmax", "Nike Airmaxes", "Airmax", "Airmaxes"], tag: "rare" },
+      { canonical: "Slippers", aliases: [], tag: "rare" },
+      { canonical: "Flats", aliases: [], tag: "rare" },
+      { canonical: "Black Boots", aliases: ["Boots"], tag: "rare" },
+      { canonical: "Black Heels", aliases: [], tag: "rare" },
+
+      // deep cut
+      { canonical: "Crocs", aliases: [], tag: "deep-cut" },
+      { canonical: "Dolce Vita Flats", aliases: ["Dolce Vita", "Dolce Vitas", "Black Flats", "White Flats"], tag: "deep-cut" },
+      { canonical: "Speedcats", aliases: ["Puma", "Pumas", "Silver Pumas"], tag: "deep-cut" },
+      { canonical: "Tall Brown Boots", aliases: ["Brown Boots"], tag: "deep-cut" },
+      { canonical: "Speedcats", aliases: ["Puma", "Pumas", "Silver Pumas"], tag: "deep-cut" },
+      { canonical: "Speedcats", aliases: ["Puma", "Pumas", "Silver Pumas"], tag: "deep-cut" },
+
+      // clarillion!
+      { canonical: "Onitsuka Tigers", aliases: ["Tigers", "Onitsuka"], tag: "clarillion" },
+    ]
+  },
+  {
+    kind: "free_response",
+    id: "halloween-frq",
+    prompt: "Name a costume Claire has ever worn for Halloween.",
+    answers: [
+      // common
+      { canonical: "Other Mother (Coraline)", aliases: ["Other Mother", "Coraline"], tag: "common" },
+
+      // rare
+      { canonical: "Tricky (Subway Surfers)", aliases: ["Subway Surfer", "Subway Surfers", "Subway Surfer Girl", "Subway Surfers Girl", "Tricky"], tag: "rare" },
+      { canonical: "Toucan Sam (Fruit Loops)", aliases: ["Sam", "Toucan", "Toucan Sam", "Fruit Loop", "Fruit Loops", "Blue Bird", "Cereal"], tag: "rare" },
+      { canonical: "Bee", aliases: ["Insect", "Insects", "Bug", "Bugs"], tag: "rare" },
+      { canonical: "Deer", aliases: [], tag: "rare" },
+      { canonical: "Fairy", aliases: [], tag: "rare" },
+
+      // deep cut
+      { canonical: "Eve (WALL-E)", aliases: ["WALL-E", "Eve"], tag: "deep-cut" },
+      { canonical: "Sadness (Inside Out)", aliases: ["Sadness", "Inside Out"], tag: "deep-cut" },
+      { canonical: "Queen of Hearts", aliases: [], tag: "deep-cut" },
+      { canonical: "Mei (Avatar the Last Airbender)", aliases: ["Mei", "ATLA", "Avatar", "Avatar the Last Airbender"], tag: "deep-cut" },
+      { canonical: "The B in BNPL", aliases: ["B", "BNPL", "BNPL Letters", "B in BNPL"], tag: "deep-cut" },
+      { canonical: "The B in RGB", aliases: ["RGB", "Colors", "RGB Colors", "B in RGB"], tag: "deep-cut" },
+      { canonical: "Puss in Boots", aliases: ["Puss", "Shrek"], tag: "deep-cut" },
+      { canonical: "Mean Girls", aliases: ["Regina George", "Regina"], tag: "deep-cut" },
+      { canonical: "Purple Fairy", aliases: [], tag: "deep-cut" },
+      { canonical: "Avocado", aliases: [], tag: "deep-cut" },
+      { canonical: "Sushi", aliases: [], tag: "deep-cut" },
+
+      // clarillion!
+      { canonical: "Winnie the Pooh", aliases: ["Winnie", "Pooh"], tag: "deep-cut" },
+    ]
+  },
 ];
 
 export function validateQuestions(questions: readonly GameQuestion[]): void {

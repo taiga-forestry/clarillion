@@ -48,10 +48,17 @@ export function matchAnswer(
     };
   }
 
-  // Compare each canonical answer once. Aliases are for explicit exact matches;
-  // fuzzy matching aliases can create surprising corrections between concepts.
+  // Compare each accepted answer once, using its canonical form and aliases.
+  // The canonical answer is still returned when an alias is the closest match.
   const ranked = answers
-    .map((answer) => ({ answer, distance: damerauLevenshtein(normalizedInput, normalizeAnswer(answer.canonical)) }))
+    .map((answer) => ({
+      answer,
+      distance: Math.min(
+        ...[answer.canonical, ...(answer.aliases ?? [])].map((variant) =>
+          damerauLevenshtein(normalizedInput, normalizeAnswer(variant)),
+        ),
+      ),
+    }))
     .sort((a, b) => a.distance - b.distance);
   if (ranked.length === 0) return { status: "no_match" };
 

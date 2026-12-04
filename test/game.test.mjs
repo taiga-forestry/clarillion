@@ -31,6 +31,12 @@ test("corrects a clear typo", () => {
   });
 });
 
+test("corrects a clear typo in an alias", () => {
+  assert.deepEqual(matchAnswer("Mexican walkng fish", answers), {
+    status: "matched", canonical: "Axolotl", tag: "clarillion", via: "correction",
+  });
+});
+
 test("returns no match for unrelated input", () => {
   assert.deepEqual(matchAnswer("spaceship", answers), { status: "no_match" });
 });
