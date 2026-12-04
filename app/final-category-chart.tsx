@@ -24,14 +24,8 @@ export function FinalCategoryChart({ submissions, questionCount }: { submissions
   for (const submission of submissions) {
     if (submission.kind === "multiple_choice") {
       counts[submission.correct ? "correct" : "incorrect"] += 1;
-    } else if (submission.rarity < 40) {
-      counts.common += 1;
-    } else if (submission.rarity < 60) {
-      counts.rare += 1;
-    } else if (submission.rarity < 75) {
-      counts["deep-cut"] += 1;
     } else {
-      counts.clarillion += 1;
+      counts[submission.tag] += 1;
     }
   }
   counts.incorrect += Math.max(0, questionCount - submissions.length);

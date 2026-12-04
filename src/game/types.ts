@@ -1,10 +1,12 @@
+export type AnswerTag = "common" | "rare" | "deep-cut" | "clarillion";
+
 export interface AcceptedAnswer {
   /** The answer displayed in results and used as its stable identity. */
   canonical: string;
   /** Optional alternate spellings, abbreviations, or common names. */
-  aliases?: string[];
-  /** Author-defined score or rarity value. */
-  rarity: number;
+  aliases?: readonly string[];
+  /** Author-defined answer category. */
+  tag: AnswerTag;
 }
 
 export interface FreeResponseQuestion {
@@ -25,6 +27,6 @@ export interface MultipleChoiceQuestion {
 export type GameQuestion = FreeResponseQuestion | MultipleChoiceQuestion;
 
 export type AnswerMatch =
-  | { status: "matched"; canonical: string; rarity: number; via: "exact" | "alias" | "correction" }
+  | { status: "matched"; canonical: string; tag: AnswerTag; via: "exact" | "alias" | "correction" }
   | { status: "no_match" }
   | { status: "ambiguous"; candidates: string[] };

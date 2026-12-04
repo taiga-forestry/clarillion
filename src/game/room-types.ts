@@ -1,4 +1,4 @@
-import type { GameQuestion } from "./types.js";
+import type { AnswerTag, GameQuestion } from "./types.js";
 
 export type RoomPhase = "lobby" | "question" | "results" | "finished";
 
@@ -27,7 +27,7 @@ export interface FreeResponseSubmission {
   playerId: string;
   rawAnswer: string;
   canonicalAnswer: string;
-  rarity: number;
+  tag: AnswerTag;
   pointsAwarded: number;
   matchedVia: "exact" | "alias" | "correction";
   receivedAtMs: number;

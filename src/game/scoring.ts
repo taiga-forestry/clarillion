@@ -1,25 +1,32 @@
 import { isCorrectChoice } from "./multiple-choice.js";
 import { matchAnswer } from "./answer-matching.js";
-import type { GameQuestion } from "./types.js";
+import type { AnswerTag, GameQuestion } from "./types.js";
 import type { FreeResponseSubmission, MultipleChoiceSubmission, Submission } from "./room-types.js";
 
-const MULTIPLE_CHOICE_CORRECT_POINTS = 50;
-const MULTIPLE_CHOICE_MIN_CORRECT_POINTS = 10;
+export const ANSWER_TAG_POINTS: Record<AnswerTag, number> = {
+  common: 60,
+  rare: 100,
+  "deep-cut": 150,
+  clarillion: 230,
+};
+
+const MULTIPLE_CHOICE_MAX_CORRECT_POINTS = 100;
+const MULTIPLE_CHOICE_MIN_CORRECT_POINTS = 20;
 
 type TurnTiming = { startedAtMs: number; deadlineAtMs: number };
 
 function speedAdjustedPoints(receivedAtMs: number, timing?: TurnTiming): number {
-  if (!timing) return MULTIPLE_CHOICE_CORRECT_POINTS;
+  if (!timing) return MULTIPLE_CHOICE_MAX_CORRECT_POINTS;
   const durationMs = timing.deadlineAtMs - timing.startedAtMs;
   if (durationMs <= 0) return 0;
   const remainingFraction = Math.max(0, Math.min(1, (timing.deadlineAtMs - receivedAtMs) / durationMs));
-  const variablePoints = MULTIPLE_CHOICE_CORRECT_POINTS - MULTIPLE_CHOICE_MIN_CORRECT_POINTS;
+  const variablePoints = MULTIPLE_CHOICE_MAX_CORRECT_POINTS - MULTIPLE_CHOICE_MIN_CORRECT_POINTS;
   return MULTIPLE_CHOICE_MIN_CORRECT_POINTS + Math.round(variablePoints * remainingFraction);
 }
 
 /**
- * Free-response rarity determines points. Correct multiple-choice answers earn
- * between 10 and 50 points, scaled linearly by the fraction of the turn remaining.
+ * Free-response tags determine points. Correct multiple-choice answers earn
+ * between 20 and 100 points, scaled linearly by the fraction of the turn remaining.
  */
 export function scoreSubmission(
   question: GameQuestion,
@@ -36,8 +43,8 @@ export function scoreSubmission(
       playerId,
       rawAnswer: input,
       canonicalAnswer: result.canonical,
-      rarity: result.rarity,
-      pointsAwarded: result.rarity,
+      tag: result.tag,
+      pointsAwarded: ANSWER_TAG_POINTS[result.tag],
       matchedVia: result.via,
       receivedAtMs,
     };

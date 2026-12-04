@@ -7,9 +7,9 @@ import {
 } from "../dist/index.js";
 
 const answers = [
-  { canonical: "Axolotl", aliases: ["Mexican walking fish"], rarity: 90 },
-  { canonical: "Salamander", aliases: ["newt"], rarity: 30 },
-  { canonical: "Aardvark", rarity: 60 },
+  { canonical: "Axolotl", aliases: ["Mexican walking fish"], tag: "clarillion" },
+  { canonical: "Salamander", aliases: ["newt"], tag: "common" },
+  { canonical: "Aardvark", tag: "deep-cut" },
 ];
 
 test("normalizes case, accents, punctuation, and whitespace", () => {
@@ -18,16 +18,16 @@ test("normalizes case, accents, punctuation, and whitespace", () => {
 
 test("matches canonical answers and explicit aliases", () => {
   assert.deepEqual(matchAnswer("AXOLOTL", answers), {
-    status: "matched", canonical: "Axolotl", rarity: 90, via: "exact",
+    status: "matched", canonical: "Axolotl", tag: "clarillion", via: "exact",
   });
   assert.deepEqual(matchAnswer("Mexican walking fish", answers), {
-    status: "matched", canonical: "Axolotl", rarity: 90, via: "alias",
+    status: "matched", canonical: "Axolotl", tag: "clarillion", via: "alias",
   });
 });
 
 test("corrects a clear typo", () => {
   assert.deepEqual(matchAnswer("axolotll", answers), {
-    status: "matched", canonical: "Axolotl", rarity: 90, via: "correction",
+    status: "matched", canonical: "Axolotl", tag: "clarillion", via: "correction",
   });
 });
 
@@ -37,9 +37,9 @@ test("returns no match for unrelated input", () => {
 
 test("ships a valid demo set with a correctable free-response answer", () => {
   validateQuestions(QUESTIONS);
-  assert.equal(QUESTIONS.length, 2);
+  assert.equal(QUESTIONS.length, 4);
   assert.deepEqual(matchAnswer("Januarry", QUESTIONS[0].answers), {
-    status: "matched", canonical: "January", rarity: 50, via: "correction",
+    status: "matched", canonical: "January", tag: "common", via: "correction",
   });
 });
 
@@ -79,12 +79,13 @@ test("starts a turn, closes it on expiry, and advances only from results", () =>
   assert.equal(closeTurn(firstTurn).phase, "results");
 });
 
-test("scores free response from rarity and stores multiple-choice correctness pending scoring policy", () => {
+test("scores free response from its tag and multiple choice by timing", () => {
   const free = scoreSubmission(
     { kind: "free_response", id: "f1", prompt: "Name one", answers },
     "player-1", "AXOLOTL", 1_000,
   );
-  assert.equal(free.pointsAwarded, 90);
+  assert.equal(free.pointsAwarded, 230);
+  assert.equal(free.tag, "clarillion");
   assert.equal(free.canonicalAnswer, "Axolotl");
 
   const multipleChoice = scoreSubmission(
@@ -95,7 +96,16 @@ test("scores free response from rarity and stores multiple-choice correctness pe
     "player-1", "b", 1_000,
   );
   assert.equal(multipleChoice.correct, true);
-  assert.equal(multipleChoice.pointsAwarded, 0);
+  assert.equal(multipleChoice.pointsAwarded, 100);
+
+  const atDeadline = scoreSubmission(
+    {
+      kind: "multiple_choice", id: "m2", prompt: "Pick one",
+      choices: [{ id: "a", text: "A" }, { id: "b", text: "B" }], correctChoiceId: "b",
+    },
+    "player-1", "b", 10_000, { startedAtMs: 0, deadlineAtMs: 10_000 },
+  );
+  assert.equal(atDeadline.pointsAwarded, 20);
 });
 
 // ====== personal tests ======

@@ -32,10 +32,7 @@ export function RoundCategoryChart({ question, results, playerCount, onStartNext
     };
     for (const result of results) {
       if (result.kind !== "free_response") continue;
-      if (result.rarity < 40) counts.common += 1;
-      else if (result.rarity < 60) counts.rare += 1;
-      else if (result.rarity < 75) counts["deep-cut"] += 1;
-      else counts.clarillion += 1;
+      counts[result.tag] += 1;
     }
     bars = [
       { id: "common", label: "Common", count: counts.common },
@@ -61,8 +58,8 @@ export function RoundCategoryChart({ question, results, playerCount, onStartNext
       shoutouts.push(`Shoutout to ${joinNames(fastestNames)} for answering correctly within ${elapsedSeconds} s!`);
     }
   } else if (question.kind === "free_response") {
-    const clarillionNames = results.filter((result) => result.kind === "free_response" && result.rarity >= 75).map(({ playerId }) => playerId);
-    const deepCutNames = results.filter((result) => result.kind === "free_response" && result.rarity >= 60 && result.rarity < 75).map(({ playerId }) => playerId);
+    const clarillionNames = results.filter((result) => result.kind === "free_response" && result.tag === "clarillion").map(({ playerId }) => playerId);
+    const deepCutNames = results.filter((result) => result.kind === "free_response" && result.tag === "deep-cut").map(({ playerId }) => playerId);
     if (clarillionNames.length > 0) {
       shoutouts.push(`Shoutout to ${joinNames(clarillionNames)} for getting ${clarillionNames.length === 1 ? "a Clarillion" : "Clarillions"}!`);
     }

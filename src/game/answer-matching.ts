@@ -43,7 +43,7 @@ export function matchAnswer(
     return {
       status: "matched",
       canonical: exact.answer.canonical,
-      rarity: exact.answer.rarity,
+      tag: exact.answer.tag,
       via: exact.via,
     };
   }
@@ -67,7 +67,7 @@ export function matchAnswer(
   return {
     status: "matched",
     canonical: best.answer.canonical,
-    rarity: best.answer.rarity,
+    tag: best.answer.tag,
     via: "correction",
   };
 }

@@ -20,18 +20,12 @@ const ENTRANCE_PHOTOS = [
 function answerBannerTone(submission: Submission, revealed: boolean): string {
   if (!revealed) return "answer-banner-neutral";
   if (submission.kind === "multiple_choice") return submission.correct ? "answer-banner-correct" : "answer-banner-neutral";
-  if (submission.rarity < 40) return "answer-banner-common";
-  if (submission.rarity < 60) return "answer-banner-rare";
-  if (submission.rarity < 75) return "answer-banner-deep-cut";
-  return "answer-banner-clarillion";
+  return `answer-banner-${submission.tag}`;
 }
 
-function answerRarityLabel(submission: Submission): string | null {
+function answerTagLabel(submission: Submission): string | null {
   if (submission.kind === "multiple_choice") return submission.correct ? "Correct" : null;
-  if (submission.rarity < 40) return "Common";
-  if (submission.rarity < 60) return "Rare";
-  if (submission.rarity < 75) return "Deep Cut";
-  return "Clarillion";
+  return submission.tag === "deep-cut" ? "Deep Cut" : submission.tag[0].toUpperCase() + submission.tag.slice(1);
 }
 
 export function PlayerScreen() {
@@ -41,17 +35,20 @@ export function PlayerScreen() {
   const [name, setName] = useState("");
   const [answer, setAnswer] = useState("");
   const [answerRejected, setAnswerRejected] = useState(false);
-  const [answerCorrection, setAnswerCorrection] = useState<{ from: string; to: string } | null>(null);
   const [answerRejectCount, setAnswerRejectCount] = useState(0);
   const [optimisticSubmission, setOptimisticSubmission] = useState<{ questionIndex: number; submission: Submission } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
   const [toastMessage, setToastMessage] = useState("");
   const [toastExiting, setToastExiting] = useState(false);
+  const [toastError, setToastError] = useState(false);
   const [entrancePhotoIndex, setEntrancePhotoIndex] = useState(0);
   const [questionStartFlash, setQuestionStartFlash] = useState(false);
   const previousQuestion = useRef<{ phase: string; index: number } | null>(null);
   const previousLeaderboardOrder = useRef<string[]>([]);
+  const { snapshot, serverOffsetMs, connectionError } = useRoomPoll(
+    storedPlayer?.roomCode ?? "",
+    storedPlayer?.playerToken,
+  );
 
   useEffect(() => {
     if (!toastMessage) return;
@@ -63,6 +60,15 @@ export function PlayerScreen() {
       window.clearTimeout(removeTimeout);
     };
   }, [toastMessage]);
+
+  function showToast(message: string, isError = false) {
+    setToastError(isError);
+    setToastMessage(message);
+  }
+
+  useEffect(() => {
+    if (connectionError) showToast(connectionError, true);
+  }, [connectionError]);
 
   useEffect(() => {
     if (storedPlayer) return;
@@ -76,7 +82,6 @@ export function PlayerScreen() {
     if (!answerRejected) return;
     const timeout = window.setTimeout(() => {
       setAnswerRejected(false);
-      setMessage("");
     }, 1800);
     return () => window.clearTimeout(timeout);
   }, [answerRejected, answerRejectCount]);
@@ -95,11 +100,6 @@ export function PlayerScreen() {
       localStorage.removeItem(PLAYER_STORAGE_KEY);
     }
   }, []);
-
-  const { snapshot, serverOffsetMs, connectionError } = useRoomPoll(
-    storedPlayer?.roomCode ?? "",
-    storedPlayer?.playerToken,
-  );
 
   useEffect(() => {
     if (snapshot?.room.phase === "results") {
@@ -134,15 +134,13 @@ export function PlayerScreen() {
     setOptimisticSubmission(null);
     setAnswer("");
     setAnswerRejected(false);
-    setAnswerCorrection(null);
-    setMessage("");
-    setToastMessage("The game was reset. Please join again.");
+    showToast("The game was reset. Please join again.");
   }, [snapshot, storedPlayer]);
 
   async function join(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
-    setMessage("");
+    setToastMessage("");
     try {
       const response = await fetch("/api/room/join", {
         method: "POST",
@@ -161,9 +159,9 @@ export function PlayerScreen() {
       setOptimisticSubmission(null);
       setOptimisticLobby(true);
       setStoredPlayer(player);
-      setToastMessage("You joined the room.");
+      showToast("You joined the room.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Could not join the room.");
+      showToast(error instanceof Error ? error.message : "Could not join the room.", true);
     } finally {
       setBusy(false);
     }
@@ -173,9 +171,8 @@ export function PlayerScreen() {
     event.preventDefault();
     if (!storedPlayer || !snapshot) return;
     setBusy(true);
-    setMessage("");
+    setToastMessage("");
     setAnswerRejected(false);
-    setAnswerCorrection(null);
     try {
       const response = await fetch(`/api/room/${encodeURIComponent(storedPlayer.roomCode)}/answer`, {
         method: "POST",
@@ -186,18 +183,18 @@ export function PlayerScreen() {
       if (!response.ok) throw new Error(result.error ?? `Request failed (${response.status})`);
       if (result.status === "correction_suggested" && result.suggestion?.kind === "free_response") {
         setAnswer(result.suggestion.canonicalAnswer);
-        setAnswerCorrection({ from: result.suggestion.rawAnswer, to: result.suggestion.canonicalAnswer });
+        showToast(`Possible correction: ${result.suggestion.rawAnswer} → ${result.suggestion.canonicalAnswer}. Submit again to confirm.`);
       } else if (result.status === "no_match") {
         setAnswerRejected(snapshot.question?.kind === "free_response");
         if (snapshot.question?.kind === "free_response") setAnswerRejectCount((count) => count + 1);
-        setMessage("That answer wasn’t recognized. Try another spelling or answer.");
+        showToast("That answer wasn’t recognized. Try another spelling or answer.", true);
       } else if (result.status === "ambiguous") {
         setAnswerRejected(snapshot.question?.kind === "free_response");
         if (snapshot.question?.kind === "free_response") setAnswerRejectCount((count) => count + 1);
-        setMessage(`Which did you mean? ${result.candidates?.join(" or ") ?? ""}`);
+        showToast(`Which did you mean? ${result.candidates?.join(" or ") ?? ""}`, true);
       } else {
         setAnswerRejected(false);
-        setMessage("");
+        setToastMessage("");
         if (result.status === "accepted" && result.submission) {
           setOptimisticSubmission({ questionIndex: snapshot.room.questionIndex, submission: result.submission });
           if (result.submission.kind === "free_response" && result.submission.matchedVia === "correction") {
@@ -209,7 +206,7 @@ export function PlayerScreen() {
         }
       }
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Could not submit your answer.");
+      showToast(error instanceof Error ? error.message : "Could not submit your answer.", true);
     } finally {
       setBusy(false);
     }
@@ -218,7 +215,7 @@ export function PlayerScreen() {
   async function leaveRoom() {
     if (!storedPlayer) return;
     setBusy(true);
-    setMessage("");
+    setToastMessage("");
     try {
       const response = await fetch(`/api/room/${encodeURIComponent(storedPlayer.roomCode)}/leave`, {
         method: "POST",
@@ -232,9 +229,9 @@ export function PlayerScreen() {
       setRoomCode(storedPlayer.roomCode);
       setName(storedPlayer.name);
       setAnswer("");
-      setToastMessage("You left the room.");
+      showToast("You left the room.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Could not leave the room.");
+      showToast(error instanceof Error ? error.message : "Could not leave the room.", true);
     } finally {
       setBusy(false);
     }
@@ -251,7 +248,7 @@ export function PlayerScreen() {
 
   return (
     <main className={`page-shell${!storedPlayer ? " home-entrance" : ""}`}>
-      {toastMessage && <div className={`side-toast${toastExiting ? " exiting" : ""}`} role="status">{toastMessage}</div>}
+      {toastMessage && <div className={`side-toast${toastExiting ? " exiting" : ""}${toastError ? " error" : ""}`} role={toastError ? "alert" : "status"}>{toastMessage}</div>}
       <header className="topbar">
         {/* <Link href="/" className="brand">Clarillion</Link> */}
       </header>
@@ -275,7 +272,6 @@ export function PlayerScreen() {
               <label>Name<input value={name} onChange={(event) => setName(event.target.value)} maxLength={24} autoComplete="nickname" required /></label>
               <button className="primary-button" disabled={busy}>{busy ? "Joining…" : "Join the Clarillion :)"}</button>
             </form>
-            {message && <p className="notice">{message}</p>}
           </section>
         </>
       ) : (
@@ -286,7 +282,6 @@ export function PlayerScreen() {
           </section>
 
           <section className={`panel game-panel${snapshot?.question ? " has-question" : ""}${snapshot?.room.phase === "question" && currentSubmission ? " has-locked-answer" : ""}${questionStartFlash ? " question-start-flash" : ""}`}>
-            {connectionError && <p className="error-banner">{connectionError}</p>}
             {!snapshot ? optimisticLobby ? (
               <div className="waiting-state"><span className="big-icon">◷</span><p className="eyebrow">WAITING FOR HOST</p><h2>You’re in.</h2><p>The next question will appear here when the host starts the game.</p></div>
             ) : <p className="muted">Connecting to the room…</p> : snapshot.room.phase === "lobby" ? (
@@ -301,7 +296,7 @@ export function PlayerScreen() {
                     <p className="muted">Waiting for the host to continue…</p>
                     {currentSubmission ? <p className={`answer-result-banner ${answerBannerTone(currentSubmission, true)}`}>
                       Your answer: <strong>{formatAnswer(currentSubmission, snapshot.question?.choices)}</strong>
-                      {answerRarityLabel(currentSubmission) && <span className="rarity-chip">{answerRarityLabel(currentSubmission)}</span>}
+                      {answerTagLabel(currentSubmission) && <span className="rarity-chip">{answerTagLabel(currentSubmission)}</span>}
                       · +{currentSubmission.pointsAwarded} points
                     </p> : <p className="notice">No answer was recorded for this question.</p>}
                   </div>
@@ -311,8 +306,7 @@ export function PlayerScreen() {
                   <form onSubmit={submitAnswer} className="answer-form">
                     {snapshot.question.kind === "free_response" ? (
                       <>
-                        {answerCorrection ? <p className="correction-notice" role="status">Possible correction: {answerCorrection.from} → {answerCorrection.to}. Submit again to confirm.</p> : <p className="rejection-notice" role="alert" aria-hidden={!answerRejected}>{answerRejected ? "Try again, answer not accepted." : ""}</p>}
-                        <label className={answerRejected ? "answer-rejected" : ""}><input key={answerRejectCount} autoFocus value={answer} onChange={(event) => { setAnswer(event.target.value); setAnswerRejected(false); setAnswerCorrection(null); setMessage(""); }} maxLength={200} autoComplete="off" placeholder="Type your answer…" aria-invalid={answerRejected} /></label>
+                        <label className={answerRejected ? "answer-rejected" : ""}><input key={answerRejectCount} autoFocus value={answer} onChange={(event) => { setAnswer(event.target.value); setAnswerRejected(false); }} maxLength={200} autoComplete="off" placeholder="Type your answer…" aria-invalid={answerRejected} /></label>
                       </>
                     ) : (
                       <div className="choice-list" role="group" aria-label="Answer choices">
@@ -320,7 +314,6 @@ export function PlayerScreen() {
                       </div>
                     )}
                     <button className="primary-button" disabled={busy || !answer}>{busy ? "Sending…" : "Submit"}</button>
-                    {message && !answerRejected && <p className="notice">{message}</p>}
                   </form>
                 ) : <p className="notice">Time is up. Waiting for results…</p>}
               </>
@@ -330,7 +323,6 @@ export function PlayerScreen() {
           {showLeaderboard && snapshot && <section className="panel leaderboard-panel"><div className="section-heading"><div><p className="eyebrow">LIVE SCORES</p><h2>Leaderboard</h2></div><span className="count-badge">{snapshot.players.length} {snapshot.players.length === 1 ? "player" : "players"}</span></div>
             {snapshot.players.length === 0 ? <p className="muted">No players yet.</p> : <Leaderboard players={snapshot.players} results={snapshot.results} selfPlayerId={storedPlayer.playerId} scoreEnabled previousOrder={previousLeaderboardOrder.current} />}
           </section>}
-          {message && snapshot?.room.phase !== "question" && <p className="notice">{message}</p>}
         </>
       )}
       {/* <footer className="footer-note">Answers and scores update automatically.</footer> */}

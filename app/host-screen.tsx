@@ -42,6 +42,10 @@ export function HostScreen() {
     };
   }, [toastMessage]);
 
+  useEffect(() => {
+    if (connectionError) showToast(connectionError, true);
+  }, [connectionError]);
+
   function showToast(message: string, isError = false) {
     setToastError(isError);
     setToastMessage(message);
@@ -99,7 +103,6 @@ export function HostScreen() {
         <label>Host token<input type="password" value={token} onChange={(event) => setToken(event.target.value)} autoComplete="current-password" /></label>
       </section>
 
-      {connectionError && <p className="error-banner">{connectionError}</p>}
       {!snapshot ? <section className="panel"><p className="muted">Connecting to room…</p></section> : (
         <>
           {room?.phase !== "finished" && <section className="panel host-control-panel">
