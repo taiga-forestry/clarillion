@@ -3,29 +3,29 @@ import { normalizeAnswer } from "./answer-matching.js";
 
 const ANSWER_TAGS = new Set<AnswerTag>(["common", "rare", "deep-cut", "clarillion"]);
 
-// const MONTH_ANSWERS = [
-//   { canonical: "January", aliases: ["Jan"], tag: "common" },
-//   { canonical: "February", aliases: ["Feb"], tag: "rare" },
-//   { canonical: "March", aliases: ["Mar"], tag: "deep-cut" },
-//   { canonical: "April", aliases: ["Apr"], tag: "clarillion" },
-//   { canonical: "May", tag: "common" },
-//   { canonical: "June", aliases: ["Jun"], tag: "rare" },
-//   { canonical: "July", aliases: ["Jul"], tag: "rare" },
-//   { canonical: "August", aliases: ["Aug"], tag: "rare" },
-//   { canonical: "September", aliases: ["Sep", "Sept"], tag: "clarillion" },
-//   { canonical: "October", aliases: ["Oct"], tag: "clarillion" },
-//   { canonical: "November", aliases: ["Nov"], tag: "deep-cut" },
-//   { canonical: "December", aliases: ["Dec"], tag: "clarillion" },
-// ] as const;
-// {
-//   kind: "free_response",
-//   id: "demo-month",
-//   prompt: "Name a month of the year.",
-//   answers: [...MONTH_ANSWERS],
-// },
+const MONTH_ANSWERS = [
+  { canonical: "January", aliases: ["Jan"], tag: "common" },
+  { canonical: "February", aliases: ["Feb"], tag: "rare" },
+  { canonical: "March", aliases: ["Mar"], tag: "deep-cut" },
+  { canonical: "April", aliases: ["Apr"], tag: "clarillion" },
+  { canonical: "May", tag: "common" },
+  { canonical: "June", aliases: ["Jun"], tag: "rare" },
+  { canonical: "July", aliases: ["Jul"], tag: "rare" },
+  { canonical: "August", aliases: ["Aug"], tag: "rare" },
+  { canonical: "September", aliases: ["Sep", "Sept"], tag: "clarillion" },
+  { canonical: "October", aliases: ["Oct"], tag: "clarillion" },
+  { canonical: "November", aliases: ["Nov"], tag: "deep-cut" },
+  { canonical: "December", aliases: ["Dec"], tag: "clarillion" },
+] as const;
 
 /** Replace these demo rounds with the hand-authored game set. Answer keys are never sent to clients. */
 export const QUESTIONS: GameQuestion[] = [
+  {
+  kind: "free_response",
+  id: "demo-month",
+  prompt: "Name a month of the year.",
+  answers: [...MONTH_ANSWERS],
+},
   // ========= MULTIPLE CHOICE =========
   {
     kind: "multiple_choice",

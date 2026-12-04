@@ -190,11 +190,9 @@ export function PlayerScreen() {
       } else if (result.status === "no_match") {
         setAnswerRejected(snapshot.question?.kind === "free_response");
         if (snapshot.question?.kind === "free_response") setAnswerRejectCount((count) => count + 1);
-        showToast("That answer wasn’t recognized. Try another spelling or answer.", true);
       } else if (result.status === "ambiguous") {
         setAnswerRejected(snapshot.question?.kind === "free_response");
         if (snapshot.question?.kind === "free_response") setAnswerRejectCount((count) => count + 1);
-        showToast(`Which did you mean? ${result.candidates?.join(" or ") ?? ""}`, true);
       } else {
         setAnswerRejected(false);
         setToastMessage("");
