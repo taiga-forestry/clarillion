@@ -160,7 +160,7 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "museum-of-ny", text: "Museum of the City of New York" },
       { id: "guggenheim", text: "The Guggenheim" },
     ],
-    correctChoiceId: "swimming",
+    correctChoiceId: "guggenheim",
   },
 
   // ========= FREE RESPONSE =========
