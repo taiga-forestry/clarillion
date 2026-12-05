@@ -3,34 +3,14 @@ import { normalizeAnswer } from "./answer-matching.js";
 
 const ANSWER_TAGS = new Set<AnswerTag>(["common", "rare", "deep-cut", "clarillion"]);
 
-const MONTH_ANSWERS = [
-  { canonical: "January", aliases: ["Jan"], tag: "common" },
-  { canonical: "February", aliases: ["Feb"], tag: "rare" },
-  { canonical: "March", aliases: ["Mar"], tag: "deep-cut" },
-  { canonical: "April", aliases: ["Apr"], tag: "clarillion" },
-  { canonical: "May", tag: "common" },
-  { canonical: "June", aliases: ["Jun"], tag: "rare" },
-  { canonical: "July", aliases: ["Jul"], tag: "rare" },
-  { canonical: "August", aliases: ["Aug"], tag: "rare" },
-  { canonical: "September", aliases: ["Sep", "Sept"], tag: "clarillion" },
-  { canonical: "October", aliases: ["Oct"], tag: "clarillion" },
-  { canonical: "November", aliases: ["Nov"], tag: "deep-cut" },
-  { canonical: "December", aliases: ["Dec"], tag: "clarillion" },
-] as const;
-
 /** Replace these demo rounds with the hand-authored game set. Answer keys are never sent to clients. */
 export const QUESTIONS: GameQuestion[] = [
-  {
-  kind: "free_response",
-  id: "demo-month",
-  prompt: "Name a month of the year.",
-  answers: [...MONTH_ANSWERS],
-},
   // ========= MULTIPLE CHOICE =========
   {
     kind: "multiple_choice",
     id: "fav-meal",
     prompt: "What is Claire's favorite meal to cook?",
+    imageUrl: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "salmon", text: "Salmon Bowl" },
       { id: "steak", text: "Steak" },
@@ -43,6 +23,7 @@ export const QUESTIONS: GameQuestion[] = [
     kind: "multiple_choice",
     id: "dance-group",
     prompt: "Which of these was a dance group Claire was NOT in at Brown?",
+    imageUrl: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "moli", text: "Moli" },
       { id: "impulse", text: "Impulse" },
@@ -55,6 +36,7 @@ export const QUESTIONS: GameQuestion[] = [
     kind: "multiple_choice",
     id: "affirm-team",
     prompt: "What is the name of Claire's team at her company, Affirm?",
+    imageUrl: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "payments", text: "Payments Integration" },
       { id: "upfunnel", text: "Upfunnel" },
@@ -67,6 +49,7 @@ export const QUESTIONS: GameQuestion[] = [
     kind: "multiple_choice",
     id: "high-school",
     prompt: "What is the name of Claire's high school?",
+    imageUrl: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "tesla", text: "Tesla STEM" },
       { id: "interlake", text: "Interlake" },
@@ -79,6 +62,7 @@ export const QUESTIONS: GameQuestion[] = [
     kind: "multiple_choice",
     id: "bday-date",
     prompt: "What date is Claire's birthday?",
+    imageUrl: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "11.26", text: "Nov 26" },
       { id: "11.28", text: "Nov 28" },
@@ -91,6 +75,7 @@ export const QUESTIONS: GameQuestion[] = [
     kind: "multiple_choice",
     id: "chinese-name",
     prompt: "Which one is Claire's Chinese name?",
+    imageUrl: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "xin-qi", text: "杨欣琪 (Yang Xin Qi)" },
       { id: "mei-ling", text: "杨美玲 (Yang Mei Ling)" },
@@ -103,6 +88,7 @@ export const QUESTIONS: GameQuestion[] = [
     kind: "multiple_choice",
     id: "first-concert",
     prompt: "Which artist did Claire see at her first concert?",
+    imageUrl: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "joji", text: "Joji" },
       { id: "ricky", text: "Ricky Montgomery" },
@@ -113,8 +99,9 @@ export const QUESTIONS: GameQuestion[] = [
   },
   {
     kind: "multiple_choice",
-    id: "number of ",
+    id: "camera-roll",
     prompt: "As of yesterday, how many photos did Claire have in her phone camera roll?",
+    imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "51942", text: "51,942" },
       { id: "59869", text: "59,869" },
@@ -140,6 +127,7 @@ export const QUESTIONS: GameQuestion[] = [
     kind: "free_response",
     id: "shoes-frq",
     prompt: "Name a pair of shoes that Claire owns.",
+    imageUrl: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85",
     answers: [
       // common
       { canonical: "Sneakers", aliases: [], tag: "common" },
@@ -166,6 +154,7 @@ export const QUESTIONS: GameQuestion[] = [
     kind: "free_response",
     id: "halloween-frq",
     prompt: "Name a costume Claire has ever worn for Halloween.",
+    imageUrl: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85",
     answers: [
       // common
       { canonical: "Other Mother (Coraline)", aliases: ["Other Mother", "Coraline"], tag: "common" },
@@ -192,6 +181,45 @@ export const QUESTIONS: GameQuestion[] = [
 
       // clarillion!
       { canonical: "Winnie the Pooh", aliases: ["Winnie", "Pooh"], tag: "clarillion" },
+    ]
+  },
+  {
+    kind: "free_response",
+    id: "electrical-device-frq",
+    prompt: "Name an electrical device that Claire personally owns.",
+    imageUrl: "https://images.unsplash.com/photo-1509557965875-b88c97052f0e?auto=format&fit=crop&w=1200&q=85",
+    answers: [
+      // common
+      { canonical: "iPhone", aliases: ["iPhone 14", "iPhone 14 Pro", "Mobile Phone", "Phone", "Cell Phone"], tag: "common" },
+      { canonical: "MacBook", aliases: ["Laptop", "MacBook Pro", "Computer", "Work Laptop", "Work Computer"], tag: "common" },
+      { canonical: "AirPods", aliases: ["Earbuds", "AirPods Pro", "AirPods Pro 3", "AirPods Pro 2", "Clairpods"], tag: "common" },
+      { canonical: "Lamp", aliases: ["Light", "Night Light"], tag: "common" },
+
+      // rare
+      { canonical: "Digital Camera", aliases: ["Kodak", "Digi", "Kodak Camera", "Kodak Digi", "Kodak PixPro FZ55", "Kodak PixPro"], tag: "rare" },
+      { canonical: "Headphones", aliases: ["Sony XM4", "Sony Headphones"], tag: "rare" },
+      { canonical: "Hairdryer", aliases: [], tag: "rare" },
+      { canonical: "iPad", aliases: ["iPad Air", "iPad Pro"], tag: "rare" },
+      { canonical: "Kindle", aliases: ["Amazon Kindle"], tag: "rare" },
+      { canonical: "Speaker", aliases: ["Portable Speaker"], tag: "rare" },
+      { canonical: "Rice Cooker", aliases: [], tag: "rare" },
+      { canonical: "Air Fryer", aliases: [], tag: "rare" },
+      { canonical: "Vacuum", aliases: [], tag: "deep-cut" },
+
+      // deep cut
+      { canonical: "Frog Light", aliases: ["Frog Lamp", "Frog"], tag: "deep-cut" },
+      { canonical: "Nebula Light", aliases: ["Nebula Lamp", "Sunset Lamp", "Astronaut Lamp", "Galaxy Lamp"], tag: "deep-cut" },
+      { canonical: "Apple Pencil", aliases: [], tag: "deep-cut" },
+      { canonical: "DJI Osmo Pocket 3", aliases: ["DJI", "Osmo Pocket", "Osmo Pocket 3", "DJI Osmo Pocket", "DJI Camera", "Gimbal Camera"], tag: "deep-cut" },
+      { canonical: "Dyson Airwrap", aliases: ["Dyson", "Airwrap"], tag: "deep-cut" },
+      { canonical: "Air Purifier", aliases: [], tag: "deep-cut" },
+      { canonical: "Space Heater", aliases: [], tag: "deep-cut" },
+      { canonical: "Camcorder", aliases: ["Video Recorder"], tag: "deep-cut" },
+      { canonical: "AirTag", aliases: [], tag: "deep-cut" },
+      { canonical: "Vanity Mirror", aliases: ["Vanity"], tag: "deep-cut" },
+
+      // clarillion!
+      { canonical: "Pumpkin Light", aliases: [], tag: "clarillion" },
     ]
   },
 ];

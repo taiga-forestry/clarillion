@@ -113,6 +113,7 @@ export function HostScreen() {
             {room?.phase === "lobby" && <>
               {snapshot.players.length === 0 ? <p className="muted lobby-empty">Players will appear here when they join.</p> : <ul className="player-name-wall">{snapshot.players.map((player) => <li key={player.id}>{player.name}</li>)}</ul>}
             </>}
+            {room?.phase === "results" && snapshot.question?.imageUrl && <img className="host-answer-image" src={snapshot.question.imageUrl} alt={`Related image for: ${snapshot.question.prompt}`} loading="lazy" />}
             {canAct && room?.phase === "lobby" && <button className="primary-button host-action" onClick={() => void hostAction(action)} disabled={busy || snapshot.players.length === 0}>{busy ? "Updating…" : "Start first question"}</button>}
             {room?.phase === "results" && <RoundCategoryChart question={snapshot.question} results={snapshot.results ?? []} playerCount={snapshot.players.length} turnStartedAtMs={room.turnStartedAtMs} onStartNext={!isLastResults ? () => void hostAction("advance") : undefined} busy={busy} />}
           </section>}

@@ -13,6 +13,7 @@ export interface FreeResponseQuestion {
   kind: "free_response";
   id: string;
   prompt: string;
+  imageUrl: string;
   answers: AcceptedAnswer[];
 }
 
@@ -20,6 +21,7 @@ export interface MultipleChoiceQuestion {
   kind: "multiple_choice";
   id: string;
   prompt: string;
+  imageUrl: string;
   choices: Array<{ id: string; text: string }>;
   correctChoiceId: string;
 }
