@@ -43,7 +43,7 @@ function serializePublicQuestion(question: GameQuestion, revealCorrectChoice = f
 
 function durationForNextQuestion(room: GameRoom): number {
   const question = QUESTIONS[room.questionIndex + 1];
-  return question?.timeLimitMs ?? (question?.kind === "multiple_choice" ? 15_000 : 25_000);
+  return question?.timeLimitMs ?? (question?.kind === "multiple_choice" ? 18_000 : 25_000);
 }
 
 async function readCurrentRoom(code: string): Promise<GameRoom> {
