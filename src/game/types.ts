@@ -14,6 +14,8 @@ export interface FreeResponseQuestion {
   id: string;
   prompt: string;
   imageUrl: string;
+  /** Optional override for the default turn duration, in milliseconds. */
+  timeLimitMs?: number;
   answers: AcceptedAnswer[];
 }
 
@@ -22,6 +24,8 @@ export interface MultipleChoiceQuestion {
   id: string;
   prompt: string;
   imageUrl: string;
+  /** Optional override for the default turn duration, in milliseconds. */
+  timeLimitMs?: number;
   choices: Array<{ id: string; text: string }>;
   correctChoiceId: string;
 }

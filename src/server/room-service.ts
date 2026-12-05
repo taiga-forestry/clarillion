@@ -42,7 +42,8 @@ function serializePublicQuestion(question: GameQuestion, revealCorrectChoice = f
 }
 
 function durationForNextQuestion(room: GameRoom): number {
-  return QUESTIONS[room.questionIndex + 1]?.kind === "multiple_choice" ? 15_000 : 25_000;
+  const question = QUESTIONS[room.questionIndex + 1];
+  return question?.timeLimitMs ?? (question?.kind === "multiple_choice" ? 15_000 : 25_000);
 }
 
 async function readCurrentRoom(code: string): Promise<GameRoom> {
@@ -137,7 +138,7 @@ export async function submitPlayerAnswer(code: string, playerToken: string, ques
     throw new ApiError(409, "This question is no longer accepting answers.");
   }
 
-  if (scored.kind === "free_response" && scored.matchedVia === "correction") {
+  if (scored.kind === "free_response" && scored.matchedVia !== "exact") {
     return { status: "correction_suggested", suggestion: scored };
   }
 

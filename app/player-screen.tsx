@@ -307,7 +307,7 @@ export function PlayerScreen() {
                   <form onSubmit={submitAnswer} className="answer-form">
                     {snapshot.question.kind === "free_response" ? (
                       <>
-                        {answerCorrection ? <p className="correction-notice" role="status">Possible correction: {answerCorrection.from} → {answerCorrection.to}. Submit again to confirm.</p> : <p className="rejection-notice" role="alert" aria-hidden={!answerRejected}>{answerRejected ? "Try again, answer not accepted." : ""}</p>}
+                        {answerCorrection ? <p className="correction-notice" role="status">Matched “{answerCorrection.from}” to “{answerCorrection.to}”. Submit again to confirm.</p> : <p className="rejection-notice" role="alert" aria-hidden={!answerRejected}>{answerRejected ? "Try again, answer not accepted." : ""}</p>}
                         <label className={answerRejected ? "answer-rejected" : ""}><input key={answerRejectCount} autoFocus value={answer} onChange={(event) => { setAnswer(event.target.value); setAnswerRejected(false); setAnswerCorrection(null); }} maxLength={200} autoComplete="off" placeholder="Type your answer…" aria-invalid={answerRejected} /></label>
                       </>
                     ) : (

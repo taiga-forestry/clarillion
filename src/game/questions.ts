@@ -190,30 +190,21 @@ export const QUESTIONS: GameQuestion[] = [
     imageUrl: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85",
     answers: [
       // common
-      // { canonical: "iPhone", aliases: ["iPhone 14", "iPhone 14 Pro", "Mobile Phone", "Phone", "Cell Phone"], tag: "common" },
+      { canonical: "Olivia Rodrigo", aliases: ["Rodrigo"], tag: "common" },
 
       // rare
-      // { canonical: "Tricky (Subway Surfers)", aliases: ["Subway Surfer", "Subway Surfers", "Subway Surfer Girl", "Subway Surfers Girl", "Tricky"], tag: "rare" },
-      // { canonical: "Toucan Sam (Fruit Loops)", aliases: ["Sam", "Toucan", "Toucan Sam", "Fruit Loop", "Fruit Loops", "Blue Bird", "Cereal"], tag: "rare" },
-      // { canonical: "Bee", aliases: ["Insect", "Insects", "Bug", "Bugs"], tag: "rare" },
-      // { canonical: "Deer", aliases: [], tag: "rare" },
-      // { canonical: "Fairy", aliases: [], tag: "rare" },
+      { canonical: "beabadoobee", aliases: ["Bea", "Beatrice Laus"], tag: "rare" },
+      { canonical: "Lorde", aliases: ["Ella Yelich-O'Connor"], tag: "rare" },
 
       // deep cut
-      // { canonical: "Eve (WALL-E)", aliases: ["WALL-E", "Eve"], tag: "deep-cut" },
-      // { canonical: "Sadness (Inside Out)", aliases: ["Sadness", "Inside Out"], tag: "deep-cut" },
-      // { canonical: "Queen of Hearts", aliases: [], tag: "deep-cut" },
-      // { canonical: "Mei (Avatar the Last Airbender)", aliases: ["Mei", "ATLA", "Avatar", "Avatar the Last Airbender"], tag: "deep-cut" },
-      // { canonical: "The B in BNPL", aliases: ["B", "BNPL", "BNPL Letters", "B in BNPL"], tag: "deep-cut" },
-      // { canonical: "The B in RGB", aliases: ["RGB", "Colors", "RGB Colors", "B in RGB"], tag: "deep-cut" },
-      // { canonical: "Puss in Boots", aliases: ["Puss", "Shrek"], tag: "deep-cut" },
-      // { canonical: "Mean Girls", aliases: ["Regina George", "Regina"], tag: "deep-cut" },
-      // { canonical: "Purple Fairy", aliases: [], tag: "deep-cut" },
-      // { canonical: "Avocado", aliases: [], tag: "deep-cut" },
-      // { canonical: "Sushi", aliases: [], tag: "deep-cut" },
+      { canonical: "Olivia Dean", aliases: ["Dean"], tag: "deep-cut" },
+      { canonical: "Lizzy McAlpine", aliases: ["Elizabeth McAlpine", "Lizzy", "McAlpline"], tag: "deep-cut" },
+      { canonical: "Gracie Abrams", aliases: ["Gracie", "Abrams"], tag: "deep-cut" },
+      { canonical: "The Beatles", aliases: ["Beatles"], tag: "deep-cut" },
+      { canonical: "The Marías", aliases: ["Marias", "The Maria's"], tag: "deep-cut" },
 
       // clarillion!
-      // { canonical: "Pumpkin Light", aliases: [], tag: "clarillion" },
+      { canonical: "Clairo", aliases: ["Claire Cottrill"], tag: "clarillion" },
     ]
   },
   {
@@ -308,6 +299,9 @@ export function validateQuestions(questions: readonly GameQuestion[]): void {
     if (!question.id.trim() || ids.has(question.id)) throw new Error(`Question IDs must be unique: ${question.id}`);
     ids.add(question.id);
     if (!question.prompt.trim()) throw new Error(`Question ${question.id} needs a prompt.`);
+    if (question.timeLimitMs !== undefined && (!Number.isFinite(question.timeLimitMs) || question.timeLimitMs <= 0)) {
+      throw new Error(`Question ${question.id} needs a positive time limit in milliseconds.`);
+    }
 
     if (question.kind === "free_response") {
       if (question.answers.length === 0) throw new Error(`Question ${question.id} needs accepted answers.`);
