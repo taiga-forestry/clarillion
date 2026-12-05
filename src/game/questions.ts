@@ -149,18 +149,20 @@ export const QUESTIONS: GameQuestion[] = [
     ],
     correctChoiceId: "swimming",
   },
-  // {
-  //   kind: "multiple_choice",
-  //   id: "expensive-clothing",
-  //   prompt: "What is Claire's most expensive piece of clothing?",
-  //   choices: [
-  //     { id: "earth", text: "Earth" },
-  //     { id: "jupiter", text: "Jupiter" },
-  //     { id: "mars", text: "Mars" },
-  //     { id: "saturn", text: "Saturn" },
-  //   ],
-  //   correctChoiceId: "jupiter",
-  // },
+  {
+    kind: "multiple_choice",
+    id: "nyc-museum",
+    prompt: "Which of these famous NYC museums has Claire NOT been to?",
+    imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
+    choices: [
+      { id: "moma", text: "Museum of Modern Art (MoMA)" },
+      { id: "met", text: "The Metropolitan Museum of Art (The Met)" },
+      { id: "museum-of-ny", text: "Museum of the City of New York" },
+      { id: "guggenheim", text: "The Guggenheim" },
+    ],
+    correctChoiceId: "swimming",
+  },
+
   // ========= FREE RESPONSE =========
   {
     kind: "free_response",
@@ -216,7 +218,7 @@ export const QUESTIONS: GameQuestion[] = [
       { canonical: "Hungary", aliases: [], tag: "deep-cut" },
       { canonical: "Bahamas", aliases: ["The Bahamas"], tag: "deep-cut" },
       { canonical: "Belize", aliases: [], tag: "deep-cut" },
-      { canonical: "Dominican Republic", aliases: [], tag: "deep-cut" },
+      { canonical: "Dominican Republic", aliases: ["DR"], tag: "deep-cut" },
       { canonical: "Jamaica", aliases: [], tag: "deep-cut" },
 
       // clarillion!
