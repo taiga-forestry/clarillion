@@ -185,6 +185,82 @@ export const QUESTIONS: GameQuestion[] = [
   },
   {
     kind: "free_response",
+    id: "spotify-ten-frq",
+    prompt: "Name one of the 10 top artists Claire listens to on Spotify.",
+    imageUrl: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85",
+    answers: [
+      // common
+      // { canonical: "iPhone", aliases: ["iPhone 14", "iPhone 14 Pro", "Mobile Phone", "Phone", "Cell Phone"], tag: "common" },
+
+      // rare
+      // { canonical: "Tricky (Subway Surfers)", aliases: ["Subway Surfer", "Subway Surfers", "Subway Surfer Girl", "Subway Surfers Girl", "Tricky"], tag: "rare" },
+      // { canonical: "Toucan Sam (Fruit Loops)", aliases: ["Sam", "Toucan", "Toucan Sam", "Fruit Loop", "Fruit Loops", "Blue Bird", "Cereal"], tag: "rare" },
+      // { canonical: "Bee", aliases: ["Insect", "Insects", "Bug", "Bugs"], tag: "rare" },
+      // { canonical: "Deer", aliases: [], tag: "rare" },
+      // { canonical: "Fairy", aliases: [], tag: "rare" },
+
+      // deep cut
+      // { canonical: "Eve (WALL-E)", aliases: ["WALL-E", "Eve"], tag: "deep-cut" },
+      // { canonical: "Sadness (Inside Out)", aliases: ["Sadness", "Inside Out"], tag: "deep-cut" },
+      // { canonical: "Queen of Hearts", aliases: [], tag: "deep-cut" },
+      // { canonical: "Mei (Avatar the Last Airbender)", aliases: ["Mei", "ATLA", "Avatar", "Avatar the Last Airbender"], tag: "deep-cut" },
+      // { canonical: "The B in BNPL", aliases: ["B", "BNPL", "BNPL Letters", "B in BNPL"], tag: "deep-cut" },
+      // { canonical: "The B in RGB", aliases: ["RGB", "Colors", "RGB Colors", "B in RGB"], tag: "deep-cut" },
+      // { canonical: "Puss in Boots", aliases: ["Puss", "Shrek"], tag: "deep-cut" },
+      // { canonical: "Mean Girls", aliases: ["Regina George", "Regina"], tag: "deep-cut" },
+      // { canonical: "Purple Fairy", aliases: [], tag: "deep-cut" },
+      // { canonical: "Avocado", aliases: [], tag: "deep-cut" },
+      // { canonical: "Sushi", aliases: [], tag: "deep-cut" },
+
+      // clarillion!
+      // { canonical: "Pumpkin Light", aliases: [], tag: "clarillion" },
+    ]
+  },
+  {
+    kind: "free_response",
+    id: "brown-class-frq",
+    prompt: "Name a course Claire has taken at Brown University.",
+    imageUrl: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85",
+    answers: [
+      // common
+      { canonical: "APMA 1650 (Statistics and Probability)", aliases: ["APMA1650", "Stats", "Probability"], tag: "common" },
+      { canonical: "CSCI 0190 (Introduction to Computer Science)", aliases: ["CS19", "CS190", "Intro CS", "Intro to CS", "Intro Compsci"], tag: "common" },
+      { canonical: "CSCI 0200 (Data Structures and Algorithms)", aliases: ["CS200", "Algorithms", "Data Stuctures", "DSA"], tag: "common" },
+      { canonical: "CSCI 0220 (Discrete Math)", aliases: ["CS22", "Discrete Math", "Discrete"], tag: "common" },
+      { canonical: "CSCI 0300 (Computer Systems)", aliases: ["CS300", "Computer Systems", "Systems", "Operating Systems"], tag: "common" },
+      { canonical: "MATH 0180 (Multivariable Calculus)", aliases: ["MATH 0350", "MATH350", "Multi", "MVC", "Calculus", "Calc"], tag: "common" },
+      { canonical: "MATH 0520 (Linear Algebra)", aliases: ["Linalg", "Linear"], tag: "common" },
+
+      // rare
+      { canonical: "CLPS 0010 (Mind, Brain, and Behavior)", aliases: ["CLPS10"], tag: "rare" },
+      { canonical: "CSCL 1470 (Deep Learning)", aliases: ["CS1470", "Deep Learning", "DL"], tag: "rare" },
+      { canonical: "CSCI 0320 (Software Engineering)", aliases: ["CS32"], tag: "rare" },
+      { canonical: "CSCI 1270 (Databases)", aliases: ["CS1270", "DBMS", "Databases", "Database Management Systems"], tag: "rare" },
+      { canonical: "CSCI 1300 (UI/UX)", aliases: ["CS1300", "UI/UX", "UIUX", "User Interface", "User Experience"], tag: "rare" },
+      { canonical: "CSCI 1420 (Machine Learning)", aliases: ["CS1420", "Machine Learning", "ML"], tag: "rare" },
+      { canonical: "CSCI 1430 (Computer Vision)", aliases: ["CS1430", "Computer Vision", "CV"], tag: "rare" },
+      { canonical: "CSCI 1951A (Data Science)", aliases: ["Data Science", "DS"], tag: "rare" },
+      { canonical: "ECON 0110 (Principles of Economics)", aliases: ["Intro Econ", "Economics"], tag: "rare" },
+
+      // deep cut
+      { canonical: "CSCI 1230 (Computer Graphics)", aliases: ["CS1230", "Computer Graphics", "Graphics"], tag: "deep-cut" },
+      { canonical: "CSCI 1650 (Software Security)", aliases: ["CS1650", "Security"], tag: "deep-cut" },
+      { canonical: "ENGN 0090 (Management of Industrial and Nonprofit Organizations)", aliases: ["ENGN90"], tag: "deep-cut" },
+      { canonical: "ENGN 1010 (Entrepreneurial Process)", aliases: ["ENGN1010"], tag: "deep-cut" },
+      { canonical: "HIST 0150A (History of Capitalism)", aliases: ["History of Capitalism"], tag: "deep-cut" },
+      { canonical: "LITR 0110A (Fiction)", aliases: ["Fiction", "Intro to Fiction"], tag: "deep-cut" },
+      { canonical: "POLS 1455 (Crime, Punishment, and Politics)", aliases: ["Crime"], tag: "deep-cut" },
+      { canonical: "STS 1700F (Visualizing the Invisible)", aliases: ["Visualizing the Invisible"], tag: "deep-cut" },
+      { canonical: "UNIV 1110 (Problem Solving and Teaching)", aliases: ["Problem Solving", "Teaching"], tag: "deep-cut" },
+      { canonical: "VISA 0100 (Studio Foundation)", aliases: ["Intro to Art", "Art Foundation", "Visual Arts", "Visual Arts Foundation", "Studio", "Studio Foundation"], tag: "deep-cut" },
+      { canonical: "VISA 0150 (Digital 2D Foundation)", aliases: ["2D Art", "Digital Art"], tag: "deep-cut" },
+
+      // clarillion!
+      { canonical: "CLPS 0350 (Linguistics of Wordplay)", aliases: ["Wordplay", "Word Games"], tag: "clarillion" },
+    ]
+  },
+  {
+    kind: "free_response",
     id: "electrical-device-frq",
     prompt: "Name an electrical device that Claire personally owns.",
     imageUrl: "https://images.unsplash.com/photo-1509557965875-b88c97052f0e?auto=format&fit=crop&w=1200&q=85",
