@@ -11,6 +11,7 @@ import { Podium } from "./podium.js";
 import { useGameAudio } from "./use-game-audio.js";
 import { Avatar } from "./avatar-picker.js";
 import { LOBBY_PHOTOS, lobbyPhoto } from "./lobby-photos.js";
+import { QuestionReview } from "./question-review.js";
 
 const HOST_TOKEN_KEY = "krillion-lite.host-token";
 
@@ -23,7 +24,7 @@ export function HostScreen() {
   const [toastExiting, setToastExiting] = useState(false);
   const [toastError, setToastError] = useState(false);
   const [lobbyPhotoIndex, setLobbyPhotoIndex] = useState(0);
-  const { snapshot, serverOffsetMs, connectionError } = useRoomPoll(hostEntered ? roomCode : "");
+  const { snapshot, serverOffsetMs, connectionError } = useRoomPoll(hostEntered ? roomCode : "", undefined, token);
   const { unlockAudio, stopAudio } = useGameAudio(snapshot?.room.phase ?? null, snapshot?.room.questionIndex ?? -1);
   const deadline = snapshot?.room.phase === "question" ? snapshot.room.deadlineAtMs : null;
   const remainingMs = useCountdown(deadline, serverOffsetMs);
@@ -147,6 +148,7 @@ export function HostScreen() {
               <section className="panel leaderboard-panel"><div className="section-heading"><div><p className="eyebrow">ROOM</p><h2>Leaderboard</h2></div><span className="count-badge">{snapshot.players.length} {snapshot.players.length === 1 ? "player" : "players"}</span></div>
                 {snapshot.players.length === 0 ? <p className="muted">Players will appear here when they join.</p> : <Leaderboard players={snapshot.players} results={snapshot.results} scoreEnabled={room?.phase !== "question"} />}
               </section>
+              {room?.phase === "finished" && snapshot.questions && <QuestionReview questions={snapshot.questions} />}
           </div>}
           {(token || (canAct && (room?.phase === "question" || room?.phase === "results"))) && <div className={`host-bottom-action${canAct && (room?.phase === "question" || room?.phase === "results") ? " has-main-action" : ""}`}>
             {canAct && (room?.phase === "question" || room?.phase === "results") && <button className="primary-button" onClick={() => void hostAction(action)} disabled={busy || (room?.phase === "results" && !isLastResults)}>{busy ? "Updating…" : room?.phase === "question" ? "End turn and show results" : isLastResults ? "Finish game" : "End turn and show results"}</button>}

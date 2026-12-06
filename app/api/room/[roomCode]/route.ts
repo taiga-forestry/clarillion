@@ -1,4 +1,4 @@
-import { authorizeRoom } from "../../../../src/server/auth.js";
+import { authorizeRoom, requireHost } from "../../../../src/server/auth.js";
 import { errorResponse, jsonResponse } from "../../../../src/server/errors.js";
 import { getRoomSnapshot } from "../../../../src/server/room-service.js";
 
@@ -7,7 +7,14 @@ export async function GET(request: Request, context: { params: Promise<{ roomCod
     const { roomCode } = await context.params;
     const code = authorizeRoom(roomCode);
     const playerToken = request.headers.get("x-player-token") ?? undefined;
-    return jsonResponse(await getRoomSnapshot(code, playerToken));
+    let includeQuestionReview = false;
+    try {
+      requireHost(request);
+      includeQuestionReview = true;
+    } catch {
+      // Room snapshots remain available to players without host credentials.
+    }
+    return jsonResponse(await getRoomSnapshot(code, playerToken, includeQuestionReview));
   } catch (error) {
     return errorResponse(error);
   }

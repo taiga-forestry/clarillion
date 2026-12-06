@@ -182,6 +182,23 @@ body { background-image: linear-gradient(#f3f8f6e0, #f3f8f6e0), url("https://wim
 .host-timer { min-width: 92px; }
 .host-columns { display: grid; grid-template-columns: 1fr; gap: 14px; }
 .host-columns .leaderboard-panel { min-width: 0; }
+.question-review-panel { min-width: 0; }
+.question-review-intro { margin: -7px 0 16px; }
+.question-review-list { display: grid; gap: 8px; }
+.question-review-item { overflow: hidden; border: 1px solid #e1ece9; border-radius: 12px; background: #fbfdfc; }
+.question-review-item.open { border-color: #9bc9bd; background: #f4faf7; }
+.question-review-trigger { display: grid; grid-template-columns: 29px 1fr 24px; align-items: center; gap: 10px; width: 100%; min-height: 54px; border: 0; padding: 8px 12px; background: transparent; color: var(--ink); text-align: left; }
+.question-review-trigger:hover { background: #f0f8f4; }
+.question-review-number { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: #e7f2ee; color: var(--teal-dark); font: 11px "DM Mono", monospace; }
+.question-review-prompt { min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.35; }
+.question-review-chevron { color: var(--teal); font-size: 22px; line-height: 1; text-align: center; }
+.question-review-answer { border-top: 1px solid #dcebe5; padding: 11px 15px 13px 51px; }
+.question-review-rarities { display: grid; gap: 9px; }
+.question-review-rarity { display: grid; gap: 4px; }
+.question-review-rarity span { color: var(--muted); font: 10px "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.question-review-rarity strong { color: var(--teal-dark); font-size: 15px; line-height: 1.4; }
+.question-review-answer span { color: var(--muted); font: 10px "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.question-review-answer strong { color: var(--teal-dark); font-size: 15px; line-height: 1.4; }
 .podium-panel { min-width: 0; }
 .podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 10px; margin-top: 16px; }
 .podium-column { display: flex; min-width: 0; flex-direction: column; justify-content: end; text-align: center; }

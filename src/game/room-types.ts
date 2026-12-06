@@ -53,4 +53,6 @@ export interface PublicQuestion {
   choices?: Array<{ id: string; text: string }>;
   /** Revealed with results, never during an active question. */
   correctChoiceId?: string;
+  /** Revealed only in the finished-game question review. */
+  acceptedAnswers?: Array<{ text: string; tag: AnswerTag }>;
 }

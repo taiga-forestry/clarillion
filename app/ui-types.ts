@@ -6,6 +6,7 @@ export interface RoomSnapshot {
   questionCount: number;
   players: Player[];
   question: PublicQuestion | null;
+  questions: PublicQuestion[] | null;
   mySubmission: Submission | null;
   results: Submission[] | null;
   myGameSubmissions: Submission[] | null;

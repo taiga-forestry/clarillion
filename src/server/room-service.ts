@@ -31,16 +31,22 @@ function checkQuestionConfig(): void {
   catch (error) { throw new ApiError(503, error instanceof Error ? error.message : "Game questions are not configured."); }
 }
 
-function serializePublicQuestion(question: GameQuestion, revealCorrectChoice = false): PublicQuestion {
+function serializePublicQuestion(question: GameQuestion, revealAnswer = false): PublicQuestion {
   return question.kind === "free_response"
-    ? { id: question.id, kind: question.kind, prompt: question.prompt, ...(question.imageUrl ? { imageUrl: question.imageUrl } : {}) }
+    ? {
+      id: question.id,
+      kind: question.kind,
+      prompt: question.prompt,
+      ...(question.imageUrl ? { imageUrl: question.imageUrl } : {}),
+      ...(revealAnswer ? { acceptedAnswers: question.answers.map((answer) => ({ text: answer.canonical, tag: answer.tag })) } : {}),
+    }
     : {
       id: question.id,
       kind: question.kind,
       prompt: question.prompt,
       ...(question.imageUrl ? { imageUrl: question.imageUrl } : {}),
       choices: question.choices,
-      ...(revealCorrectChoice ? { correctChoiceId: question.correctChoiceId } : {}),
+      ...(revealAnswer ? { correctChoiceId: question.correctChoiceId } : {}),
     };
 }
 
@@ -176,7 +182,7 @@ export async function leaveRoom(code: string, playerToken: string): Promise<void
   await removePlayer(code, playerId, tokenHash);
 }
 
-export async function getRoomSnapshot(code: string, playerToken?: string): Promise<Record<string, unknown>> {
+export async function getRoomSnapshot(code: string, playerToken?: string, includeQuestionReview = false): Promise<Record<string, unknown>> {
   let room = await readCurrentRoom(code);
   const expired = closeTurnIfExpired(room, Date.now());
   if (expired !== room) {
@@ -198,12 +204,16 @@ export async function getRoomSnapshot(code: string, playerToken?: string): Promi
     : null;
   const question = room.questionIndex >= 0 ? QUESTIONS[room.questionIndex] : undefined;
   const publicSubmissions = room.phase === "results" || room.phase === "finished" ? submissions : undefined;
+  const questions = includeQuestionReview && room.phase === "finished"
+    ? QUESTIONS.map((configuredQuestion) => serializePublicQuestion(configuredQuestion, true))
+    : null;
   return {
     room,
     serverNowMs: Date.now(),
     questionCount: QUESTIONS.length,
     players,
     question: question ? serializePublicQuestion(question, room.phase === "results" || room.phase === "finished") : null,
+    questions,
     mySubmission: viewerPlayerId ? submissions.find((submission) => submission.playerId === viewerPlayerId) ?? null : null,
     results: publicSubmissions ?? null,
     myGameSubmissions,
