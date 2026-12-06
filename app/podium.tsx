@@ -11,7 +11,7 @@ export function Podium({ players }: { players: PublicPlayer[] }) {
   return (
     <section className="panel podium-panel" aria-labelledby="podium-title">
       <div className="section-heading">
-        <div><p className="eyebrow">GAME COMPLETE</p><h2 id="podium-title">Final podium</h2></div>
+        <div><p className="eyebrow">GAME COMPLETE</p><h2 id="podium-title">Podium</h2></div>
         <span className="count-badge">Top {topPlayers.length}</span>
       </div>
       <div className="podium" role="list" aria-label="Final player standings">
