@@ -31,6 +31,7 @@ h1 { margin: 0; font-size: clamp(36px, 7vw, 58px); line-height: .98; letter-spac
 .join-panel { max-width: 520px; }
 .join-panel .stack-form { margin-top: 0; }
 .host-entry-panel { width: min(100%, 520px); margin: 0 auto; }
+.host-entry-panel .stack-form { margin-top: 0; }
 .stack-form, .answer-form { display: grid; gap: 16px; margin-top: 20px; }
 label { display: grid; gap: 7px; color: #385158; font-size: 12px; font-weight: 700; }
 input, textarea { width: 100%; min-height: 48px; border: 1px solid #cddbd9; border-radius: 10px; padding: 0 13px; outline: none; color: var(--ink); background: #fbfdfc; font-size: 16px; }
@@ -43,6 +44,9 @@ input:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px #
   35% { transform: translateX(-5px); }
   70% { transform: translateX(5px); }
 }
+
+body::after { display: none; }
+body { background-image: linear-gradient(#f3f8f6e0, #f3f8f6e0), url("https://wimzywalls.com/cdn/shop/files/subtleblushandgreenfloral.jpg?v=1771873153&width=1946"); background-position: center; background-size: cover; background-attachment: fixed; }
 @media (prefers-reduced-motion: reduce) {
   .answer-rejected input { animation: none; }
   .answer-result-banner, .rarity-chip, .score-delta, .question-start-flash, .question-start-flash .question-header, .timer.urgent, .podium-step, .podium-profile { animation: none; }
