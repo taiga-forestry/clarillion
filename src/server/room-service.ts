@@ -33,12 +33,12 @@ function checkQuestionConfig(): void {
 
 function serializePublicQuestion(question: GameQuestion, revealCorrectChoice = false): PublicQuestion {
   return question.kind === "free_response"
-    ? { id: question.id, kind: question.kind, prompt: question.prompt, imageUrl: question.imageUrl }
+    ? { id: question.id, kind: question.kind, prompt: question.prompt, ...(question.imageUrl ? { imageUrl: question.imageUrl } : {}) }
     : {
       id: question.id,
       kind: question.kind,
       prompt: question.prompt,
-      imageUrl: question.imageUrl,
+      ...(question.imageUrl ? { imageUrl: question.imageUrl } : {}),
       choices: question.choices,
       ...(revealCorrectChoice ? { correctChoiceId: question.correctChoiceId } : {}),
     };

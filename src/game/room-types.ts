@@ -49,7 +49,7 @@ export interface PublicQuestion {
   id: string;
   kind: GameQuestion["kind"];
   prompt: string;
-  imageUrl: string;
+  imageUrl?: string;
   choices?: Array<{ id: string; text: string }>;
   /** Revealed with results, never during an active question. */
   correctChoiceId?: string;

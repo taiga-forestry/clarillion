@@ -8,7 +8,6 @@ const MCQ_FAV_MEAL: GameQuestion = {
     kind: "multiple_choice",
     id: "fav-meal",
     prompt: "What is Claire's favorite meal to cook?",
-    imageUrl: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "salmon", text: "Salmon Bowl" },
       { id: "steak", text: "Steak" },
@@ -22,7 +21,6 @@ const MCQ_DANCE_GROUP: GameQuestion = {
     kind: "multiple_choice",
     id: "dance-group",
     prompt: "Which of these was a dance group Claire was NOT in at Brown?",
-    imageUrl: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "moli", text: "Moli" },
       { id: "impulse", text: "Impulse" },
@@ -36,7 +34,6 @@ const MCQ_AFFIRM_TEAM: GameQuestion = {
     kind: "multiple_choice",
     id: "affirm-team",
     prompt: "What is the name of Claire's team at her company, Affirm?",
-    imageUrl: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "payments", text: "Payments Integration" },
       { id: "upfunnel", text: "Upfunnel" },
@@ -50,7 +47,6 @@ const MCQ_HIGH_SCHOOL: GameQuestion = {
     kind: "multiple_choice",
     id: "high-school",
     prompt: "What is the name of Claire's high school?",
-    imageUrl: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "tesla", text: "Tesla STEM" },
       { id: "interlake", text: "Interlake" },
@@ -64,7 +60,6 @@ const MCQ_BDAY_DATE: GameQuestion = {
     kind: "multiple_choice",
     id: "bday-date",
     prompt: "What date is Claire's birthday?",
-    imageUrl: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "11.26", text: "Nov 26" },
       { id: "11.28", text: "Nov 28" },
@@ -78,7 +73,6 @@ const MCQ_BROWN_MAJOR: GameQuestion = {
     kind: "multiple_choice",
     id: "brown-major",
     prompt: "What major did Claire apply to Brown University as?",
-    imageUrl: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "cogsci", text: "Cognitive Sciences" },
       { id: "neuro", text: "Neuroscience" },
@@ -92,7 +86,6 @@ const MCQ_CHINESE_NAME: GameQuestion = {
     kind: "multiple_choice",
     id: "chinese-name",
     prompt: "Which one is Claire's Chinese name?",
-    imageUrl: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "xin-qi", text: "杨欣琪 (Yang Xin Qi)" },
       { id: "mei-ling", text: "杨美玲 (Yang Mei Ling)" },
@@ -106,7 +99,6 @@ const MCQ_FIRST_CONCERT: GameQuestion = {
     kind: "multiple_choice",
     id: "first-concert",
     prompt: "Which artist did Claire see at her first concert?",
-    imageUrl: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "joji", text: "Joji" },
       { id: "ricky", text: "Ricky Montgomery" },
@@ -120,7 +112,6 @@ const MCQ_CAMERA_ROLL: GameQuestion = {
     kind: "multiple_choice",
     id: "camera-roll",
     prompt: "As of yesterday, how many photos did Claire have in her phone camera roll?",
-    imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "51942", text: "51,942" },
       { id: "59869", text: "59,869" },
@@ -134,7 +125,6 @@ const MCQ_BIRTH_CITY: GameQuestion = {
     kind: "multiple_choice",
     id: "birth-city",
     prompt: "Which city was Claire born in?",
-    imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "seattle", text: "Seattle" },
       { id: "houston", text: "Houston" },
@@ -148,7 +138,6 @@ const MCQ_YOUTH_SPORT: GameQuestion = {
     kind: "multiple_choice",
     id: "youth-sport",
     prompt: "Which sport did Claire NOT participate in competitively as a kid?",
-    imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "swimming", text: "Swimming" },
       { id: "rhythmic-gymnastics", text: "Rhythmic Gymnastics" },
@@ -162,7 +151,6 @@ const MCQ_INSTA_USERNAME: GameQuestion = {
     kind: "multiple_choice",
     id: "insta-username",
     prompt: "What was Claire's first ever Instagram username?",
-    imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "A", text: "claire_bear_dance_2222" },
       { id: "B", text: "claire._.yang03" },
@@ -176,7 +164,6 @@ const MCQ_MBTI: GameQuestion = {
   kind: "multiple_choice",
   id: "mbti-type",
   prompt: "What is Claire's Myers-Briggs Type Indicator (MBTI)?",
-  imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
   choices: [
     { id: "infj", text: "INFJ (Advocate)" },
     { id: "isfp", text: "ISFP (Adventurer)" },
@@ -190,7 +177,6 @@ const MCQ_DOG_NAME: GameQuestion = {
   kind: "multiple_choice",
   id: "dog-name",
   prompt: "What is the name of Claire's dog?",
-  imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
   choices: [
     { id: "waffle", text: "Waffle" },
     { id: "mochi", text: "Mochi" },
@@ -204,7 +190,6 @@ const MCQ_FAV_DRINK: GameQuestion = {
   kind: "multiple_choice",
   id: "fav-drink",
   prompt: "What is Claire's favorite boba/tea shop in NYC?",
-  imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
   choices: [
     { id: "heytea", text: "HeyTea" },
     { id: "chahalo", text: "ChaHalo" },
@@ -218,7 +203,6 @@ const MCQ_NYC_MUSEUM: GameQuestion = {
     kind: "multiple_choice",
     id: "nyc-museum",
     prompt: "Which of these famous NYC museums has Claire NOT been to?",
-    imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
     choices: [
       { id: "moma", text: "Museum of Modern Art (MoMA)" },
       { id: "met", text: "The Metropolitan Museum of Art (The Met)" },
@@ -232,7 +216,6 @@ const FRQ_SHOES: GameQuestion = {
     kind: "free_response",
     id: "shoes-frq",
     prompt: "Name a pair of shoes that Claire owns.",
-    imageUrl: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85",
     answers: [
       // common
       { canonical: "Sneakers", aliases: [], tag: "common" },
@@ -260,7 +243,6 @@ const FRQ_COUNTRIES: GameQuestion = {
     kind: "free_response",
     id: "countries-frq",
     prompt: "Name a country that Claire has visited before (layovers don't count).",
-    imageUrl: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85",
     answers: [
       // common
       { canonical: "United States of America", aliases: ["USA", "US", "United States"], tag: "common" },
@@ -295,7 +277,6 @@ const FRQ_HALLOWEEN: GameQuestion = {
     kind: "free_response",
     id: "halloween-frq",
     prompt: "Name a costume Claire has ever worn for Halloween.",
-    imageUrl: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85",
     answers: [
       // common
       { canonical: "Other Mother (Coraline)", aliases: ["Other Mother", "Coraline"], tag: "common" },
@@ -329,7 +310,6 @@ const FRQ_SPOTIFY_TEN: GameQuestion = {
     kind: "free_response",
     id: "spotify-ten-frq",
     prompt: "Name one of the top 10 artists Claire listens to on Spotify.",
-    imageUrl: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85",
     answers: [
       // common
       { canonical: "Olivia Rodrigo", aliases: ["Rodrigo"], tag: "common" },
@@ -354,7 +334,6 @@ const FRQ_BROWN_CLASS: GameQuestion = {
     kind: "free_response",
     id: "brown-class-frq",
     prompt: "Name a course Claire has taken at Brown University.",
-    imageUrl: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85",
     answers: [
       // common
       { canonical: "APMA 1650 (Statistics and Probability)", aliases: ["APMA1650", "APMA 1650", "Stats", "Probability"], tag: "common" },
@@ -398,7 +377,6 @@ const FRQ_ELECTRICAL_DEVICE: GameQuestion = {
     kind: "free_response",
     id: "electrical-device-frq",
     prompt: "Name an electrical device that Claire personally owns.",
-    imageUrl: "https://images.unsplash.com/photo-1509557965875-b88c97052f0e?auto=format&fit=crop&w=1200&q=85",
     answers: [
       // common
       { canonical: "iPhone", aliases: ["iPhone 14", "iPhone 14 Pro", "Mobile Phone", "Phone", "Cell Phone"], tag: "common" },
@@ -438,7 +416,6 @@ const FRQ_IPHONE_APP: GameQuestion = {
     kind: "free_response",
     id: "iphone-app-frq",
     prompt: "Name an app currently installed on Claire's iPhone (default iOS apps don't count).",
-    imageUrl: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85",
     answers: [
       // common
       { canonical: "Beli", aliases: [], tag: "common" },

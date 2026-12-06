@@ -13,7 +13,7 @@ export interface FreeResponseQuestion {
   kind: "free_response";
   id: string;
   prompt: string;
-  imageUrl: string;
+  imageUrl?: string;
   /** Optional override for the default turn duration, in milliseconds. */
   timeLimitMs?: number;
   answers: AcceptedAnswer[];
@@ -23,7 +23,7 @@ export interface MultipleChoiceQuestion {
   kind: "multiple_choice";
   id: string;
   prompt: string;
-  imageUrl: string;
+  imageUrl?: string;
   /** Optional override for the default turn duration, in milliseconds. */
   timeLimitMs?: number;
   choices: Array<{ id: string; text: string }>;
