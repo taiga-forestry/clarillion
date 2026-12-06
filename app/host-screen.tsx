@@ -118,7 +118,7 @@ export function HostScreen() {
       <header className="topbar"><Link href="/" className="brand">Clarillion</Link><span className="host-tag">HOST PANEL</span></header>
       <section className="hero"><div><h1>Claire turns 23!</h1><p className="lede clarillion-prompt">But how well do you really know her...?</p></div></section>
 
-      <div className="entrance-carousel host-carousel"><img src={LOBBY_PHOTOS[lobbyPhotoIndex].src} alt={LOBBY_PHOTOS[lobbyPhotoIndex].alt} /></div>
+      {(!hostEntered || room?.phase !== "finished") && <div className="entrance-carousel host-carousel"><img src={LOBBY_PHOTOS[lobbyPhotoIndex].src} alt={LOBBY_PHOTOS[lobbyPhotoIndex].alt} /></div>}
       {!hostEntered ? <section className="panel host-entry-panel">
         <form onSubmit={enterHost} className="stack-form">
           <label>Room code<input value={roomCode} onChange={(event) => setRoomCode(event.target.value.toLocaleUpperCase("en-US"))} autoCapitalize="characters" autoComplete="off" required /></label>
