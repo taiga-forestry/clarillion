@@ -4,9 +4,7 @@ import { normalizeAnswer } from "./answer-matching.js";
 const ANSWER_TAGS = new Set<AnswerTag>(["common", "rare", "deep-cut", "clarillion"]);
 
 /** Replace these demo rounds with the hand-authored game set. Answer keys are never sent to clients. */
-export const QUESTIONS: GameQuestion[] = [
-  // ========= MULTIPLE CHOICE =========
-  {
+const MCQ_FAV_MEAL: GameQuestion = {
     kind: "multiple_choice",
     id: "fav-meal",
     prompt: "What is Claire's favorite meal to cook?",
@@ -18,8 +16,9 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "pork", text: "Pork Belly" },
     ],
     correctChoiceId: "salmon",
-  },
-  {
+};
+
+const MCQ_DANCE_GROUP: GameQuestion = {
     kind: "multiple_choice",
     id: "dance-group",
     prompt: "Which of these was a dance group Claire was NOT in at Brown?",
@@ -31,8 +30,9 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "fusion", text: "Fusion" },
     ],
     correctChoiceId: "attitude",
-  },
-  {
+};
+
+const MCQ_AFFIRM_TEAM: GameQuestion = {
     kind: "multiple_choice",
     id: "affirm-team",
     prompt: "What is the name of Claire's team at her company, Affirm?",
@@ -44,8 +44,9 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "loans", text: "Loan Origination" },
     ],
     correctChoiceId: "upfunnel",
-  },
-  {
+};
+
+const MCQ_HIGH_SCHOOL: GameQuestion = {
     kind: "multiple_choice",
     id: "high-school",
     prompt: "What is the name of Claire's high school?",
@@ -57,8 +58,9 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "sss", text: "Seattle School of Science" },
     ],
     correctChoiceId: "tesla",
-  },
-  {
+};
+
+const MCQ_BDAY_DATE: GameQuestion = {
     kind: "multiple_choice",
     id: "bday-date",
     prompt: "What date is Claire's birthday?",
@@ -70,8 +72,9 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "12.05", text: "Dec 5" },
     ],
     correctChoiceId: "11.28",
-  },
-  {
+};
+
+const MCQ_BROWN_MAJOR: GameQuestion = {
     kind: "multiple_choice",
     id: "brown-major",
     prompt: "What major did Claire apply to Brown University as?",
@@ -83,8 +86,9 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "bio", text: "Biology" },
     ],
     correctChoiceId: "neuro",
-  },
-  {
+};
+
+const MCQ_CHINESE_NAME: GameQuestion = {
     kind: "multiple_choice",
     id: "chinese-name",
     prompt: "Which one is Claire's Chinese name?",
@@ -96,8 +100,9 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "xin-lei", text: "杨欣蕾 (Yang Xin Lei)" },
     ],
     correctChoiceId: "xin-lei",
-  },
-  {
+};
+
+const MCQ_FIRST_CONCERT: GameQuestion = {
     kind: "multiple_choice",
     id: "first-concert",
     prompt: "Which artist did Claire see at her first concert?",
@@ -109,8 +114,9 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "rodrigo", text: "Olivia Rodrigo" },
     ],
     correctChoiceId: "ricky",
-  },
-  {
+};
+
+const MCQ_CAMERA_ROLL: GameQuestion = {
     kind: "multiple_choice",
     id: "camera-roll",
     prompt: "As of yesterday, how many photos did Claire have in her phone camera roll?",
@@ -122,8 +128,22 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "70587", text: "70,587" },
     ],
     correctChoiceId: "70587",
-  },
-  {
+};
+
+const MCQ_BIRTH_CITY: GameQuestion = {
+  // {
+  //   kind: "multiple_choice",
+  //   id: "insta-username",
+  //   prompt: "What was Claire's first ever Instagram username?",
+  //   imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
+  //   choices: [
+  //     // { id: "51942", text: "51,942" },
+  //     // { id: "59869", text: "59,869" },
+  //     // { id: "67309", text: "67,309" },
+  //     // { id: "70587", text: "70,587" },
+  //   ],
+  //   correctChoiceId: "x",
+  // },
     kind: "multiple_choice",
     id: "birth-city",
     prompt: "Which city was Claire born in?",
@@ -135,8 +155,9 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "redwood-city", text: "Redwood City" },
     ],
     correctChoiceId: "salt-lake-city",
-  },
-  {
+};
+
+const MCQ_YOUTH_SPORT: GameQuestion = {
     kind: "multiple_choice",
     id: "youth-sport",
     prompt: "Which sport did Claire NOT participate in competitively as a kid?",
@@ -148,8 +169,9 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "volleyball", text: "Volleyball" },
     ],
     correctChoiceId: "swimming",
-  },
-  {
+};
+
+const MCQ_NYC_MUSEUM: GameQuestion = {
     kind: "multiple_choice",
     id: "nyc-museum",
     prompt: "Which of these famous NYC museums has Claire NOT been to?",
@@ -161,10 +183,9 @@ export const QUESTIONS: GameQuestion[] = [
       { id: "guggenheim", text: "The Guggenheim" },
     ],
     correctChoiceId: "guggenheim",
-  },
+};
 
-  // ========= FREE RESPONSE =========
-  {
+const FRQ_SHOES: GameQuestion = {
     kind: "free_response",
     id: "shoes-frq",
     prompt: "Name a pair of shoes that Claire owns.",
@@ -190,8 +211,9 @@ export const QUESTIONS: GameQuestion[] = [
       // clarillion!
       { canonical: "Onitsuka Tigers", aliases: ["Tigers", "Onitsuka"], tag: "clarillion" },
     ]
-  },
-  {
+};
+
+const FRQ_COUNTRIES: GameQuestion = {
     kind: "free_response",
     id: "countries-frq",
     prompt: "Name a country that Claire has visited before (layovers don't count).",
@@ -224,8 +246,9 @@ export const QUESTIONS: GameQuestion[] = [
       // clarillion!
       { canonical: "Honduras", aliases: [], tag: "clarillion" },
     ]
-  },
-  {
+};
+
+const FRQ_HALLOWEEN: GameQuestion = {
     kind: "free_response",
     id: "halloween-frq",
     prompt: "Name a costume Claire has ever worn for Halloween.",
@@ -257,8 +280,9 @@ export const QUESTIONS: GameQuestion[] = [
       // clarillion!
       { canonical: "Winnie the Pooh", aliases: ["Winnie", "Pooh"], tag: "clarillion" },
     ]
-  },
-  {
+};
+
+const FRQ_SPOTIFY_TEN: GameQuestion = {
     kind: "free_response",
     id: "spotify-ten-frq",
     prompt: "Name one of the top 10 artists Claire listens to on Spotify.",
@@ -281,8 +305,9 @@ export const QUESTIONS: GameQuestion[] = [
       // clarillion!
       { canonical: "Clairo", aliases: ["Claire Cottrill"], tag: "clarillion" },
     ]
-  },
-  {
+};
+
+const FRQ_BROWN_CLASS: GameQuestion = {
     kind: "free_response",
     id: "brown-class-frq",
     prompt: "Name a course Claire has taken at Brown University.",
@@ -324,8 +349,9 @@ export const QUESTIONS: GameQuestion[] = [
       // clarillion!
       { canonical: "CLPS 0350 (Linguistics of Wordplay)", aliases: ["Wordplay", "Word Games"], tag: "clarillion" },
     ]
-  },
-  {
+};
+
+const FRQ_ELECTRICAL_DEVICE: GameQuestion = {
     kind: "free_response",
     id: "electrical-device-frq",
     prompt: "Name an electrical device that Claire personally owns.",
@@ -363,8 +389,9 @@ export const QUESTIONS: GameQuestion[] = [
       // clarillion!
       { canonical: "Pumpkin Light", aliases: [], tag: "clarillion" },
     ]
-  },
-  {
+};
+
+const FRQ_IPHONE_APP: GameQuestion = {
     kind: "free_response",
     id: "iphone-app-frq",
     prompt: "Name an app currently installed on Claire's iPhone (default iOS apps don't count).",
@@ -494,7 +521,28 @@ export const QUESTIONS: GameQuestion[] = [
       // clarillion!
       { canonical: "Nurikabe Infinite!", aliases: ["Nurikabe"], tag: "clarillion" },
     ]
-  },
+};
+
+export const QUESTIONS: GameQuestion[] = [
+  MCQ_FAV_MEAL,
+  MCQ_DANCE_GROUP,
+  MCQ_AFFIRM_TEAM,
+  MCQ_HIGH_SCHOOL,
+  MCQ_BDAY_DATE,
+  MCQ_BROWN_MAJOR,
+  MCQ_CHINESE_NAME,
+  MCQ_FIRST_CONCERT,
+  MCQ_CAMERA_ROLL,
+  MCQ_BIRTH_CITY,
+  MCQ_YOUTH_SPORT,
+  MCQ_NYC_MUSEUM,
+  FRQ_SHOES,
+  FRQ_COUNTRIES,
+  FRQ_HALLOWEEN,
+  FRQ_SPOTIFY_TEN,
+  FRQ_BROWN_CLASS,
+  FRQ_ELECTRICAL_DEVICE,
+  FRQ_IPHONE_APP,
 ];
 
 export function validateQuestions(questions: readonly GameQuestion[]): void {

@@ -41,8 +41,11 @@ export function useGameAudio(phase: AudioPhase, questionIndex: number) {
     const context = contextRef.current ?? getAudioContext();
     if (!context) return;
     contextRef.current = context;
-    setUnlocked(true);
-    if (context.state === "suspended") void context.resume();
+    if (context.state === "suspended") {
+      void context.resume().then(() => setUnlocked(true)).catch(() => undefined);
+    } else {
+      setUnlocked(true);
+    }
   }, []);
 
   const stopMusic = useCallback(() => {
@@ -63,8 +66,8 @@ export function useGameAudio(phase: AudioPhase, questionIndex: number) {
       const notes = [220, 261.63, 329.63, 293.66, 196, 246.94, 293.66, 329.63];
       const note = notes[musicStepRef.current % notes.length];
       const startAt = context.currentTime + 0.02;
-      playTone(context, note, startAt, 0.34, 0.055, "sine");
-      if (musicStepRef.current % 4 === 0) playTone(context, note / 2, startAt, 0.42, 0.035, "triangle");
+      playTone(context, note, startAt, 0.34, 0.12, "sine");
+      if (musicStepRef.current % 4 === 0) playTone(context, note / 2, startAt, 0.42, 0.07, "triangle");
       musicStepRef.current += 1;
     };
 
@@ -85,8 +88,8 @@ export function useGameAudio(phase: AudioPhase, questionIndex: number) {
     const context = contextRef.current;
     if (!context || muted) return;
     const startAt = context.currentTime + 0.03;
-    [261.63, 329.63, 392, 523.25, 659.25, 783.99].forEach((frequency, index) => {
-      playTone(context, frequency, startAt + index * 0.18, index >= 4 ? 1.1 : 0.28, index >= 4 ? 0.11 : 0.08, "triangle");
+    [261.63, 329.63, 392, 523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
+      playTone(context, frequency, startAt + index * 0.18, index >= 5 ? 1.2 : 0.28, index >= 5 ? 0.12 : 0.08, "triangle");
     });
     playTone(context, 130.81, startAt, 1.05, 0.045, "sine");
   }, [muted]);
@@ -116,12 +119,15 @@ export function useGameAudio(phase: AudioPhase, questionIndex: number) {
 
   useEffect(() => () => {
     stopMusic();
-    void contextRef.current?.close();
+    const context = contextRef.current;
+    contextRef.current = null;
+    if (context && context.state !== "closed") void context.close().catch(() => undefined);
   }, [stopMusic]);
 
   return {
     muted,
     toggleMuted: () => setMuted((value) => !value),
     unlockAudio,
+    stopAudio: stopMusic,
   };
 }

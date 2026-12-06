@@ -27,7 +27,7 @@ export function HostScreen() {
   const [toastError, setToastError] = useState(false);
   const [lobbyPhotoIndex, setLobbyPhotoIndex] = useState(0);
   const { snapshot, serverOffsetMs, connectionError } = useRoomPoll(hostEntered ? roomCode : "");
-  const { muted, toggleMuted, unlockAudio } = useGameAudio(snapshot?.room.phase ?? null, snapshot?.room.questionIndex ?? -1);
+  const { muted, toggleMuted, unlockAudio, stopAudio } = useGameAudio(snapshot?.room.phase ?? null, snapshot?.room.questionIndex ?? -1);
   const deadline = snapshot?.room.phase === "question" ? snapshot.room.deadlineAtMs : null;
   const remainingMs = useCountdown(deadline, serverOffsetMs);
   const remaining = formatCountdown(remainingMs);
@@ -103,6 +103,7 @@ export function HostScreen() {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!response.ok) throw new Error(await readApiError(response));
+      stopAudio();
       showToast("Game reset. Players can join again.");
     } catch (error) {
       showToast(error instanceof Error ? error.message : "Could not reset the game.", true);
@@ -122,7 +123,7 @@ export function HostScreen() {
       <header className="topbar"><Link href="/" className="brand">Clarillion</Link><span className="host-tag">HOST PANEL</span>{hostEntered && <button type="button" className="text-button audio-toggle" onClick={toggleMuted}>{muted ? "Sound off" : "Sound on"}</button>}</header>
       <section className="hero"><div><h1>Claire turns 23!</h1><p className="lede clarillion-prompt">But how well do you really know her...?</p></div></section>
 
-      {(!hostEntered || room?.phase !== "finished") && <div className="entrance-carousel host-carousel"><img src={LOBBY_PHOTOS[lobbyPhotoIndex].src} alt={LOBBY_PHOTOS[lobbyPhotoIndex].alt} /></div>}
+      {room?.phase === "lobby" && <div className="entrance-carousel host-carousel"><img src={LOBBY_PHOTOS[lobbyPhotoIndex].src} alt={LOBBY_PHOTOS[lobbyPhotoIndex].alt} /></div>}
       {!hostEntered ? <section className="panel host-entry-panel">
         <form onSubmit={enterHost} className="stack-form">
           <label>Room code<input value={roomCode} onChange={(event) => setRoomCode(event.target.value.toLocaleUpperCase("en-US"))} autoCapitalize="characters" autoComplete="off" required /></label>
