@@ -27,7 +27,7 @@ export function HostScreen() {
   const [toastError, setToastError] = useState(false);
   const [lobbyPhotoIndex, setLobbyPhotoIndex] = useState(0);
   const { snapshot, serverOffsetMs, connectionError } = useRoomPoll(hostEntered ? roomCode : "");
-  const { muted, toggleMuted, unlockAudio, stopAudio } = useGameAudio(snapshot?.room.phase ?? null, snapshot?.room.questionIndex ?? -1);
+  const { unlockAudio, stopAudio } = useGameAudio(snapshot?.room.phase ?? null, snapshot?.room.questionIndex ?? -1);
   const deadline = snapshot?.room.phase === "question" ? snapshot.room.deadlineAtMs : null;
   const remainingMs = useCountdown(deadline, serverOffsetMs);
   const remaining = formatCountdown(remainingMs);
@@ -120,7 +120,7 @@ export function HostScreen() {
   return (
     <main className={`page-shell host-shell${!hostEntered ? " home-entrance" : ""}`}>
       {toastMessage && <div className={`side-toast${toastExiting ? " exiting" : ""}${toastError ? " error" : ""}`} role={toastError ? "alert" : "status"}>{toastMessage}</div>}
-      <header className="topbar"><Link href="/" className="brand">Clarillion</Link><span className="host-tag">HOST PANEL</span>{hostEntered && <button type="button" className="text-button audio-toggle" onClick={toggleMuted}>{muted ? "Sound off" : "Sound on"}</button>}</header>
+      <header className="topbar"><Link href="/" className="brand">Clarillion</Link><span className="host-tag">HOST PANEL</span></header>
       <section className="hero"><div><h1>Claire turns 23!</h1><p className="lede clarillion-prompt">But how well do you really know her...?</p></div></section>
 
       {room?.phase === "lobby" && <div className="entrance-carousel host-carousel"><img src={LOBBY_PHOTOS[lobbyPhotoIndex].src} alt={LOBBY_PHOTOS[lobbyPhotoIndex].alt} /></div>}
