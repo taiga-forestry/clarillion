@@ -9,6 +9,7 @@ import { Leaderboard } from "./leaderboard.js";
 import { RoundCategoryChart } from "./round-category-chart.js";
 import { Podium } from "./podium.js";
 import { useGameAudio } from "./use-game-audio.js";
+import { Avatar } from "./avatar-picker.js";
 
 const HOST_TOKEN_KEY = "krillion-lite.host-token";
 const LOBBY_PHOTOS = [
@@ -138,7 +139,7 @@ export function HostScreen() {
             {room?.phase === "question" && <div key={remainingMs !== null && remainingMs <= 5000 ? Math.ceil(remainingMs / 1000) : "idle"} className={`timer host-timer ${(remainingMs ?? 0) <= 5000 ? "urgent" : ""}`} aria-live="polite">{remaining}</div>}
             {!token && <p className="field-hint">Enter your host token to control the game.</p>}
             {room?.phase === "lobby" && <>
-              {snapshot.players.length === 0 ? <p className="muted lobby-empty">Players will appear here when they join.</p> : <ul className="player-name-wall">{snapshot.players.map((player) => <li key={player.id}>{player.name}</li>)}</ul>}
+              {snapshot.players.length === 0 ? <p className="muted lobby-empty">Players will appear here when they join.</p> : <ul className="player-name-wall">{snapshot.players.map((player) => <li key={player.id}><Avatar avatarUrl={player.avatarUrl} name={player.name} size="medium" /><span>{player.name}</span></li>)}</ul>}
             </>}
             {room?.phase === "results" && snapshot.question?.imageUrl && <img className="host-answer-image" src={snapshot.question.imageUrl} alt={`Related image for: ${snapshot.question.prompt}`} loading="lazy" />}
             {canAct && room?.phase === "lobby" && <button className="primary-button host-action" onClick={() => void hostAction(action)} disabled={busy || snapshot.players.length === 0}>{busy ? "Updating…" : "Start first question"}</button>}

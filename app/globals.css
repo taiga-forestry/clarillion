@@ -214,7 +214,7 @@ body { background-image: linear-gradient(#f3f8f6e0, #f3f8f6e0), url("https://wim
 .lobby-player-count { align-self: start; }
 .lobby-empty { grid-column: 1 / -1; }
 .player-name-wall { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-.player-name-wall li { display: grid; place-items: center; min-height: 42px; border: 1px solid #dce8e7; border-radius: 14px; padding: 6px 8px; background: #eef7f3; color: #27554d; font-size: 13px; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.player-name-wall li { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; border: 1px solid #dce8e7; border-radius: 14px; padding: 8px 10px; background: #eef7f3; color: #27554d; font-size: 13px; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
 .player-name-wall li:nth-child(5n + 2) { border-color: #e9ded0; border-radius: 20px 12px 18px 12px; background: #fbf3e8; color: #755b36; }
 .player-name-wall li:nth-child(5n + 3) { border-color: #e8dff0; border-radius: 12px 20px 12px 18px; background: #f4eef8; color: #684f78; }
 .player-name-wall li:nth-child(5n + 4) { border-color: #f0dfdb; border-radius: 18px 12px 20px 12px; background: #fbefec; color: #86584d; }
