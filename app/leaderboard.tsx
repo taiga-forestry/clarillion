@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import type { PublicPlayer, Submission } from "../src/game/room-types.js";
 import { ScoreNumber } from "./score-number.js";
+import { Avatar } from "./avatar-picker.js";
 
 type LeaderboardProps = {
   players: PublicPlayer[];
@@ -51,6 +52,7 @@ export function Leaderboard({ players, results, selfPlayerId, scoreEnabled, prev
         return (
           <li key={player.id} data-player-id={player.id} className={player.id === selfPlayerId ? "self" : ""}>
             <span className="rank">{index + 1}</span>
+            <Avatar avatarUrl={player.avatarUrl} name={player.name} size="small" />
             <span className="player-name">{player.name}{player.id === selfPlayerId && <small>YOU</small>}</span>
             <strong><ScoreNumber value={player.totalScore} initialValue={player.totalScore - roundPoints} enabled={scoreEnabled} /></strong>
           </li>

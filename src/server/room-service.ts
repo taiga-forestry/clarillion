@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { QUESTIONS } from "../game/questions.js";
+import { AVATAR_OPTIONS } from "../game/avatars.js";
 import { closeTurn, closeTurnIfExpired, startNextTurn } from "../game/transitions.js";
 import { validateQuestions } from "../game/questions.js";
 import { scoreSubmission } from "../game/scoring.js";
@@ -18,6 +19,7 @@ import {
   recordRejectedFreeResponse,
   removePlayer,
   savePlayerMemory,
+  savePlayerAvatar,
   saveRoomIfVersion,
   submitAnswer,
 } from "./room-repository.js";
@@ -67,7 +69,7 @@ export async function joinRoom(code: string, requestedName: string, requestedMem
 
   const playerToken = randomBytes(32).toString("base64url");
   const authTokenHash = createHash("sha256").update(playerToken).digest("hex");
-  const player: Player = { id: name, name, totalScore: 0, joinedAtMs: Date.now(), authTokenHash };
+  const player: Player = { id: name, name, avatarUrl: null, totalScore: 0, joinedAtMs: Date.now(), authTokenHash };
   const result = await addPlayer(code, player);
   if (result === "closed") throw new ApiError(409, "This game has already started.");
   if (result === "full") throw new ApiError(409, "This room is full.");
@@ -82,6 +84,12 @@ export async function joinRoom(code: string, requestedName: string, requestedMem
   }
   const { authTokenHash: _authTokenHash, ...publicPlayer } = player;
   return { player: publicPlayer, playerToken, room };
+}
+
+export async function updatePlayerAvatar(code: string, playerToken: string, avatarUrl: string): Promise<void> {
+  if (!(AVATAR_OPTIONS as readonly string[]).includes(avatarUrl)) throw new ApiError(400, "Choose an available avatar.");
+  const tokenHash = createHash("sha256").update(playerToken).digest("hex");
+  if (!await savePlayerAvatar(code, tokenHash, avatarUrl)) throw new ApiError(401, "Join this room before choosing an avatar.");
 }
 
 export async function startGame(code: string): Promise<GameRoom> {

@@ -14,6 +14,7 @@ export interface GameRoom {
 export interface Player {
   id: string;
   name: string;
+  avatarUrl: string | null;
   totalScore: number;
   joinedAtMs: number;
   /** SHA-256 digest of the one-time player credential; never sent to clients. */

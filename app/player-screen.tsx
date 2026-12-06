@@ -8,6 +8,7 @@ import { useRoomPoll } from "./room-poll.js";
 import { ScoreNumber } from "./score-number.js";
 import { Leaderboard } from "./leaderboard.js";
 import { FinalCategoryChart } from "./final-category-chart.js";
+import { Avatar, AvatarPicker } from "./avatar-picker.js";
 import { formatAnswer, readApiError, type StoredPlayer } from "./ui-types.js";
 
 const PLAYER_STORAGE_KEY = "krillion-lite.player";
@@ -45,6 +46,8 @@ export function PlayerScreen() {
   const [toastError, setToastError] = useState(false);
   const [entrancePhotoIndex, setEntrancePhotoIndex] = useState(0);
   const [questionStartFlash, setQuestionStartFlash] = useState(false);
+  const [avatarPickerOpen, setAvatarPickerOpen] = useState(false);
+  const [avatarBusy, setAvatarBusy] = useState(false);
   const previousQuestion = useRef<{ phase: string; index: number } | null>(null);
   const previousLeaderboardOrder = useRef<string[]>([]);
   const { snapshot, serverOffsetMs, connectionError } = useRoomPoll(
@@ -214,6 +217,25 @@ export function PlayerScreen() {
     }
   }
 
+  async function chooseAvatar(avatarUrl: string) {
+    if (!storedPlayer) return;
+    setAvatarBusy(true);
+    try {
+      const response = await fetch(`/api/room/${encodeURIComponent(storedPlayer.roomCode)}/avatar`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-player-token": storedPlayer.playerToken },
+        body: JSON.stringify({ avatarUrl }),
+      });
+      if (!response.ok) throw new Error(await readApiError(response));
+      setAvatarPickerOpen(false);
+      showToast("Avatar updated.");
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Could not update your avatar.", true);
+    } finally {
+      setAvatarBusy(false);
+    }
+  }
+
   async function leaveRoom() {
     if (!storedPlayer) return;
     setBusy(true);
@@ -247,6 +269,8 @@ export function PlayerScreen() {
   const finishedPlayerIndex = snapshot?.players.findIndex((player) => player.id === storedPlayer?.playerId) ?? -1;
   const playerImmediatelyBehind = finishedPlayerIndex >= 0 ? snapshot?.players[finishedPlayerIndex + 1] : undefined;
   const playerImmediatelyAhead = finishedPlayerIndex > 0 ? snapshot?.players[finishedPlayerIndex - 1] : undefined;
+  const selectedAvatar = snapshot?.players.find((player) => player.id === storedPlayer?.playerId)?.avatarUrl ?? null;
+  const waitingForHostState = <div className="waiting-state"><span className="big-icon">◷</span><p className="eyebrow">WAITING FOR HOST</p><h2>You’re in.</h2><p>The next question will appear here when the host starts the game.</p><div className="avatar-choice"><Avatar avatarUrl={selectedAvatar} name={storedPlayer?.name ?? "Player"} /><span>{storedPlayer?.name}</span><button type="button" className="secondary-button" onClick={() => setAvatarPickerOpen((open) => !open)}>{selectedAvatar ? "Change avatar" : "Choose an avatar"}</button></div>{avatarPickerOpen && <AvatarPicker selectedAvatar={selectedAvatar} busy={avatarBusy} onSelect={(avatarUrl) => void chooseAvatar(avatarUrl)} />}</div>;
 
   return (
     <main className={`page-shell${!storedPlayer ? " home-entrance" : ""}`}>
@@ -280,15 +304,15 @@ export function PlayerScreen() {
       ) : (
         <>
           <section className="status-grid">
-            <div className="panel player-card"><p className="eyebrow">PLAYING AS</p><strong>{storedPlayer.name}</strong><button className="text-button" onClick={() => void leaveRoom()} disabled={busy}>Leave room</button></div>
+            <div className="panel player-card"><p className="eyebrow">PLAYING AS</p><div className="player-identity"><Avatar avatarUrl={selectedAvatar} name={storedPlayer.name} /><strong>{storedPlayer.name}</strong></div><button className="text-button" onClick={() => void leaveRoom()} disabled={busy}>Leave room</button></div>
             <div className="panel score-card"><p className="eyebrow">YOUR SCORE</p><strong>{snapshot ? <ScoreNumber value={snapshot.players.find((player) => player.id === storedPlayer.playerId)?.totalScore ?? 0} enabled={snapshot.room.phase !== "question"} /> : 0}</strong><span>points</span></div>
           </section>
 
           <section className={`panel game-panel${snapshot?.question ? " has-question" : ""}${snapshot?.room.phase === "question" && currentSubmission ? " has-locked-answer" : ""}${questionStartFlash ? " question-start-flash" : ""}`}>
             {!snapshot ? optimisticLobby ? (
-              <div className="waiting-state"><span className="big-icon">◷</span><p className="eyebrow">WAITING FOR HOST</p><h2>You’re in.</h2><p>The next question will appear here when the host starts the game.</p></div>
+              waitingForHostState
             ) : <p className="muted">Connecting to the room…</p> : snapshot.room.phase === "lobby" ? (
-              <div className="waiting-state"><span className="big-icon">◷</span><p className="eyebrow">WAITING FOR HOST</p><h2>You’re in.</h2><p>The next question will appear here when the host starts the game.</p></div>
+              waitingForHostState
             ) : snapshot.room.phase === "finished" ? (
               <div className="waiting-state finished-state"><p className="eyebrow">GAME COMPLETE</p><h2>Nice work, {storedPlayer.name}.</h2><p>Final Score: <strong>{snapshot.players.find((player) => player.id === storedPlayer.playerId)?.totalScore ?? 0}</strong></p><p>Placed <strong>{finishedPlayerIndex + 1}</strong> out of <strong>{snapshot.players.length}</strong> players</p><div className="placement-neighbors">{playerImmediatelyBehind && <p>Just in front of <strong>{playerImmediatelyBehind.name}</strong></p>}{playerImmediatelyAhead && <p>Just behind <strong>{playerImmediatelyAhead.name}</strong></p>}</div><FinalCategoryChart submissions={snapshot.myGameSubmissions ?? []} questionCount={snapshot.questionCount} /></div>
             ) : snapshot.question ? (

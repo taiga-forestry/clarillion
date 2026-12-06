@@ -12,6 +12,7 @@ type RoomRow = {
 
 type PlayerRow = {
   id: string;
+  avatar_url: string | null;
   total_score: number;
   joined_at_ms: number;
   auth_token_hash: string;
@@ -64,14 +65,15 @@ export async function saveRoomIfVersion(room: GameRoom, expectedVersion: number)
 
 export async function getPlayers(code: string): Promise<PublicPlayer[]> {
   const query = new URLSearchParams({
-    select: "id,total_score,joined_at_ms,auth_token_hash",
+    select: "id,avatar_url,total_score,joined_at_ms,auth_token_hash",
     room_code: `eq.${code}`,
     order: "total_score.desc,joined_at_ms.asc",
   });
   const rows = await supabaseRequest<PlayerRow[]>(`game_players?${query.toString()}`);
-  return rows.map(({ auth_token_hash: _authTokenHash, total_score, joined_at_ms, id }) => ({
+  return rows.map(({ auth_token_hash: _authTokenHash, avatar_url, total_score, joined_at_ms, id }) => ({
     id,
     name: id,
+    avatarUrl: avatar_url,
     totalScore: total_score,
     joinedAtMs: joined_at_ms,
   }));
@@ -96,6 +98,16 @@ export async function savePlayerMemory(code: string, playerId: string, payload: 
     prefer: "resolution=merge-duplicates,return=minimal",
     body: JSON.stringify({ game_code: code, player_id: playerId, payload }),
   });
+}
+
+export async function savePlayerAvatar(code: string, tokenHash: string, avatarUrl: string): Promise<boolean> {
+  const query = new URLSearchParams({ room_code: `eq.${code}`, auth_token_hash: `eq.${tokenHash}` });
+  const rows = await supabaseRequest<PlayerRow[]>(`game_players?${query.toString()}`, {
+    method: "PATCH",
+    prefer: "return=representation",
+    body: JSON.stringify({ avatar_url: avatarUrl }),
+  });
+  return rows.length > 0;
 }
 
 export async function getPlayerIdForTokenHash(code: string, tokenHash: string): Promise<string | null> {
