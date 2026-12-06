@@ -48,6 +48,7 @@ input:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px #
   .answer-result-banner, .rarity-chip, .score-delta, .question-start-flash, .question-start-flash .question-header, .timer.urgent, .podium-step, .podium-profile { animation: none; }
 }
 .primary-button { min-height: 48px; border: 0; border-radius: 10px; padding: 0 18px; background: var(--teal); color: #fff; font-weight: 700; transition: background .15s, transform .15s; }
+.audio-toggle { margin-left: auto; }
 .primary-button:hover:not(:disabled) { background: var(--teal-dark); transform: translateY(-1px); }
 .primary-button:disabled { cursor: not-allowed; opacity: .5; }
 .notice, .success-banner, .error-banner, .answer-result-banner { margin: 16px 0 0; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.45; }
