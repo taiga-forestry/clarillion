@@ -314,30 +314,30 @@ const FRQ_BROWN_CLASS: GameQuestion = {
     imageUrl: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85",
     answers: [
       // common
-      { canonical: "APMA 1650 (Statistics and Probability)", aliases: ["APMA1650", "Stats", "Probability"], tag: "common" },
-      { canonical: "CSCI 0190 (Introduction to Computer Science)", aliases: ["CS19", "CS190", "Intro CS", "Intro to CS", "Intro Compsci"], tag: "common" },
-      { canonical: "CSCI 0200 (Data Structures and Algorithms)", aliases: ["CS200", "Algorithms", "Data Stuctures", "DSA"], tag: "common" },
-      { canonical: "CSCI 0220 (Discrete Math)", aliases: ["CS22", "Discrete Math", "Discrete"], tag: "common" },
-      { canonical: "CSCI 0300 (Computer Systems)", aliases: ["CS300", "Computer Systems", "Systems", "Operating Systems", "OS"], tag: "common" },
-      { canonical: "MATH 0180 (Multivariable Calculus)", aliases: ["MATH 0350", "MATH350", "Multi", "MVC", "Calculus", "Calc"], tag: "common" },
+      { canonical: "APMA 1650 (Statistics and Probability)", aliases: ["APMA1650", "APMA 1650", "Stats", "Probability"], tag: "common" },
+      { canonical: "CSCI 0190 (Introduction to Computer Science)", aliases: ["CS19", "CS 19", "CS190", "CS 190", "Intro CS", "Intro to CS", "Intro Compsci"], tag: "common" },
+      { canonical: "CSCI 0200 (Data Structures and Algorithms)", aliases: ["CS200", "CS 200", "Algorithms", "Data Stuctures", "DSA"], tag: "common" },
+      { canonical: "CSCI 0220 (Discrete Math)", aliases: ["CS22", "CS 22", "Discrete Math", "Discrete"], tag: "common" },
+      { canonical: "CSCI 0300 (Computer Systems)", aliases: ["CS300", "CS 300", "Computer Systems", "Systems", "Operating Systems", "OS"], tag: "common" },
+      { canonical: "MATH 0180 (Multivariable Calculus)", aliases: ["MATH 0350", "MATH350", "MATH 350", "Multi", "MVC", "Calculus", "Calc"], tag: "common" },
       { canonical: "MATH 0520 (Linear Algebra)", aliases: ["Linalg", "Linear"], tag: "common" },
 
       // rare
-      { canonical: "CLPS 0010 (Mind, Brain, and Behavior)", aliases: ["CLPS10"], tag: "rare" },
-      { canonical: "CSCL 1470 (Deep Learning)", aliases: ["CS1470", "Deep Learning", "DL"], tag: "rare" },
-      { canonical: "CSCI 0320 (Software Engineering)", aliases: ["CS32"], tag: "rare" },
-      { canonical: "CSCI 1270 (Databases)", aliases: ["CS1270", "DBMS", "Databases", "Database Management Systems"], tag: "rare" },
-      { canonical: "CSCI 1300 (UI/UX)", aliases: ["CS1300", "UI/UX", "UIUX", "User Interface", "User Experience"], tag: "rare" },
-      { canonical: "CSCI 1420 (Machine Learning)", aliases: ["CS1420", "Machine Learning", "ML"], tag: "rare" },
-      { canonical: "CSCI 1430 (Computer Vision)", aliases: ["CS1430", "Computer Vision", "CV"], tag: "rare" },
+      { canonical: "CLPS 0010 (Mind, Brain, and Behavior)", aliases: ["CLPS10", "CLPS 10"], tag: "rare" },
+      { canonical: "CSCL 1470 (Deep Learning)", aliases: ["CS1470", "CS 1470", "Deep Learning", "DL"], tag: "rare" },
+      { canonical: "CSCI 0320 (Software Engineering)", aliases: ["CS32", "CS 32"], tag: "rare" },
+      { canonical: "CSCI 1270 (Databases)", aliases: ["CS1270", "CS 1270", "DBMS", "Databases", "Database Management Systems"], tag: "rare" },
+      { canonical: "CSCI 1300 (UI/UX)", aliases: ["CS1300", "CS 1300", "UI/UX", "UIUX", "User Interface", "User Experience"], tag: "rare" },
+      { canonical: "CSCI 1420 (Machine Learning)", aliases: ["CS1420", "CS 1420", "Machine Learning", "ML"], tag: "rare" },
+      { canonical: "CSCI 1430 (Computer Vision)", aliases: ["CS1430", "CS 1430", "Computer Vision", "CV"], tag: "rare" },
       { canonical: "CSCI 1951A (Data Science)", aliases: ["Data Science", "DS"], tag: "rare" },
       { canonical: "ECON 0110 (Principles of Economics)", aliases: ["Intro Econ", "Economics"], tag: "rare" },
 
       // deep cut
-      { canonical: "CSCI 1230 (Computer Graphics)", aliases: ["CS1230", "Computer Graphics", "Graphics"], tag: "deep-cut" },
-      { canonical: "CSCI 1650 (Software Security)", aliases: ["CS1650", "Security"], tag: "deep-cut" },
-      { canonical: "ENGN 0090 (Management of Industrial and Nonprofit Organizations)", aliases: ["ENGN90"], tag: "deep-cut" },
-      { canonical: "ENGN 1010 (Entrepreneurial Process)", aliases: ["ENGN1010"], tag: "deep-cut" },
+      { canonical: "CSCI 1230 (Computer Graphics)", aliases: ["CS1230", "CS 1230", "Computer Graphics", "Graphics"], tag: "deep-cut" },
+      { canonical: "CSCI 1650 (Software Security)", aliases: ["CS1650", "CS 1650", "Security"], tag: "deep-cut" },
+      { canonical: "ENGN 0090 (Management of Industrial and Nonprofit Organizations)", aliases: ["ENGN90", "ENGN 90"], tag: "deep-cut" },
+      { canonical: "ENGN 1010 (Entrepreneurial Process)", aliases: ["ENGN1010", "ENGN 1010"], tag: "deep-cut" },
       { canonical: "HIST 0150A (History of Capitalism)", aliases: ["History of Capitalism"], tag: "deep-cut" },
       { canonical: "LITR 0110A (Fiction)", aliases: ["Fiction", "Intro to Fiction"], tag: "deep-cut" },
       { canonical: "POLS 1455 (Crime, Punishment, and Politics)", aliases: ["Crime"], tag: "deep-cut" },
@@ -567,8 +567,9 @@ export function validateQuestions(questions: readonly GameQuestion[]): void {
         for (const name of [answer.canonical, ...(answer.aliases ?? [])]) {
           const normalized = normalizeAnswer(name);
           if (!normalized) throw new Error(`Question ${question.id} has an empty answer or alias.`);
-          if (answerNames.has(normalized)) throw new Error(`Question ${question.id} has a duplicate answer or alias: ${name}`);
-          answerNames.add(normalized);
+          const duplicateKey = name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("en-US").trim().replace(/\s+/g, " ");
+          if (answerNames.has(duplicateKey)) throw new Error(`Question ${question.id} has a duplicate answer or alias: ${name}`);
+          answerNames.add(duplicateKey);
         }
       }
     } else {
