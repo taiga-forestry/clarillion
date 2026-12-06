@@ -54,8 +54,11 @@ export function RoundCategoryChart({ question, results, playerCount, onStartNext
     if (correctAnswers.length > 0) {
       const fastestAt = Math.min(...correctAnswers.map(({ receivedAtMs }) => receivedAtMs));
       const fastestNames = correctAnswers.filter(({ receivedAtMs }) => receivedAtMs === fastestAt).map(({ playerId }) => playerId);
-      const elapsedSeconds = Math.max(0, (fastestAt - turnStartedAtMs) / 1000).toFixed(1).replace(/\.0$/, "");
-      shoutouts.push(`Shoutout to ${joinNames(fastestNames)} for answering correctly within ${elapsedSeconds} s!`);
+      const elapsedMs = fastestAt - turnStartedAtMs;
+      if (elapsedMs >= 0 && elapsedMs < 4000) {
+        const elapsedSeconds = (elapsedMs / 1000).toFixed(1).replace(/\.0$/, "");
+        shoutouts.push(`Shoutout to ${joinNames(fastestNames)} for answering correctly within ${elapsedSeconds} s!`);
+      }
     }
   } else if (question.kind === "free_response") {
     const clarillionNames = results.filter((result) => result.kind === "free_response" && result.tag === "clarillion").map(({ playerId }) => playerId);

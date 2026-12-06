@@ -13,6 +13,7 @@ a { color: inherit; text-decoration: none; }
 .home-entrance .join-panel { width: min(100%, 520px); margin: 0 auto; }
 .entrance-carousel { width: min(100%, 260px); aspect-ratio: 1; margin: 0 auto 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #e7f2ee; box-shadow: 0 10px 28px #103c3510; }
 .entrance-carousel img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.host-carousel { margin-bottom: 14px; }
 .side-toast { position: fixed; z-index: 10; right: 20px; bottom: 20px; width: min(360px, calc(100vw - 32px)); padding: 14px 18px; border: 1px solid #b9ddd0; border-radius: 12px; background: #e5f5eb; color: #216850; box-shadow: 0 10px 28px #103c3520; font-size: 14px; font-weight: 700; animation: toast-enter 280ms cubic-bezier(.2,.8,.2,1) both; }
 .side-toast.exiting { animation: toast-exit 280ms cubic-bezier(.4,0,.8,.2) both; }
 .side-toast.error { border-color: #e1a29b; background: #fcebe5; color: #98432f; }
@@ -29,6 +30,7 @@ h1 { margin: 0; font-size: clamp(36px, 7vw, 58px); line-height: .98; letter-spac
 .panel h2 { margin: 0; font-size: 21px; letter-spacing: -.04em; }
 .join-panel { max-width: 520px; }
 .join-panel .stack-form { margin-top: 0; }
+.host-entry-panel { width: min(100%, 520px); margin: 0 auto; }
 .stack-form, .answer-form { display: grid; gap: 16px; margin-top: 20px; }
 label { display: grid; gap: 7px; color: #385158; font-size: 12px; font-weight: 700; }
 input, textarea { width: 100%; min-height: 48px; border: 1px solid #cddbd9; border-radius: 10px; padding: 0 13px; outline: none; color: var(--ink); background: #fbfdfc; font-size: 16px; }

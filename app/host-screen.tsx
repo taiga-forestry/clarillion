@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { formatCountdown, useCountdown } from "./use-countdown.js";
 import { useRoomPoll } from "./room-poll.js";
 import { readApiError } from "./ui-types.js";
@@ -10,15 +10,22 @@ import { RoundCategoryChart } from "./round-category-chart.js";
 import { Podium } from "./podium.js";
 
 const HOST_TOKEN_KEY = "krillion-lite.host-token";
+const LOBBY_PHOTOS = [
+  { src: "/photos/photo-1.svg", alt: "Placeholder photo 1" },
+  { src: "/photos/photo-2.svg", alt: "Placeholder photo 2" },
+  { src: "/photos/photo-3.svg", alt: "Placeholder photo 3" },
+];
 
 export function HostScreen() {
   const [token, setToken] = useState("");
   const [roomCode, setRoomCode] = useState("");
+  const [hostEntered, setHostEntered] = useState(false);
   const [busy, setBusy] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
   const [toastExiting, setToastExiting] = useState(false);
   const [toastError, setToastError] = useState(false);
-  const { snapshot, serverOffsetMs, connectionError } = useRoomPoll(roomCode);
+  const [lobbyPhotoIndex, setLobbyPhotoIndex] = useState(0);
+  const { snapshot, serverOffsetMs, connectionError } = useRoomPoll(hostEntered ? roomCode : "");
   const deadline = snapshot?.room.phase === "question" ? snapshot.room.deadlineAtMs : null;
   const remainingMs = useCountdown(deadline, serverOffsetMs);
   const remaining = formatCountdown(remainingMs);
@@ -46,9 +53,22 @@ export function HostScreen() {
     if (connectionError) showToast(connectionError, true);
   }, [connectionError]);
 
+  useEffect(() => {
+    if (snapshot?.room.phase !== "lobby") return;
+    const interval = window.setInterval(() => {
+      setLobbyPhotoIndex((index) => (index + 1) % LOBBY_PHOTOS.length);
+    }, 5000);
+    return () => window.clearInterval(interval);
+  }, [snapshot?.room.phase]);
+
   function showToast(message: string, isError = false) {
     setToastError(isError);
     setToastMessage(message);
+  }
+
+  function enterHost(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setHostEntered(true);
   }
 
   async function hostAction(action: "start" | "advance") {
@@ -93,20 +113,22 @@ export function HostScreen() {
   const canAct = Boolean(token) && Boolean(room) && room?.phase !== "finished";
 
   return (
-    <main className="page-shell host-shell">
+    <main className={`page-shell host-shell${!hostEntered ? " home-entrance" : ""}`}>
       {toastMessage && <div className={`side-toast${toastExiting ? " exiting" : ""}${toastError ? " error" : ""}`} role={toastError ? "alert" : "status"}>{toastMessage}</div>}
       <header className="topbar"><Link href="/" className="brand">Clarillion</Link><span className="host-tag">HOST PANEL</span></header>
       <section className="hero"><div><h1>Claire turns 23!</h1><p className="lede clarillion-prompt">But how well do you really know her...?</p></div></section>
 
-      <section className="panel host-setup">
-        <label>Room code<input value={roomCode} onChange={(event) => setRoomCode(event.target.value.toLocaleUpperCase("en-US"))} autoCapitalize="characters" /></label>
-        <label>Host token<input type="password" value={token} onChange={(event) => setToken(event.target.value)} autoComplete="current-password" /></label>
-      </section>
-
-      {!snapshot ? <section className="panel"><p className="muted">Connecting to room…</p></section> : (
+      <div className="entrance-carousel host-carousel"><img src={LOBBY_PHOTOS[lobbyPhotoIndex].src} alt={LOBBY_PHOTOS[lobbyPhotoIndex].alt} /></div>
+      {!hostEntered ? <section className="panel host-entry-panel">
+        <form onSubmit={enterHost} className="stack-form">
+          <label>Room code<input value={roomCode} onChange={(event) => setRoomCode(event.target.value.toLocaleUpperCase("en-US"))} autoCapitalize="characters" autoComplete="off" required /></label>
+          <label>Host token<input type="password" value={token} onChange={(event) => setToken(event.target.value)} autoComplete="current-password" required /></label>
+          <button className="primary-button">Enter host panel</button>
+        </form>
+      </section> : !snapshot ? <section className="panel"><p className="muted">Connecting to room…</p></section> : (
         <>
           {room?.phase !== "finished" && <section className="panel host-control-panel">
-            <div className="control-copy"><p className="eyebrow">{room?.phase === "question" || room?.phase === "results" ? `QUESTION ${room.questionIndex + 1} OF ${snapshot.questionCount}` : room?.phase?.toUpperCase()}</p><h2>{snapshot.question?.prompt ?? (room?.phase === "lobby" ? "Waiting for players…" : "All questions complete")}</h2></div>
+            <div className="control-copy"><p className="eyebrow">{room?.phase === "question" || room?.phase === "results" ? `QUESTION ${room.questionIndex + 1} OF ${snapshot.questionCount}` : room?.phase?.toUpperCase()}</p>{room?.phase === "lobby"}<h2>{snapshot.question?.prompt ?? (room?.phase === "lobby" ? `Waiting for players …` : "All questions complete")}</h2></div>
             {room?.phase === "lobby" && <span className="count-badge lobby-player-count">{snapshot.players.length} {snapshot.players.length === 1 ? "player" : "players"}</span>}
             {room?.phase === "question" && <div key={remainingMs !== null && remainingMs <= 5000 ? Math.ceil(remainingMs / 1000) : "idle"} className={`timer host-timer ${(remainingMs ?? 0) <= 5000 ? "urgent" : ""}`} aria-live="polite">{remaining}</div>}
             {!token && <p className="field-hint">Enter your host token to control the game.</p>}
