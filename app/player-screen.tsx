@@ -75,7 +75,7 @@ export function PlayerScreen() {
     if (storedPlayer) return;
     const interval = window.setInterval(() => {
       setEntrancePhotoIndex((index) => (index + 1) % LOBBY_PHOTOS.length);
-    }, 5000);
+    }, 8000);
     return () => window.clearInterval(interval);
   }, [storedPlayer]);
 

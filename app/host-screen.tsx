@@ -56,7 +56,7 @@ export function HostScreen() {
     if (snapshot?.room.phase !== "lobby") return;
     const interval = window.setInterval(() => {
       setLobbyPhotoIndex((index) => (index + 1) % LOBBY_PHOTOS.length);
-    }, 5000);
+    }, 8000);
     return () => window.clearInterval(interval);
   }, [snapshot?.room.phase]);
 
