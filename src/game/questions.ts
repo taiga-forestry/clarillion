@@ -199,18 +199,18 @@ const MCQ_FAV_DRINK: GameQuestion = {
   correctChoiceId: "chahalo",
 };
 
-const MCQ_NYC_MUSEUM: GameQuestion = {
-    kind: "multiple_choice",
-    id: "nyc-museum",
-    prompt: "Which of these famous NYC museums has Claire NOT been to?",
-    choices: [
-      { id: "moma", text: "Museum of Modern Art (MoMA)" },
-      { id: "met", text: "The Metropolitan Museum of Art (The Met)" },
-      { id: "museum-of-ny", text: "Museum of the City of New York" },
-      { id: "guggenheim", text: "The Guggenheim" },
-    ],
-    correctChoiceId: "guggenheim",
-};
+// const MCQ_NYC_MUSEUM: GameQuestion = {
+//     kind: "multiple_choice",
+//     id: "nyc-museum",
+//     prompt: "Which of these famous NYC museums has Claire NOT been to?",
+//     choices: [
+//       { id: "moma", text: "Museum of Modern Art (MoMA)" },
+//       { id: "met", text: "The Metropolitan Museum of Art (The Met)" },
+//       { id: "museum-of-ny", text: "Museum of the City of New York" },
+//       { id: "guggenheim", text: "The Guggenheim" },
+//     ],
+//     correctChoiceId: "guggenheim",
+// };
 
 const FRQ_SHOES: GameQuestion = {
     kind: "free_response",
@@ -546,27 +546,38 @@ const FRQ_IPHONE_APP: GameQuestion = {
 
 export const QUESTIONS: GameQuestion[] = [
   MCQ_BDAY_DATE,
-  MCQ_HIGH_SCHOOL,
-  MCQ_FAV_MEAL,
-  MCQ_DANCE_GROUP,
-  MCQ_AFFIRM_TEAM,
-  MCQ_BIRTH_CITY,
-  MCQ_BROWN_MAJOR,
-  MCQ_FAV_DRINK,
-  MCQ_DOG_NAME,
-  MCQ_INSTA_USERNAME,
-  MCQ_MBTI,
-  MCQ_FIRST_CONCERT,
-  MCQ_CAMERA_ROLL,
-  MCQ_CHINESE_NAME,
-  MCQ_YOUTH_SPORT,
-  MCQ_NYC_MUSEUM,
-  FRQ_SHOES,
-  FRQ_COUNTRIES,
-  FRQ_ELECTRICAL_DEVICE,
-  FRQ_SPOTIFY_TEN,
-  FRQ_BROWN_CLASS,
-  FRQ_HALLOWEEN,
+  // MCQ_HIGH_SCHOOL,
+  // MCQ_FAV_MEAL,
+  // MCQ_DANCE_GROUP,
+  // MCQ_AFFIRM_TEAM,
+  // MCQ_BIRTH_CITY,
+  // MCQ_BROWN_MAJOR,
+  // MCQ_FAV_DRINK,
+  // MCQ_DOG_NAME,
+  // MCQ_INSTA_USERNAME,
+  // MCQ_MBTI,
+  // MCQ_FIRST_CONCERT,
+  // MCQ_CAMERA_ROLL,
+  // MCQ_CHINESE_NAME,
+  // MCQ_YOUTH_SPORT,
+
+  // placeholder Q! break it up, 
+  {
+    kind: "free_response",
+    id: "placeholder-frq",
+    prompt: "Placeholder question!",
+    answers: [
+      // common
+      { canonical: "Hello", aliases: ["Hi"], tag: "common" },
+    ]
+  },
+
+  // FRQ_SHOES,
+  // FRQ_COUNTRIES,
+  // FRQ_ELECTRICAL_DEVICE,
+  // FRQ_SPOTIFY_TEN,
+  // FRQ_BROWN_CLASS,
+  // FRQ_HALLOWEEN,
   FRQ_IPHONE_APP,
 ];
 
