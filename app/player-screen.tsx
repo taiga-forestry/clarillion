@@ -10,13 +10,9 @@ import { Leaderboard } from "./leaderboard.js";
 import { FinalCategoryChart } from "./final-category-chart.js";
 import { Avatar, AvatarPicker } from "./avatar-picker.js";
 import { formatAnswer, readApiError, type StoredPlayer } from "./ui-types.js";
+import { LOBBY_PHOTOS, lobbyPhoto } from "./lobby-photos.js";
 
 const PLAYER_STORAGE_KEY = "krillion-lite.player";
-const ENTRANCE_PHOTOS = [
-  { src: "/photos/photo-1.svg", alt: "Placeholder photo 1" },
-  { src: "/photos/photo-2.svg", alt: "Placeholder photo 2" },
-  { src: "/photos/photo-3.svg", alt: "Placeholder photo 3" },
-];
 
 function answerBannerTone(submission: Submission, revealed: boolean): string {
   if (!revealed) return "answer-banner-neutral";
@@ -78,7 +74,7 @@ export function PlayerScreen() {
   useEffect(() => {
     if (storedPlayer) return;
     const interval = window.setInterval(() => {
-      setEntrancePhotoIndex((index) => (index + 1) % ENTRANCE_PHOTOS.length);
+      setEntrancePhotoIndex((index) => (index + 1) % LOBBY_PHOTOS.length);
     }, 5000);
     return () => window.clearInterval(interval);
   }, [storedPlayer]);
@@ -290,7 +286,7 @@ export function PlayerScreen() {
       {!storedPlayer ? (
         <>
           <div className="entrance-carousel">
-            <img src={ENTRANCE_PHOTOS[entrancePhotoIndex].src} alt={ENTRANCE_PHOTOS[entrancePhotoIndex].alt} />
+            <img {...lobbyPhoto(entrancePhotoIndex)} />
           </div>
           <section className="panel join-panel">
             <form onSubmit={join} className="stack-form">

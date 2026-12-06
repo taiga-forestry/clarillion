@@ -158,6 +158,62 @@ const MCQ_YOUTH_SPORT: GameQuestion = {
     correctChoiceId: "swimming",
 };
 
+const MCQ_INSTA_USERNAME: GameQuestion = {
+    kind: "multiple_choice",
+    id: "insta-username",
+    prompt: "What was Claire's first ever Instagram username?",
+    imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
+    choices: [
+      { id: "A", text: "claire_bear_dance_2222" },
+      { id: "B", text: "claire._.yang03" },
+      { id: "C", text: "claire_is_awesome_" },
+      { id: "D", text: "clairebear.dance" },
+    ],
+    correctChoiceId: "A",
+};
+
+const MCQ_MBTI: GameQuestion = {
+  kind: "multiple_choice",
+  id: "mbti-type",
+  prompt: "What is Claire's Myers-Briggs Type Indicator (MBTI)?",
+  imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
+  choices: [
+    { id: "infj", text: "INFJ (Advocate)" },
+    { id: "isfp", text: "ISFP (Adventurer)" },
+    { id: "enfp", text: "ENFP (Campaigner)" },
+    { id: "estj", text: "ESTJ (Executive)" },
+  ],
+  correctChoiceId: "enfp",
+};
+
+const MCQ_DOG_NAME: GameQuestion = {
+  kind: "multiple_choice",
+  id: "dog-name",
+  prompt: "What is the name of Claire's dog?",
+  imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
+  choices: [
+    { id: "waffle", text: "Waffle" },
+    { id: "mochi", text: "Mochi" },
+    { id: "miso", text: "Miso" },
+    { id: "tofu", text: "Tofu" },
+  ],
+  correctChoiceId: "waffle",
+};
+
+const MCQ_FAV_DRINK: GameQuestion = {
+  kind: "multiple_choice",
+  id: "fav-drink",
+  prompt: "What is Claire's favorite boba/tea shop in NYC?",
+  imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
+  choices: [
+    { id: "heytea", text: "HeyTea" },
+    { id: "chahalo", text: "ChaHalo" },
+    { id: "molly-tea", text: "Molly Tea" },
+    { id: "xing-fu-tang", text: "Xing Fu Tang" },
+  ],
+  correctChoiceId: "chahalo",
+};
+
 const MCQ_NYC_MUSEUM: GameQuestion = {
     kind: "multiple_choice",
     id: "nyc-museum",
@@ -511,44 +567,32 @@ const FRQ_IPHONE_APP: GameQuestion = {
 };
 
 export const QUESTIONS: GameQuestion[] = [
+  // MCQ_BDAY_DATE,
+  // MCQ_HIGH_SCHOOL,
   // MCQ_FAV_MEAL,
   // MCQ_DANCE_GROUP,
   // MCQ_AFFIRM_TEAM,
-  // MCQ_HIGH_SCHOOL,
-  // MCQ_BDAY_DATE,
+  // MCQ_BIRTH_CITY,
   // MCQ_BROWN_MAJOR,
-  // MCQ_CHINESE_NAME,
+  // MCQ_FAV_DRINK,
+  // MCQ_DOG_NAME,
+  // MCQ_INSTA_USERNAME,
+  // MCQ_MBTI,
   // MCQ_FIRST_CONCERT,
   // MCQ_CAMERA_ROLL,
-  // MCQ_BIRTH_CITY,
+  // MCQ_CHINESE_NAME,
   // MCQ_YOUTH_SPORT,
   // MCQ_NYC_MUSEUM,
   // FRQ_SHOES,
   // FRQ_COUNTRIES,
-  // FRQ_HALLOWEEN,
+  // FRQ_ELECTRICAL_DEVICE,
   // FRQ_SPOTIFY_TEN,
   // FRQ_BROWN_CLASS,
-  // FRQ_ELECTRICAL_DEVICE,
+  // FRQ_HALLOWEEN,
   FRQ_IPHONE_APP,
 ];
 
-  // {
-  //   kind: "multiple_choice",
-  //   id: "insta-username",
-  //   prompt: "What was Claire's first ever Instagram username?",
-  //   imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
-  //   choices: [
-  //     // { id: "51942", text: "51,942" },
-  //     // { id: "59869", text: "59,869" },
-  //     // { id: "67309", text: "67,309" },
-  //     // { id: "70587", text: "70,587" },
-  //   ],
-  //   correctChoiceId: "x",
-  // },
-
-
-  // TODO: What personality type?
-
+// TODO: What personality type?
 export function validateQuestions(questions: readonly GameQuestion[]): void {
   if (questions.length < 1) throw new Error("Configure at least one game question before starting.");
 

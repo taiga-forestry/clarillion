@@ -10,13 +10,9 @@ import { RoundCategoryChart } from "./round-category-chart.js";
 import { Podium } from "./podium.js";
 import { useGameAudio } from "./use-game-audio.js";
 import { Avatar } from "./avatar-picker.js";
+import { LOBBY_PHOTOS, lobbyPhoto } from "./lobby-photos.js";
 
 const HOST_TOKEN_KEY = "krillion-lite.host-token";
-const LOBBY_PHOTOS = [
-  { src: "/photos/photo-1.svg", alt: "Placeholder photo 1" },
-  { src: "/photos/photo-2.svg", alt: "Placeholder photo 2" },
-  { src: "/photos/photo-3.svg", alt: "Placeholder photo 3" },
-];
 
 export function HostScreen() {
   const [token, setToken] = useState("");
@@ -124,7 +120,7 @@ export function HostScreen() {
       <header className="topbar"><Link href="/" className="brand">Clarillion</Link><span className="host-tag">HOST PANEL</span></header>
       <section className="hero"><div><h1>Claire turns 23!</h1><p className="lede clarillion-prompt">But how well do you really know her...?</p></div></section>
 
-      {room?.phase === "lobby" && <div className="entrance-carousel host-carousel"><img src={LOBBY_PHOTOS[lobbyPhotoIndex].src} alt={LOBBY_PHOTOS[lobbyPhotoIndex].alt} /></div>}
+      {room?.phase === "lobby" && <div className="entrance-carousel host-carousel"><img {...lobbyPhoto(lobbyPhotoIndex)} /></div>}
       {!hostEntered ? <section className="panel host-entry-panel">
         <form onSubmit={enterHost} className="stack-form">
           <label>Room code<input value={roomCode} onChange={(event) => setRoomCode(event.target.value.toLocaleUpperCase("en-US"))} autoCapitalize="characters" autoComplete="off" required /></label>
