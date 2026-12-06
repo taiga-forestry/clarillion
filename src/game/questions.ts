@@ -111,7 +111,7 @@ const MCQ_FIRST_CONCERT: GameQuestion = {
 const MCQ_CAMERA_ROLL: GameQuestion = {
     kind: "multiple_choice",
     id: "camera-roll",
-    prompt: "As of yesterday, how many photos did Claire have in her phone camera roll?",
+    prompt: "As of yesterday, how many photos/videos did Claire have in her phone camera roll?",
     choices: [
       { id: "51942", text: "51,942" },
       { id: "59869", text: "59,869" },
@@ -309,7 +309,7 @@ const FRQ_HALLOWEEN: GameQuestion = {
 const FRQ_SPOTIFY_TEN: GameQuestion = {
     kind: "free_response",
     id: "spotify-ten-frq",
-    prompt: "Name one of the top 10 artists Claire listens to on Spotify.",
+    prompt: "Name one of the top 10 artists in Claire's 2026 Spotify Wrapped.",
     answers: [
       // common
       { canonical: "Olivia Rodrigo", aliases: ["Rodrigo"], tag: "common" },
@@ -336,7 +336,7 @@ const FRQ_BROWN_CLASS: GameQuestion = {
     prompt: "Name a course Claire has taken at Brown University.",
     answers: [
       // common
-      { canonical: "APMA 1650 (Statistics and Probability)", aliases: ["APMA1650", "APMA 1650", "Stats", "Probability"], tag: "common" },
+      { canonical: "APMA 1650 (Statistics and Probability)", aliases: ["APMA", "Applied Math", "APMA1650", "APMA 1650", "Stats", "Probability"], tag: "common" },
       { canonical: "CSCI 0190 (Introduction to Computer Science)", aliases: ["CS19", "CS 19", "CS190", "CS 190", "Intro CS", "Intro to CS", "Intro Compsci"], tag: "common" },
       { canonical: "CSCI 0200 (Data Structures and Algorithms)", aliases: ["CS200", "CS 200", "Algorithms", "Data Stuctures", "DSA"], tag: "common" },
       { canonical: "CSCI 0220 (Discrete Math)", aliases: ["CS22", "CS 22", "Discrete Math", "Discrete"], tag: "common" },
@@ -345,7 +345,7 @@ const FRQ_BROWN_CLASS: GameQuestion = {
       { canonical: "MATH 0520 (Linear Algebra)", aliases: ["Linalg", "Linear"], tag: "common" },
 
       // rare
-      { canonical: "CLPS 0010 (Mind, Brain, and Behavior)", aliases: ["CLPS10", "CLPS 10"], tag: "rare" },
+      { canonical: "CLPS 0010 (Mind, Brain, and Behavior)", aliases: ["CLPS", "CLPS10", "CLPS 10"], tag: "rare" },
       { canonical: "CSCL 1470 (Deep Learning)", aliases: ["CS1470", "CS 1470", "Deep Learning", "DL"], tag: "rare" },
       { canonical: "CSCI 0320 (Software Engineering)", aliases: ["CS32", "CS 32"], tag: "rare" },
       { canonical: "CSCI 1270 (Databases)", aliases: ["CS1270", "CS 1270", "DBMS", "Databases", "Database Management Systems"], tag: "rare" },
@@ -353,19 +353,19 @@ const FRQ_BROWN_CLASS: GameQuestion = {
       { canonical: "CSCI 1420 (Machine Learning)", aliases: ["CS1420", "CS 1420", "Machine Learning", "ML"], tag: "rare" },
       { canonical: "CSCI 1430 (Computer Vision)", aliases: ["CS1430", "CS 1430", "Computer Vision", "CV"], tag: "rare" },
       { canonical: "CSCI 1951A (Data Science)", aliases: ["Data Science", "DS"], tag: "rare" },
-      { canonical: "ECON 0110 (Principles of Economics)", aliases: ["Intro Econ", "Economics"], tag: "rare" },
+      { canonical: "ECON 0110 (Principles of Economics)", aliases: ["ECON", "Intro Econ", "Economics"], tag: "rare" },
 
       // deep cut
       { canonical: "CSCI 1230 (Computer Graphics)", aliases: ["CS1230", "CS 1230", "Computer Graphics", "Graphics"], tag: "deep-cut" },
       { canonical: "CSCI 1650 (Software Security)", aliases: ["CS1650", "CS 1650", "Security"], tag: "deep-cut" },
-      { canonical: "ENGN 0090 (Management of Industrial and Nonprofit Organizations)", aliases: ["ENGN90", "ENGN 90"], tag: "deep-cut" },
+      { canonical: "ENGN 0090 (Management of Industrial and Nonprofit Organizations)", aliases: ["ENGN", "ENGN90", "ENGN 90"], tag: "deep-cut" },
       { canonical: "ENGN 1010 (Entrepreneurial Process)", aliases: ["ENGN1010", "ENGN 1010"], tag: "deep-cut" },
-      { canonical: "HIST 0150A (History of Capitalism)", aliases: ["History of Capitalism"], tag: "deep-cut" },
-      { canonical: "LITR 0110A (Fiction)", aliases: ["Fiction", "Intro to Fiction"], tag: "deep-cut" },
-      { canonical: "POLS 1455 (Crime, Punishment, and Politics)", aliases: ["Crime"], tag: "deep-cut" },
-      { canonical: "STS 1700F (Visualizing the Invisible)", aliases: ["Visualizing the Invisible"], tag: "deep-cut" },
-      { canonical: "UNIV 1110 (Problem Solving and Teaching)", aliases: ["Problem Solving", "Teaching"], tag: "deep-cut" },
-      { canonical: "VISA 0100 (Studio Foundation)", aliases: ["Intro to Art", "Art Foundation", "Visual Arts", "Visual Arts Foundation", "Studio", "Studio Foundation"], tag: "deep-cut" },
+      { canonical: "HIST 0150A (History of Capitalism)", aliases: ["HIST", "History of Capitalism"], tag: "deep-cut" },
+      { canonical: "LITR 0110A (Fiction)", aliases: ["LITR", "Fiction", "Intro to Fiction"], tag: "deep-cut" },
+      { canonical: "POLS 1455 (Crime, Punishment, and Politics)", aliases: ["POLS", "Crime"], tag: "deep-cut" },
+      { canonical: "STS 1700F (Visualizing the Invisible)", aliases: ["STS", "Visualizing the Invisible"], tag: "deep-cut" },
+      { canonical: "UNIV 1110 (Problem Solving and Teaching)", aliases: ["UNIV", "Problem Solving", "Teaching"], tag: "deep-cut" },
+      { canonical: "VISA 0100 (Studio Foundation)", aliases: ["VISA", "Intro to Art", "Art Foundation", "Visual Arts", "Visual Arts Foundation", "Studio", "Studio Foundation"], tag: "deep-cut" },
       { canonical: "VISA 0150 (Digital 2D Foundation)", aliases: ["2D Art", "Digital Art"], tag: "deep-cut" },
 
       // clarillion!
@@ -393,8 +393,9 @@ const FRQ_ELECTRICAL_DEVICE: GameQuestion = {
       { canonical: "Speaker", aliases: ["Portable Speaker"], tag: "rare" },
       { canonical: "Rice Cooker", aliases: [], tag: "rare" },
       { canonical: "Air Fryer", aliases: [], tag: "rare" },
-      { canonical: "Vacuum", aliases: [], tag: "deep-cut" },
-
+      { canonical: "Vacuum", aliases: [], tag: "rare" },
+      { canonical: "Monitor", aliases: [], tag: "rare" },
+      
       // deep cut
       { canonical: "Frog Light", aliases: ["Frog Lamp", "Frog"], tag: "deep-cut" },
       { canonical: "Nebula Light", aliases: ["Nebula Lamp", "Sunset Lamp", "Astronaut Lamp", "Galaxy Lamp"], tag: "deep-cut" },
