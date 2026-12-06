@@ -131,25 +131,12 @@ const MCQ_CAMERA_ROLL: GameQuestion = {
 };
 
 const MCQ_BIRTH_CITY: GameQuestion = {
-  // {
-  //   kind: "multiple_choice",
-  //   id: "insta-username",
-  //   prompt: "What was Claire's first ever Instagram username?",
-  //   imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
-  //   choices: [
-  //     // { id: "51942", text: "51,942" },
-  //     // { id: "59869", text: "59,869" },
-  //     // { id: "67309", text: "67,309" },
-  //     // { id: "70587", text: "70,587" },
-  //   ],
-  //   correctChoiceId: "x",
-  // },
     kind: "multiple_choice",
     id: "birth-city",
     prompt: "Which city was Claire born in?",
     imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
     choices: [
-      { id: "seatle", text: "Seattle" },
+      { id: "seattle", text: "Seattle" },
       { id: "houston", text: "Houston" },
       { id: "salt-lake-city", text: "Salt Lake City" },
       { id: "redwood-city", text: "Redwood City" },
@@ -544,6 +531,23 @@ export const QUESTIONS: GameQuestion[] = [
   // FRQ_ELECTRICAL_DEVICE,
   FRQ_IPHONE_APP,
 ];
+
+  // {
+  //   kind: "multiple_choice",
+  //   id: "insta-username",
+  //   prompt: "What was Claire's first ever Instagram username?",
+  //   imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85",
+  //   choices: [
+  //     // { id: "51942", text: "51,942" },
+  //     // { id: "59869", text: "59,869" },
+  //     // { id: "67309", text: "67,309" },
+  //     // { id: "70587", text: "70,587" },
+  //   ],
+  //   correctChoiceId: "x",
+  // },
+
+
+  // TODO: What personality type?
 
 export function validateQuestions(questions: readonly GameQuestion[]): void {
   if (questions.length < 1) throw new Error("Configure at least one game question before starting.");

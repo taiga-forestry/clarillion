@@ -94,12 +94,15 @@ body { background-image: linear-gradient(#f3f8f6e0, #f3f8f6e0), url("https://wim
 .status-grid span:not(.eyebrow) { color: var(--muted); font-size: 12px; }
 .score-card strong .score-number { font-size: inherit; color: var(--ink); }
 .score-card strong .score-number > span:first-child { font-size: inherit; color: var(--ink); }
-.score-card .score-delta { right: auto; left: 100%; margin-right: 0; margin-left: 8px; }
+.score-card { display: flex; flex-direction: column; }
+.score-card strong { margin-top: auto; }
+.score-card > span:not(.eyebrow) { margin-bottom: auto; }
+.score-card .score-delta { right: auto; left: 100%; margin-right: 0; margin-left: 8px; font-size: .7em; }
 .player-card { position: relative; }
 .player-card strong { overflow-wrap: anywhere; }
 .text-button { display: block; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 11px; text-decoration: underline; }
 .room-code { font: 21px "DM Mono", monospace; letter-spacing: .08em !important; }
-.score-card strong { font-size: 25px; }
+.score-card strong { font-size: 32px; }
 .game-panel { min-height: 240px; padding: clamp(20px, 5vw, 34px); }
 .game-panel.has-question { min-height: 205px; display: flex; flex-direction: column; justify-content: space-between; }
 .game-panel.question-start-flash { animation: question-panel-flash 1000ms ease-out; }
