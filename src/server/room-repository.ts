@@ -90,6 +90,14 @@ export async function addPlayer(code: string, player: Player, maxPlayers = 40): 
   });
 }
 
+export async function savePlayerMemory(code: string, playerId: string, payload: string): Promise<void> {
+  await supabaseRequest("game_player_memories", {
+    method: "POST",
+    prefer: "resolution=merge-duplicates,return=minimal",
+    body: JSON.stringify({ game_code: code, player_id: playerId, payload }),
+  });
+}
+
 export async function getPlayerIdForTokenHash(code: string, tokenHash: string): Promise<string | null> {
   const query = new URLSearchParams({
     select: "id",

@@ -17,6 +17,7 @@ import {
   getTurnSubmissions,
   recordRejectedFreeResponse,
   removePlayer,
+  savePlayerMemory,
   saveRoomIfVersion,
   submitAnswer,
 } from "./room-repository.js";
@@ -56,9 +57,11 @@ export async function resetGame(code: string): Promise<number> {
   return await deleteRoomKeys(code);
 }
 
-export async function joinRoom(code: string, requestedName: string): Promise<{ player: Omit<Player, "authTokenHash">; playerToken: string; room: GameRoom }> {
+export async function joinRoom(code: string, requestedName: string, requestedMemory = ""): Promise<{ player: Omit<Player, "authTokenHash">; playerToken: string; room: GameRoom }> {
   const name = requestedName.trim().replace(/\s+/g, " ");
   if (name.length < 1 || name.length > 24) throw new ApiError(400, "Name must be 1–24 characters.");
+  const favoriteMemory = requestedMemory.trim();
+  if (favoriteMemory.length > 500) throw new ApiError(400, "Favorite memory must be 500 characters or fewer.");
   const room = await ensureRoom(code);
   if (room.phase !== "lobby") throw new ApiError(409, "This game has already started.");
 
@@ -69,6 +72,14 @@ export async function joinRoom(code: string, requestedName: string): Promise<{ p
   if (result === "closed") throw new ApiError(409, "This game has already started.");
   if (result === "full") throw new ApiError(409, "This room is full.");
   if (result === "name_taken") throw new ApiError(409, "That name is already taken in this room. Choose another.");
+  if (favoriteMemory) {
+    try {
+      await savePlayerMemory(code, player.id, favoriteMemory);
+    } catch (error) {
+      await removePlayer(code, player.id, authTokenHash).catch(() => undefined);
+      throw error;
+    }
+  }
   const { authTokenHash: _authTokenHash, ...publicPlayer } = player;
   return { player: publicPlayer, playerToken, room };
 }

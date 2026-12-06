@@ -33,6 +33,7 @@ export function PlayerScreen() {
   const [optimisticLobby, setOptimisticLobby] = useState(false);
   const [roomCode, setRoomCode] = useState("");
   const [name, setName] = useState("");
+  const [favoriteMemory, setFavoriteMemory] = useState("");
   const [answer, setAnswer] = useState("");
   const [answerRejected, setAnswerRejected] = useState(false);
   const [answerCorrection, setAnswerCorrection] = useState<{ from: string; to: string } | null>(null);
@@ -147,7 +148,7 @@ export function PlayerScreen() {
       const response = await fetch("/api/room/join", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ roomCode, name }),
+        body: JSON.stringify({ roomCode, name, favoriteMemory }),
       });
       if (!response.ok) throw new Error(await readApiError(response));
       const result = await response.json() as { player: { id: string; name: string }; playerToken: string };
@@ -271,6 +272,7 @@ export function PlayerScreen() {
             <form onSubmit={join} className="stack-form">
               <label>PIN<input value={roomCode} onChange={(event) => setRoomCode(event.target.value.toLocaleUpperCase("en-US"))} autoCapitalize="characters" autoComplete="off" required /></label>
               <label>Name<input value={name} onChange={(event) => setName(event.target.value)} maxLength={24} autoComplete="nickname" required /></label>
+              <label>Fav memory with Claire :)<textarea value={favoriteMemory} onChange={(event) => setFavoriteMemory(event.target.value)} maxLength={500} rows={3} /></label>
               <button className="primary-button" disabled={busy}>{busy ? "Joining…" : "Join the Clarillion 🌟"}</button>
             </form>
           </section>

@@ -2,7 +2,7 @@
 @font-face { font-family: "uncutSans"; src: url("/fonts/UncutSans-Variable.woff2") format("woff2"); font-style: normal; font-weight: 300 700; font-display: swap; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: "uncutSans", "uncutSans Fallback", ui-sans-serif, system-ui, sans-serif; }
-button, input { font: inherit; }
+button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 .page-shell { width: min(100% - 36px, 900px); margin: 0 auto; padding: 24px 0 48px; }
@@ -31,8 +31,9 @@ h1 { margin: 0; font-size: clamp(36px, 7vw, 58px); line-height: .98; letter-spac
 .join-panel .stack-form { margin-top: 0; }
 .stack-form, .answer-form { display: grid; gap: 16px; margin-top: 20px; }
 label { display: grid; gap: 7px; color: #385158; font-size: 12px; font-weight: 700; }
-input { width: 100%; min-height: 48px; border: 1px solid #cddbd9; border-radius: 10px; padding: 0 13px; outline: none; color: var(--ink); background: #fbfdfc; font-size: 16px; }
-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px #0d766e1c; }
+input, textarea { width: 100%; min-height: 48px; border: 1px solid #cddbd9; border-radius: 10px; padding: 0 13px; outline: none; color: var(--ink); background: #fbfdfc; font-size: 16px; }
+textarea { min-height: 88px; padding-top: 11px; padding-bottom: 11px; resize: vertical; line-height: 1.4; }
+input:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px #0d766e1c; }
 .answer-rejected input { border-color: #cf4f58; animation: answer-rejected 240ms ease-out; }
 .answer-rejected input:focus { border-color: #cf4f58; box-shadow: 0 0 0 3px #cf4f5830; }
 @keyframes answer-rejected {

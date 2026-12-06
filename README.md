@@ -15,9 +15,9 @@ server-side data and are not returned in player snapshots.
 1. Copy `.env.example` to `.env.local` and set `GAME_ROOM_CODE`, a random
    `HOST_TOKEN` of at least 24 characters, `SUPABASE_URL`, and
    `SUPABASE_SECRET_KEY`.
-2. In the Supabase dashboard, open **SQL Editor**, paste and run
-   `supabase/migrations/20261201000000_game_schema.sql` to create the tables
-   and database functions.
+2. In the Supabase dashboard, open **SQL Editor**, paste and run the migrations
+   in `supabase/migrations/` in timestamp order to create the tables and
+   database functions.
 3. Add `SUPABASE_URL` and `SUPABASE_SECRET_KEY` to the Vercel project's
    environment variables. Keep the secret key server-only; never use a
    `NEXT_PUBLIC_` prefix for it.
@@ -32,7 +32,7 @@ The host reset button deletes the room and its associated players and answers.
 
 ## API
 
-- `POST /api/room/join` — JSON `{ "roomCode": "...", "name": "..." }`;
+- `POST /api/room/join` — JSON `{ "roomCode": "...", "name": "...", "favoriteMemory": "..." }`;
   returns a public player profile and a private player token for the client to
   keep and send as `x-player-token`.
 - `GET /api/room/:roomCode` — current room snapshot. Send `x-player-token` to get
